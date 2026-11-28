@@ -33,7 +33,15 @@
   .aff-perk{background:#faf7f0;border-radius:14px;padding:18px 20px}
   .aff-perk h3{font-family:Manrope,sans-serif;font-size:17px;margin:0 0 6px;color:#0b1640}
   .aff-perk p{font-size:14px;color:#4b5576;margin:0;line-height:1.5}
+  .aff-film{background:#050918;padding:32px 0 60px;color:#fff}
+  .aff-film__container{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;align-items:center}
+  .aff-film__eyebrow{font-family:Manrope,sans-serif;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#a9b2d1;margin:0 0 10px}
+  .aff-film h2{font-family:Manrope,sans-serif;font-weight:800;font-size:clamp(24px,2.6vw,32px);margin:0 0 12px;color:#fff;line-height:1.2}
+  .aff-film p{font-size:16px;line-height:1.55;color:#c7cce4;margin:0 0 10px;max-width:520px}
+  .aff-film__fig{margin:0;max-width:340px;justify-self:end;width:100%}
+  @media (max-width:860px){.aff-film__container{grid-template-columns:1fr;gap:24px}.aff-film__fig{justify-self:center;max-width:300px}}
 </style>
+<script src="/js/film-lightbox.js" defer></script>
 </head>
 <body>
 
@@ -62,6 +70,24 @@
   <div class="container">
     <h1>Earn 25% for every client you introduce.</h1>
     <p>Websites, care systems or AI assistants &mdash; you introduce the client, we look after them, you get paid 25% of every payment they make in their first 12 months.</p>
+  </div>
+</section>
+
+<!-- ============== FEATURE FILM ============== -->
+<section class="aff-film">
+  <div class="container aff-film__container">
+    <div class="aff-film__copy">
+      <p class="aff-film__eyebrow">Watch &mdash; 1-minute explainer</p>
+      <h2>How you earn 25%, in one minute</h2>
+      <p>Introduce a client, they buy a Webb Digital product, and you earn 25% of every payment they make in their first 12 months. Tap play to see exactly how it works.</p>
+    </div>
+    <figure class="hero-film aff-film__fig">
+      <h3 class="hero-film__title" data-film-label="true" role="button" tabindex="0">Watch the film <span class="hero-film__title-tag">1-min</span></h3>
+      <div class="hero-film__frame">
+        <img class="hero-film__img" src="../video/affiliate-overview.jpg" alt="Webb Digital Affiliate Programme &mdash; tap to play" loading="lazy" decoding="async">
+        <button class="sec-screen3__hit hero-film__hit" type="button" data-video="../video/affiliate-overview.mp4" aria-label="Play the Webb Digital affiliate film"></button>
+      </div>
+    </figure>
   </div>
 </section>
 

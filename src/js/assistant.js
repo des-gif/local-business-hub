@@ -210,3 +210,37 @@
     init();
   }
 })();
+
+/* Hide the Retell assistant pill while the Book-a-demo section is on screen
+   so it never covers the Google Calendar embed. Toggles `html.webb-demo-on`
+   which the stylesheet then uses to hide anything retell-related. */
+(function hidePillOverDemo() {
+  'use strict';
+  function installStyle() {
+    if (document.getElementById('webb-demo-pill-hide-css')) return;
+    var s = document.createElement('style');
+    s.id = 'webb-demo-pill-hide-css';
+    s.textContent =
+      'html.webb-demo-on [class*="retell" i],' +
+      'html.webb-demo-on retell-chat,' +
+      'html.webb-demo-on retell-widget,' +
+      'html.webb-demo-on [id^="retell"],' +
+      'html.webb-demo-on .webb-assistant-bubble,' +
+      'html.webb-demo-on .webb-assistant-try{visibility:hidden !important;pointer-events:none !important;}';
+    document.head.appendChild(s);
+  }
+  function wire() {
+    var target = document.getElementById('book-a-demo');
+    if (!target || !('IntersectionObserver' in window)) return;
+    installStyle();
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        document.documentElement.classList.toggle('webb-demo-on', e.isIntersecting);
+      });
+    }, { threshold: 0.05 });
+    io.observe(target);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wire);
+  else wire();
+})();
+
