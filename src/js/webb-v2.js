@@ -1,4 +1,4 @@
-// Webb Digital v2 — small script for nav, dialog and form.
+// Webb AI v2 — small script for nav, dialog and form.
 (function () {
   'use strict';
 

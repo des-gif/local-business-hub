@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Webb Digital for other local businesses — websites, booking and AI.</title>
+<title>Webb AI for other local businesses — websites, booking and AI.</title>
 <meta name="description" content="Websites, booking forms and small AI tools for driving instructors, dog walkers, mechanics, photographers, personal trainers and anything in between.">
-<meta property="og:title" content="Webb Digital for other local businesses — websites, booking and AI.">
+<meta property="og:title" content="Webb AI for other local businesses — websites, booking and AI.">
 <meta property="og:description" content="Websites, booking forms and small AI tools for driving instructors, dog walkers, mechanics, photographers, personal trainers and anything in between.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#080D1F">
@@ -21,19 +21,21 @@
 <!-- ============== NAV ============== -->
 <header class="nav" id="nav">
   <div class="container nav__inner">
-    <a class="brand" href="../../" aria-label="Webb Digital home">
+    <a class="brand" href="/" aria-label="Webb AI home">
       <span class="brand__mark" aria-hidden="true"></span>
-      <span>WEBB DIGITAL</span>
+      <span>WEBB AI</span>
     </a>
     <nav class="nav__links" aria-label="Primary">
-      <a href="../../#care-providers">Care providers</a>
-      <a href="../../#business-websites">Business websites</a>
-      <a href="../../#our-work">Our work</a>
-      <a href="../../#about">About</a>
-      <a href="/refer/">Affiliates</a>
-      <a href="#book-a-demo">Book a demo</a>
+      <a href="/welcome" class="nav__welcome">Welcome</a>
+      <a href="/">Home</a>
+      <a href="/ai-starter-pack/" style="color:#c5fa3f;font-weight:800;">AI Starter Pack</a>
+      <a href="/#business-websites">Business websites</a>
+      <a href="/app-shop/">App Shop</a>
+      <a href="/#our-work">Our work</a>
+      <a href="/#about">About</a>
+      <a href="/#book-a-demo">Book a demo</a>
     </nav>
-    <a class="btn btn--primary nav__cta" href="#enquiry">Let's talk</a>
+    <a class="btn btn--primary nav__cta" href="#" data-open-enquiry data-interest="General enquiry">Let's talk</a>
     <button class="nav__burger" type="button" aria-label="Menu" aria-expanded="false" id="nav-burger">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
@@ -45,7 +47,7 @@
   <div class="container">
     <div class="sec-banner">
       <div class="sec-banner__left">
-        <p class="sec-banner__eyebrow">WEBB DIGITAL</p>
+        <p class="sec-banner__eyebrow">WEBB AI</p>
         <h1 class="sec-banner__title">Other businesses</h1>
         <p class="sec-banner__desc">Tell us how you work. We'll build websites, apps and AI around your business.</p>
         <a class="sec-banner__cta" href="#enquiry">Discuss your project</a>
@@ -53,7 +55,7 @@
         <a class="sec-banner__back" href="../../#sectors">← Back to home</a>
       </div>
       <div class="sec-banner__photo">
-        <img class="sec-banner__photo-img" src="../../img/sectors/other-businesses-banner.webp" alt="Other businesses — Webb Digital" loading="eager" decoding="async">
+        <img class="sec-banner__photo-img" src="../../img/sectors/other-businesses-banner.webp" alt="Other businesses — Webb AI" loading="eager" decoding="async">
       </div>
     </div>
   </div>
@@ -115,6 +117,20 @@
   <a href="../../#sectors">← Back to home</a>
 </nav>
 <!-- ============== SERVICES ============== -->
+
+<!-- Slim Starter Pack strip -->
+<a class="sp-slim" href="/ai-starter-pack/" aria-label="Explore the AI Business Starter Pack">
+  <span class="sp-slim__logo" aria-hidden="true">
+    <picture>
+      <source srcset="/img/starter-pack/logo-starter-pack.webp" type="image/webp">
+      <img src="/img/starter-pack/logo-starter-pack.png" alt="" width="900" height="460" loading="lazy" decoding="async">
+    </picture>
+  </span>
+  <span class="sp-slim__title">AI Business Starter Pack &mdash; your whole business, connected.</span>
+  <span class="sp-slim__price">&pound;2,495 + &pound;49/month, plus VAT</span>
+  <span class="sp-slim__cta">Explore &rarr;</span>
+</a>
+
 <section class="sp-section" aria-labelledby="sp-svc-h">
   <div class="container">
     <div class="sp-head">
@@ -174,14 +190,12 @@
     <div style="background:#faf7f0;border-radius:16px;overflow:hidden;border:1px solid #e3e8f4;">
       <iframe src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ27sbxhv_0G00LuvoYWLAd2u3GGPb0eunENC4n2YsA9oUvuKso8BmPMohunxmFM_0G_CLgfYtYP?gv=true"
         style="border:0;display:block;width:100%;" width="100%" height="700" frameborder="0"
-        title="Book a free 30-minute demo with Webb Digital"
+        title="Book a free 30-minute demo with Webb AI"
         loading="lazy"></iframe>
     </div>
-    <p style="text-align:center;font-size:13px;color:#8a92a8;margin-top:16px;">
-      Can&rsquo;t see the calendar? <a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ27sbxhv_0G00LuvoYWLAd2u3GGPb0eunENC4n2YsA9oUvuKso8BmPMohunxmFM_0G_CLgfYtYP" target="_blank" rel="noopener" style="color:#1f3a9e;">Open it in a new tab</a>.
-    </p>
+    <div class="wd-calfallback" data-cal-fallback style="margin-top:18px;display:flex;flex-direction:column;align-items:center;gap:8px;"><a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ27sbxhv_0G00LuvoYWLAd2u3GGPb0eunENC4n2YsA9oUvuKso8BmPMohunxmFM_0G_CLgfYtYP" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:10px;background:#1f3a9e;color:#fff;font-family:Manrope,sans-serif;font-weight:800;font-size:15px;padding:12px 22px;border-radius:999px;text-decoration:none;box-shadow:0 8px 24px rgba(31,58,158,.22);">Open the calendar in a new tab &rarr;</a><span style="font-size:13px;color:#6a7190;">Works even if the embed above doesn&rsquo;t load.</span></div>
   </div>
-</section>
+<script data-cal-fallback-script>(function(){var fr=document.querySelector('iframe[src*="calendar.google.com"]');var fb=document.querySelector('[data-cal-fallback]');if(!fr||!fb)return;var loaded=false;fr.addEventListener('load',function(){loaded=true;},{once:true});setTimeout(function(){if(loaded)return;fb.style.background='#fff4c2';fb.style.border='1px solid #e2c35a';fb.style.padding='16px 20px';fb.style.borderRadius='12px';var s=fb.querySelector('span');if(s){s.textContent='The calendar didn\'t load \u2014 use the button to book.';s.style.color='#6b5300';}},6000);})();</script></section>
 <section class="sp-section" id="enquiry" aria-labelledby="sp-enq-h">
   <div class="container">
     <div class="sp-head">
@@ -233,40 +247,32 @@
   <div class="container">
     <div class="footer__grid">
       <div>
-        <a class="brand" href="../../" style="margin-bottom:18px;">
+        <a class="brand" href="/" style="margin-bottom:18px;">
           <span class="brand__mark" aria-hidden="true"></span>
-          <span>WEBB DIGITAL</span>
+          <span>WEBB AI</span>
         </a>
-        <p class="footer__brand">Beautiful websites and practical digital tools for care providers and growing businesses.</p>
-      </div>
-      <div class="footer__col">
-        <h4>Care providers</h4>
-        <a href="../../#care-providers">Care service websites</a>
-        <a href="../../#care-providers">Safer Recruitment</a>
-        <a href="../../#care-providers">Simplicity</a>
-        <a href="../../#care-providers">Restraint Log</a>
-        <a href="../../#care-providers">AI Receptionist</a>
+        <p class="footer__brand">Beautiful websites and practical digital tools for growing local businesses.</p>
       </div>
       <div class="footer__col">
         <h4>Businesses</h4>
-        <a href="../../#business-websites">Websites from £495</a>
-        <a href="../../#our-work">Our work</a>
-        <a href="../../kit.html">AI marketing kits</a>
-        <a href="../../#top">All sectors</a>
+        <a href="/#business-websites">Websites from £495</a>
+        <a href="/ai-starter-pack/">AI Starter Pack</a>
+        <a href="/app-shop/">App Shop</a>
+        <a href="/kit.html">AI marketing kits</a>
+        <a href="/#our-work">Our work</a>
       </div>
       <div class="footer__col">
         <h4>Company</h4>
-        <a href="../../#about">About</a>
+        <a href="/#about">About</a>
         <a href="/refer/">Affiliates</a>
-        <a href="https://webbcareconsultancy.com" target="_blank" rel="noopener">Webb Care Consultancy ↗</a>
-        <a href="https://londonsafeguardingnetwork.com" target="_blank" rel="noopener">London Safeguarding Network ↗</a>
+        <a href="/welcome">Welcome page</a>
         <a href="mailto:info@webbcareconsultancy.com">info@webbcareconsultancy.com</a>
         <a href="tel:+447876453800">07876 453800</a>
       </div>
     </div>
     <div class="footer__legal">
-      <span>© 2026 Webb Digital. All rights reserved.</span>
-      <span>Webb Digital is a trading name of Webb Care Consultancy Limited, 20–22 Wenlock Road, London N1 7GU. Registered in England &amp; Wales, company number 13926277.</span>
+      <span>© 2026 Webb AI. All rights reserved.</span>
+      <span>Webb AI is a trading name of Webb Care Consultancy Limited, 20&ndash;22 Wenlock Road, London N1 7GU. Registered in England &amp; Wales, company number 13926277.</span>
     </div>
   </div>
 </footer>

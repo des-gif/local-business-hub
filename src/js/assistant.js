@@ -5,8 +5,8 @@
   var RETELL_CFG = {
     'data-voice-public-key': 'public_key_d95c4f3c8a9d1f5a72e2c',
     'data-voice-agent-id': 'agent_5ef610cbf7f79fd3802513c955',
-    'data-title': 'Webb Digital',
-    'data-bot-name': 'Webb Digital Assistant',
+    'data-title': 'Webb AI',
+    'data-bot-name': 'Webb AI Assistant',
     'data-fab-text': 'Talk to our AI assistant',
     'data-theme-color': '#080D1F',
     'data-component-color': '#2563EB'

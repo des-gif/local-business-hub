@@ -24,3 +24,11 @@
   to = "https://shop.webbcareconsultancy.com/:splat"
   status = 301
   force = true
+
+# /welcome always force-opens the two-door start screen (the inline intro JS
+# detects path '/welcome' and opens the overlay, ignoring the seen flag).
+# 200 keeps the clean URL /welcome in the browser; /index.html is served.
+[[redirects]]
+  from = "/welcome"
+  to = "/index.html"
+  status = 200
