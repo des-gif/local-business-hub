@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Welcome — Webb AI</title>
+<meta name="description" content="Welcome to Webb AI. Choose whether you run a business or a care service.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#070b18">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;padding:0;background:#070b18;color:#fff;font-family:Manrope,sans-serif;min-height:100vh;overflow:hidden}
+@media (max-width:720px){ html,body{overflow:auto} }
+
+/* ---- Two-door chooser ---- */
+.wd-chooser{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#070b18;padding:clamp(24px,4vw,44px) clamp(20px,4vw,40px);gap:14px;text-align:center}
+.wd-chooser__pic{position:absolute;inset:0;z-index:-1;overflow:hidden}
+.wd-chooser__pic img{width:100%;height:100%;object-fit:cover;opacity:.26;filter:brightness(.72)}
+.wd-chooser__eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:Manrope,sans-serif;font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#c5fa3f;background:rgba(197,250,63,.1);border:1px solid rgba(197,250,63,.35);border-radius:999px;padding:7px 16px;margin:0}
+.wd-chooser__title{font-family:Manrope,sans-serif;font-weight:800;font-size:clamp(44px,6vw,78px);line-height:1.05;color:#fff;margin:0;max-width:1120px;letter-spacing:-.015em}
+.wd-chooser__lead{font-family:Inter,sans-serif;font-weight:500;font-size:clamp(16px,1.4vw,19px);line-height:1.55;color:rgba(255,255,255,.88);margin:0;max-width:880px}
+.wd-chooser__lead--strong{font-weight:600;color:#fff}
+.wd-chooser__sub-head{display:block;font-family:Manrope,sans-serif;font-weight:700;font-size:clamp(22px,2.6vw,32px);color:rgba(255,255,255,.95);letter-spacing:-.005em;margin:6px 0 0}
+.wd-chooser__cards{display:grid;grid-template-columns:1fr 1fr;gap:26px;width:100%;max-width:1240px}
+.wd-chooser__card{display:flex;flex-direction:column;gap:12px;text-align:left;padding:36px 40px;border-radius:22px;border:2px solid rgba(255,255,255,.14);background:rgba(10,15,32,.78);color:#fff;cursor:pointer;font-family:Manrope,sans-serif;transition:transform .15s,border-color .15s,background .15s,box-shadow .15s;min-height:240px}
+.wd-chooser__card:hover{transform:translateY(-2px)}
+.wd-chooser__card:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.wd-chooser__card-title{font-weight:800;font-size:clamp(28px,3vw,42px);line-height:1.08;letter-spacing:-.01em}
+.wd-chooser__card-sub{font-family:Inter,sans-serif;font-weight:500;font-size:clamp(16px,1.6vw,19px);line-height:1.45;color:rgba(255,255,255,.82)}
+.wd-chooser__card--lime{border-color:rgba(197,250,63,.55);box-shadow:0 10px 28px rgba(197,250,63,.08)}
+.wd-chooser__card--lime:hover{border-color:#c5fa3f;background:rgba(197,250,63,.08);box-shadow:0 14px 36px rgba(197,250,63,.22)}
+.wd-chooser__card--purple{border-color:rgba(168,85,247,.55);box-shadow:0 10px 28px rgba(168,85,247,.1)}
+.wd-chooser__card--purple:hover{border-color:#a855f7;background:rgba(168,85,247,.1);box-shadow:0 14px 36px rgba(168,85,247,.28)}
+.wd-chooser__foot{font-family:Inter,sans-serif;font-size:15px;color:rgba(255,255,255,.78);margin:0;max-width:640px;line-height:1.5}
+@media (max-width:720px){
+  .wd-chooser{position:static;min-height:100vh;padding:28px 20px 36px;gap:14px;justify-content:flex-start}
+  .wd-chooser__cards{grid-template-columns:1fr;max-width:560px;gap:16px}
+  .wd-chooser__title{font-size:clamp(36px,10vw,52px)}
+  .wd-chooser__sub-head{font-size:clamp(22px,6vw,28px)}
+  .wd-chooser__lead{font-size:16px}
+  .wd-chooser__card{min-height:0;padding:24px 24px;gap:8px}
+  .wd-chooser__card-title{font-size:clamp(24px,7vw,32px)}
+  .wd-chooser__card-sub{font-size:clamp(15px,4.4vw,17px)}
+}
+
+/* ---- Fullscreen film player ---- */
+.wd-film{position:fixed;inset:0;z-index:2147483646;background:#06082a;display:none}
+.wd-film[data-active="true"]{display:block}
+.wd-film__video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#06082a;display:block}
+.wd-film__skip{position:absolute;right:clamp(16px,2.6vw,36px);top:clamp(14px,2vw,22px);background:rgba(7,11,24,.6);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:999px;font-family:Manrope,sans-serif;font-weight:700;font-size:14px;padding:9px 16px;cursor:pointer;z-index:2147483647;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);transition:border-color .15s,color .15s}
+.wd-film__skip:hover{border-color:#c5fa3f;color:#c5fa3f}
+.wd-film__skip:focus-visible{outline:3px solid #c5fa3f;outline-offset:3px}
+.wd-film__mute{position:absolute;left:clamp(16px,2.6vw,36px);bottom:calc(32px + env(safe-area-inset-bottom));background:rgba(7,11,24,.6);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:999px;font-family:Manrope,sans-serif;font-weight:700;font-size:14px;padding:9px 16px;cursor:pointer;z-index:2147483647;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);transition:border-color .15s,color .15s;display:inline-flex;align-items:center;gap:8px}
+.wd-film__mute:hover{border-color:#c5fa3f;color:#c5fa3f}
+.wd-film__mute:focus-visible{outline:3px solid #c5fa3f;outline-offset:3px}
+.wd-film__mute svg{width:16px;height:16px;fill:currentColor}
+
+/* Hide the "Talk to us" launcher + any assistant chrome while film plays. */
+html.wd-film-open .talk,
+html.wd-film-open #talk-launcher,
+html.wd-film-open .talk-panel{display:none !important}
+</style>
+</head>
+<body>
+<!-- ============== TWO-DOOR CHOOSER ============== -->
+<div class="wd-chooser" id="wd-chooser" role="dialog" aria-modal="true" aria-label="Welcome to Webb AI">
+  <div class="wd-chooser__pic" aria-hidden="true">
+    <picture>
+      <source srcset="/img/intro/04-treadmill-folders.webp" type="image/webp">
+      <img src="/img/intro/04-treadmill-folders.jpg" alt="">
+    </picture>
+  </div>
+  <span class="wd-chooser__eyebrow">AI Made Simple. Business Transformed.</span>
+  <h2 class="wd-chooser__title">Welcome to Webb AI.</h2>
+  <p class="wd-chooser__lead">We&rsquo;ve developed a special package of 20 AI tools, built specifically for businesses new to AI.</p>
+  <p class="wd-chooser__lead wd-chooser__lead--strong">We build your AI. Connect it. Show you how it works. One clear price.</p>
+  <span class="wd-chooser__sub-head">Which best describes you?</span>
+  <div class="wd-chooser__cards" role="group" aria-label="Choose your path">
+    <button type="button" class="wd-chooser__card wd-chooser__card--lime" id="wd-door-business" data-door="business">
+      <span class="wd-chooser__card-title">I run a business</span>
+      <span class="wd-chooser__card-sub">AI automation for trades, salons, shops, caf&eacute;s, fitness, professional services and more.</span>
+    </button>
+    <button type="button" class="wd-chooser__card wd-chooser__card--purple" id="wd-door-care" data-door="care">
+      <span class="wd-chooser__card-title">I run a care service</span>
+      <span class="wd-chooser__card-sub">Specialist AI solutions for children&rsquo;s homes, residential care, supported living, domiciliary care and recruitment agencies.</span>
+    </button>
+  </div>
+  <p class="wd-chooser__foot">Choose your sector and discover what AI can do for you.</p>
+</div>
+
+<!-- ============== FULLSCREEN FILM PLAYER ============== -->
+<div class="wd-film" id="wd-film" aria-hidden="true">
+  <video class="wd-film__video" id="wd-film-video" playsinline preload="metadata"></video>
+  <button type="button" class="wd-film__skip" id="wd-film-skip" aria-label="Skip film">Skip &rsaquo;</button>
+  <button type="button" class="wd-film__mute" id="wd-film-mute" aria-pressed="false" aria-label="Mute sound">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4h4l5 4V6L7 10H3zm13.5 2a4.5 4.5 0 0 0-2.5-4.03v8.06A4.5 4.5 0 0 0 16.5 12zm-2.5-7v2.07A7 7 0 0 1 19 12a7 7 0 0 1-5 6.93V21a9 9 0 0 0 0-18z"/></svg>
+    <span id="wd-film-mute-label">Mute</span>
+  </button>
+</div>
+
+<script>
+(function(){
+  var chooser = document.getElementById('wd-chooser');
+  var film    = document.getElementById('wd-film');
+  var video   = document.getElementById('wd-film-video');
+  var skipBtn = document.getElementById('wd-film-skip');
+  var muteBtn = document.getElementById('wd-film-mute');
+  var muteLbl = document.getElementById('wd-film-mute-label');
+  var doorBiz = document.getElementById('wd-door-business');
+  var doorCare= document.getElementById('wd-door-care');
+  var ended = false;
+
+  function playFilm(src, poster, nextUrl){
+    video.poster = poster;
+    video.src    = src;
+    video.muted  = false;
+    video.autoplay = true;
+    video.setAttribute('playsinline','');
+    film.setAttribute('data-active','true');
+    film.setAttribute('aria-hidden','false');
+    chooser.style.display = 'none';
+    document.documentElement.classList.add('wd-film-open');
+    muteBtn.setAttribute('aria-pressed','false');
+    muteLbl.textContent = 'Mute';
+
+    ended = false;
+    function go(){
+      if (ended) return;
+      ended = true;
+      try { video.pause(); } catch(_){}
+      location.href = nextUrl;
+    }
+    skipBtn.onclick = function(ev){ ev.preventDefault(); go(); };
+    video.addEventListener('ended', go, { once: true });
+
+    // User gesture (door click) permits audio playback. If the browser still
+    // refuses, fall back to muted so the picture plays rather than nothing.
+    var p = video.play();
+    if (p && typeof p.catch === 'function'){
+      p.catch(function(){
+        video.muted = true;
+        muteBtn.setAttribute('aria-pressed','true');
+        muteLbl.textContent = 'Sound on';
+        video.play().catch(function(){ /* nothing more we can do */ });
+      });
+    }
+  }
+
+  muteBtn.addEventListener('click', function(ev){
+    ev.preventDefault();
+    var next = !video.muted;
+    video.muted = next;
+    muteBtn.setAttribute('aria-pressed', next ? 'true' : 'false');
+    muteLbl.textContent = next ? 'Sound on' : 'Mute';
+  });
+
+  // Cache-bust the new cuts shipped 2026-11-29 so nobody gets a stale mp4/poster.
+  var V = 'v=20261129d';
+  doorBiz.addEventListener('click', function(ev){
+    ev.preventDefault();
+    playFilm('/video/meet-dave.mp4?' + V, '/video/meet-dave-poster.jpg?' + V, '/#sectors');
+  });
+
+  doorCare.addEventListener('click', function(ev){
+    ev.preventDefault();
+    playFilm('/video/meet-malcolm.mp4?' + V, '/video/meet-malcolm-poster.jpg?' + V, '/care/');
+  });
+})();
+</script>
+</body>
+</html>
