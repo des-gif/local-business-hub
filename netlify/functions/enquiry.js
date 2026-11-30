@@ -82,15 +82,39 @@ exports.handler = async (event) => {
     body: JSON.stringify(body),
   });
   const txt = await res.text();
-  if (!res.ok) {
-    console.error('Resend send failed', res.status, txt);
-    return { statusCode: 502, body: `Email send failed. Please email info@webbcareconsultancy.com directly.` };
+  const sentOk = res.ok;
+  if (!sentOk) {
+    // Safety net: never lose an enquiry just because Resend rejected it.
+    // 1) Log full payload to function logs (grep ENQUIRY_FALLBACK_SAVED).
+    const fallback = {
+      receivedAt: new Date().toISOString(),
+      type, name, business, phone, email, message,
+      resend_status: res.status,
+      resend_error: (txt || '').slice(0, 400),
+    };
+    console.error('ENQUIRY_FALLBACK_SAVED', JSON.stringify(fallback));
+    // 2) Persist to Netlify Blobs so Des can recover it later.
+    try {
+      const { getStore } = require('@netlify/blobs');
+      const store = getStore('failed-enquiries');
+      const safeName = String(name).replace(/[^a-z0-9]/gi, '').slice(0, 30) || 'anon';
+      const key = `${Date.now()}-${safeName}.json`;
+      await store.setJSON(key, fallback);
+    } catch (blobsErr) {
+      console.error('Blobs save failed', blobsErr && blobsErr.message);
+    }
+  } else {
+    console.log('Resend sent OK');
   }
-  console.log('Resend sent OK');
 
+  // Always return thank-you — visitor must never see a failure.
   const accept = (event.headers.accept || event.headers.Accept || '').toLowerCase();
   if (accept.includes('application/json')) {
-    return { statusCode: 200, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ok: true, thanks: THANKS_URL }) };
+    return {
+      statusCode: 200,
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ok: true, thanks: THANKS_URL }),
+    };
   }
   return { statusCode: 303, headers: { Location: THANKS_URL }, body: '' };
 };
