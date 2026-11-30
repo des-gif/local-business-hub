@@ -1,0 +1,165 @@
+{
+  "groups": [
+    { "key": "business-trade", "label": "Business & Trade Tools" },
+    { "key": "food-cooking", "label": "Food & Cooking" },
+    { "key": "faith-culture", "label": "Faith & Culture" },
+    { "key": "music-entertainment", "label": "Music & Entertainment" },
+    { "key": "home-family", "label": "Home & Family" }
+  ],
+  "apps": [
+    {
+      "name": "Quote on the Tools",
+      "slug": "quote-on-the-tools",
+      "group": "business-trade",
+      "what_customers_get": "A branded PDF quote builder that lives on your phone. Enter the customer, labour, materials and VAT, and send a professional quote before you've even left their driveway. Saves every quote. Works offline. Nothing is shared — your prices stay on your own phone.",
+      "price": 19.99,
+      "ready": true,
+      "demo_url": "/apps/quote-on-the-tools/",
+      "buy_url": "/apps/quote-on-the-tools/?buy=1"
+    },
+    {
+      "name": "The Hairstylist's Chair",
+      "slug": "hairstylists-chair",
+      "group": "business-trade",
+      "what_customers_get": "Every client, every colour, every detail. Keep contact details, visit notes, exact colour formulas, appointments and before/after photos for every client in one place. Works offline. Everything stays private on your own device.",
+      "price": 19.99,
+      "ready": true,
+      "demo_url": "/apps/hairstylists-chair/",
+      "buy_url": "/apps/hairstylists-chair/?buy=1"
+    },
+    {
+      "name": "My Small Business Content Planner",
+      "slug": "my-small-business-content-planner",
+      "group": "business-trade",
+      "what_customers_get": "A full month of social post ideas with captions already written — offers, tips, behind-the-scenes, customer stories. Tick off posts as you publish. Five minutes a day keeps your business visible, month after month.",
+      "price": 12.99,
+      "ready": false,
+      "demo_url": "",
+      "buy_url": ""
+    },
+
+    {
+      "name": "Cake & Profit",
+      "slug": "cake-and-profit",
+      "group": "food-cooking",
+      "what_customers_get": "Know exactly what every cake costs you to make — ingredients, packaging and your own time. Suggests a fair selling price with the profit you choose. Update one ingredient, every recipe updates with it. Works offline, recipes stay on your own device.",
+      "price": 12.99,
+      "ready": true,
+      "demo_url": "/apps/cake-and-profit/",
+      "buy_url": "/apps/cake-and-profit/?buy=1"
+    },
+    {
+      "name": "Ramen Tonight",
+      "slug": "ramen-tonight",
+      "group": "food-cooking",
+      "what_customers_get": "Tell it what's in your fridge and it finds delicious ramen and noodle recipes that match. Most are ready in 20-30 minutes. Builds a shopping list for anything you're missing. Save favourites for busy weeknights, lazy Sundays and cold evenings.",
+      "price": 4.99,
+      "ready": false,
+      "demo_url": "",
+      "buy_url": ""
+    },
+    {
+      "name": "My Meal Budget",
+      "slug": "my-meal-budget",
+      "group": "food-cooking",
+      "what_customers_get": "Plan a week of meals that fit your budget. Shares ingredients across meals so nothing rots in the fridge. Builds your shopping list for you. Save the weeks that worked well and use them again. Built for real families with real budgets.",
+      "price": 7.99,
+      "ready": false,
+      "demo_url": "",
+      "buy_url": ""
+    },
+
+    {
+      "name": "Rasta Roots Calendar",
+      "slug": "rasta-roots-calendar",
+      "group": "faith-culture",
+      "what_customers_get": "The important dates of the Rastafari calendar in one place, each with a clear, respectful explanation. Personal reminders and a private journal for your reflections. Reviewed by people with real knowledge and lived experience.",
+      "price": 7.99,
+      "ready": false,
+      "demo_url": "",
+      "buy_url": ""
+    },
+    {
+      "name": "My Christian Year",
+      "slug": "my-christian-year",
+      "group": "faith-culture",
+      "what_customers_get": "The Christian calendar on your phone — great festivals and seasons with short, clear explanations. Private prayer journal, prayer reminders, and simple family activities for every season. Your journal stays private, on your own device.",
+      "price": 7.99,
+      "ready": false,
+      "demo_url": "",
+      "buy_url": ""
+    },
+
+    {
+      "name": "Rock 'n' Roll Legends: My Listening Journey",
+      "slug": "rock-n-roll-legends",
+      "group": "music-entertainment",
+      "what_customers_get": "A fun, personal way to enjoy and rediscover classic rock and roll. Song trivia, personal song rankings, and listening challenges. Links straight to official music services so artists get the credit they deserve.",
+      "price": 4.99,
+      "ready": false,
+      "demo_url": "",
+      "buy_url": ""
+    },
+    {
+      "name": "The Tory Story",
+      "slug": "the-tory-story",
+      "group": "music-entertainment",
+      "what_customers_get": "An interactive history of the Conservative Party — clear timeline, key figures, big debates, and quizzes to test what you learn. Factual and fair; every event has a date and a source. Not here to tell you what to think — here to help you understand the story.",
+      "price": 4.99,
+      "ready": false,
+      "demo_url": "",
+      "buy_url": ""
+    },
+    {
+      "name": "The Labour Story",
+      "slug": "the-labour-story",
+      "group": "music-entertainment",
+      "what_customers_get": "An interactive history of the Labour Party — clear timeline, key figures, big debates, and quizzes to test what you learn. Factual and fair; every event has a date and a source.",
+      "price": 4.99,
+      "ready": false,
+      "demo_url": "",
+      "buy_url": ""
+    },
+    {
+      "name": "Club Night Quiz Kit",
+      "slug": "club-night-quiz-kit",
+      "group": "music-entertainment",
+      "what_customers_get": "Ready-to-run quizzes with rounds already written — general knowledge, music, sport, film, picture rounds and more. Keeps scores and shows a live leaderboard. Prints neat team answer sheets. Perfect for pubs, clubs and fundraisers.",
+      "price": 9.99,
+      "ready": false,
+      "demo_url": "",
+      "buy_url": ""
+    },
+
+    {
+      "name": "Remember Our Stories",
+      "slug": "remember-our-stories",
+      "group": "home-family",
+      "what_customers_get": "Gentle, step-by-step questions to help a loved one share their memories. Record their voice. Add old photographs. Export a beautiful family keepsake for children and grandchildren. Everything stays private on your device until you choose to share.",
+      "price": 12.99,
+      "ready": false,
+      "demo_url": "",
+      "buy_url": ""
+    },
+    {
+      "name": "Wedding Speech Builder",
+      "slug": "wedding-speech-builder",
+      "group": "home-family",
+      "what_customers_get": "Simple questions turn your answers into a warm, funny, heartfelt wedding speech — at the right length, in the right order, sounding like you. Edit until perfect, then print neat cue cards for the day.",
+      "price": 7.99,
+      "ready": false,
+      "demo_url": "",
+      "buy_url": ""
+    },
+    {
+      "name": "Garden Year",
+      "slug": "garden-year",
+      "group": "home-family",
+      "what_customers_get": "A personalised planting calendar built for your space — garden, allotment, raised beds or balcony pots. Month-by-month advice on what to sow, plant out and harvest. Watering reminders and a photo diary of your garden through the seasons.",
+      "price": 7.99,
+      "ready": false,
+      "demo_url": "",
+      "buy_url": ""
+    }
+  ]
+}

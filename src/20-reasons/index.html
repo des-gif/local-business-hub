@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>20 reasons you haven&rsquo;t sorted AI yet &mdash; and how we fix each one | Webb AI</title>
+<meta name="description" content="20 honest reasons people haven&rsquo;t sorted AI yet &mdash; and how Webb AI&rsquo;s AI Business Starter Pack sorts every one. One package. 20 connected tools. £2,495 setup + £49/month, plus VAT.">
+<meta property="og:title" content="20 reasons you haven&rsquo;t sorted AI yet &mdash; and how we fix each one.">
+<meta property="og:description" content="One package. 20 connected tools. Your business, AI-ready. £2,495 setup + £49/month, plus VAT.">
+<meta name="theme-color" content="#080D1F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/webb-v2.css">
+<style>
+:root{
+  --r-navy:#080D1F; --r-navy-2:#0D1328; --r-panel:#101A3A;
+  --r-lime:#c5fa3f; --r-lime-2:#b6ee2e; --r-ink:#F6F3ED; --r-mute:#9AA6C8; --r-line:#1E2A52;
+}
+.r20{color:var(--r-ink);background:var(--r-navy);min-height:100vh;position:relative;overflow:hidden}
+.r20__bg{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.r20__bg::before,.r20__bg::after{content:"";position:absolute;border-radius:50%;filter:blur(110px);opacity:.55}
+.r20__bg::before{top:-200px;right:-180px;width:640px;height:640px;background:radial-gradient(circle,#2457FF 0%,rgba(36,87,255,0) 60%)}
+.r20__bg::after{bottom:-180px;left:-140px;width:520px;height:520px;background:radial-gradient(circle,#c5fa3f 0%,rgba(197,250,63,0) 70%);opacity:.18}
+
+.r20__wrap{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:clamp(36px,6vw,80px) clamp(20px,4vw,40px) clamp(60px,8vw,110px)}
+
+.r20__head{text-align:center;max-width:860px;margin:0 auto 34px}
+.r20__eyebrow{color:var(--r-lime);font-family:Manrope,sans-serif;font-weight:800;letter-spacing:.2em;font-size:12.5px;margin:0 0 16px;text-transform:uppercase}
+.r20__head h1{font-family:Manrope,sans-serif;font-weight:800;font-size:clamp(34px,5.4vw,64px);line-height:1.08;letter-spacing:-.01em;margin:0 0 18px}
+.r20__head h1 em{font-style:normal;color:var(--r-lime)}
+.r20__head p{color:#D5DCF2;font-size:clamp(16px,1.3vw,18px);line-height:1.55;max-width:680px;margin:0 auto 22px}
+
+.r20__controls{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:4px 0 32px}
+.r20__btn{display:inline-flex;align-items:center;gap:10px;font-family:Manrope,sans-serif;font-weight:800;font-size:15px;padding:12px 20px;border-radius:12px;border:0;cursor:pointer;text-decoration:none;transition:transform .15s,background .15s,color .15s,border-color .15s}
+.r20__btn--lime{background:var(--r-lime);color:#071027;box-shadow:0 10px 30px rgba(197,250,63,.22)}
+.r20__btn--lime:hover{background:var(--r-lime-2);transform:translateY(-1px)}
+.r20__btn--ghost{background:transparent;color:var(--r-ink);border:1.5px solid rgba(255,255,255,.3)}
+.r20__btn--ghost:hover{border-color:var(--r-lime);color:var(--r-lime);transform:translateY(-1px)}
+.r20__btn:focus-visible{outline:3px solid var(--r-lime);outline-offset:3px}
+
+/* ============== GRID ============== */
+.r20__grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin:0 auto}
+@media (max-width:1100px){.r20__grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.r20__grid{grid-template-columns:1fr}}
+
+.r20__card{position:relative;aspect-ratio:1/1;perspective:1600px;cursor:pointer;outline:none;border:0;background:transparent;padding:0;font-family:inherit;color:inherit;text-align:left;width:100%}
+.r20__card:focus-visible{box-shadow:0 0 0 3px var(--r-lime);border-radius:18px}
+@media (max-width:1100px){.r20__card{aspect-ratio:5/4}}
+
+.r20__card-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.22,.9,.23,1)}
+.r20__card.is-flipped .r20__card-inner{transform:rotateY(180deg)}
+.r20__face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;display:grid;padding:22px 22px;box-shadow:0 14px 40px rgba(0,0,0,.28)}
+.r20__face-inner{align-self:stretch;display:flex;flex-direction:column;justify-content:space-between;width:100%}
+.r20__face--front{background:linear-gradient(140deg,#0D1328 0%,#101A3A 100%);border:1px solid var(--r-line)}
+.r20__face--back{background:linear-gradient(140deg,#101A3A 0%,#0D1328 100%);border:1.5px solid rgba(197,250,63,.4);transform:rotateY(180deg)}
+.r20__num{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:999px;background:var(--r-lime);color:#071027;font-family:Manrope,sans-serif;font-weight:800;font-size:13.5px;letter-spacing:.02em}
+.r20__face--back .r20__num{background:rgba(197,250,63,.2);color:var(--r-lime);border:1px solid rgba(197,250,63,.5)}
+.r20__face-label{display:block;font-family:Manrope,sans-serif;font-weight:800;letter-spacing:.2em;font-size:11.5px;color:var(--r-mute);margin:12px 0 10px;text-transform:uppercase}
+.r20__face--back .r20__face-label{color:var(--r-lime)}
+.r20__face-text{font-family:Manrope,sans-serif;font-weight:700;font-size:clamp(17px,1.5vw,20px);line-height:1.3;letter-spacing:-.005em;margin:0;color:var(--r-ink)}
+.r20__face-hint{margin:14px 0 0;color:var(--r-mute);font-family:Inter,sans-serif;font-weight:500;font-size:12.5px}
+.r20__face--back .r20__face-hint{color:rgba(197,250,63,.7)}
+
+/* Reduced motion: no 3D flip — crossfade instead */
+@media (prefers-reduced-motion:reduce){
+  .r20__card-inner{transition:none}
+  .r20__card.is-flipped .r20__card-inner{transform:none}
+  .r20__face{backface-visibility:visible;-webkit-backface-visibility:visible;transition:opacity .25s ease}
+  .r20__face--back{transform:none;opacity:0;pointer-events:none}
+  .r20__card.is-flipped .r20__face--front{opacity:0;pointer-events:none}
+  .r20__card.is-flipped .r20__face--back{opacity:1;pointer-events:auto}
+}
+
+/* ============== FINISH BAND ============== */
+.r20__finish{margin:56px auto 0;max-width:900px;text-align:center;background:linear-gradient(160deg,#0D1328 0%,#101A3A 100%);border:1px solid var(--r-line);border-radius:22px;padding:clamp(28px,4vw,48px) clamp(20px,4vw,40px);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.r20__finish h2{font-family:Manrope,sans-serif;font-weight:800;font-size:clamp(28px,4vw,42px);line-height:1.1;letter-spacing:-.01em;margin:0 0 10px}
+.r20__finish h2 em{font-style:normal;color:var(--r-lime)}
+.r20__finish p{color:#D5DCF2;font-size:clamp(15px,1.3vw,18px);line-height:1.55;margin:0 auto 22px;max-width:620px}
+.r20__finish-price{font-family:Manrope,sans-serif;font-weight:800;color:var(--r-lime);font-size:clamp(20px,2.4vw,26px);margin:0 0 20px;line-height:1.1}
+.r20__finish-price .r20__vat{color:var(--r-mute);font-weight:600;font-size:.7em;margin-left:8px;letter-spacing:.06em;text-transform:uppercase}
+.r20__finish .r20__ctas{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+</style>
+<script src="/js/webb-v2.js" defer></script>
+</head>
+<body>
+
+<!-- ============== NAV ============== -->
+<header class="nav" id="nav">
+  <div class="container nav__inner">
+    <a class="brand" href="/" aria-label="Webb AI home">
+      <span class="brand__mark" aria-hidden="true"></span>
+      <span>WEBB AI</span>
+    </a>
+    <nav class="nav__links" aria-label="Primary">
+      <a href="/welcome" class="nav__welcome">Welcome</a>
+      <a href="/">Home</a>
+      <a href="/ai-starter-pack/" style="color:#c5fa3f;font-weight:800;">AI Starter Pack</a>
+      <a href="/#business-websites">Business websites</a>
+      <a href="/app-shop/">App Shop</a>
+      <a href="/#our-work">Our work</a>
+      <a href="/#about">About</a>
+      <a href="/#book-a-demo">Book a demo</a>
+    </nav>
+    <a class="btn btn--primary nav__cta" href="#" data-open-enquiry data-interest="General enquiry">Let's talk</a>
+    <button class="nav__burger" type="button" aria-label="Menu" aria-expanded="false" id="nav-burger">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="r20" id="top">
+  <div class="r20__bg" aria-hidden="true"></div>
+
+  <div class="r20__wrap">
+
+    <div class="r20__head">
+      <p class="r20__eyebrow">AI Starter Pack</p>
+      <h1>20 reasons you haven&rsquo;t sorted AI yet <em>&mdash; and how we fix each one.</em></h1>
+      <p>Tap any card to see how the pack helps.</p>
+      <div class="r20__controls">
+        <button type="button" class="r20__btn r20__btn--ghost" id="revealAllBtn" aria-pressed="false">Reveal all</button>
+      </div>
+    </div>
+
+    <div class="r20__grid" id="reasonsGrid" aria-label="20 reasons you haven't sorted AI yet"></div>
+
+    <section class="r20__finish" aria-label="Sound familiar — Starter Pack">
+      <h2>Sound familiar? <em>Let&rsquo;s sort it.</em></h2>
+      <p>One package. 20 connected tools. Your business, AI-ready.</p>
+      <p class="r20__finish-price">&pound;2,495 setup + &pound;49 per month <span class="r20__vat">plus VAT</span></p>
+      <div class="r20__ctas">
+        <a class="r20__btn r20__btn--lime" href="/ai-starter-pack/">
+          See the AI Starter Pack
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a class="r20__btn r20__btn--ghost" href="#" data-open-enquiry data-interest="AI Business Starter Pack">Talk to us</a>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<!-- ============== FOOTER ============== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div>
+        <a class="brand" href="/" style="margin-bottom:18px;">
+          <span class="brand__mark" aria-hidden="true"></span>
+          <span>WEBB AI</span>
+        </a>
+        <p class="footer__brand">Beautiful websites and practical digital tools for growing local businesses.</p>
+      </div>
+      <div class="footer__col">
+        <h4>Businesses</h4>
+        <a href="/#business-websites">Websites from £495</a>
+        <a href="/ai-starter-pack/">AI Starter Pack</a>
+        <a href="/app-shop/">App Shop</a>
+        <a href="/kit.html">AI marketing kits</a>
+        <a href="/#our-work">Our work</a>
+      </div>
+      <div class="footer__col">
+        <h4>Company</h4>
+        <a href="/#about">About</a>
+        <a href="/refer/">Affiliates</a>
+        <a href="/welcome">Welcome page</a>
+        <a href="mailto:info@webbcareconsultancy.com">info@webbcareconsultancy.com</a>
+        <a href="tel:+447876453800">07876 453800</a>
+      </div>
+    </div>
+    <div class="footer__legal">
+      <span>© 2026 Webb AI. All rights reserved.</span>
+      <span>Webb AI is a trading name of Webb Care Consultancy Limited, 20&ndash;22 Wenlock Road, London N1 7GU. Registered in England &amp; Wales, company number 13926277.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============== Enquiry dialog (local copy, Starter Pack first) ============== -->
+<div class="dialog" id="enquiry-dialog" role="dialog" aria-modal="true" aria-labelledby="enq-title" aria-hidden="true">
+  <div class="dialog__panel">
+    <button class="dialog__close" type="button" aria-label="Close" id="enq-close">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <h2 id="enq-title">Send us an enquiry</h2>
+    <p class="sub">A real person from the team reads every one of these and replies within a working day.</p>
+    <form id="enquiry-form" action="/.netlify/functions/enquiry" method="POST" novalidate>
+      <input type="text" name="company-website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;">
+      <div class="form-field">
+        <label for="enq-interest">Interested in</label>
+        <select id="enq-interest" name="type" required>
+          <option value="AI Business Starter Pack">AI Business Starter Pack</option>
+          <option value="General enquiry">General enquiry</option>
+          <option value="Business website">Business website</option>
+          <option value="Talk to us">Talk to us (call back)</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label for="enq-name">Your name</label>
+        <input type="text" id="enq-name" name="name" required autocomplete="name">
+      </div>
+      <div class="form-field">
+        <label for="enq-email">Email</label>
+        <input type="email" id="enq-email" name="email" required autocomplete="email">
+      </div>
+      <div class="form-field">
+        <label for="enq-phone">Phone (optional)</label>
+        <input type="tel" id="enq-phone" name="phone" autocomplete="tel">
+      </div>
+      <div class="form-field">
+        <label for="enq-message">Short message (optional)</label>
+        <textarea id="enq-message" name="message" placeholder="A sentence or two is plenty &mdash; we&rsquo;ll ask questions in the reply."></textarea>
+      </div>
+      <button class="btn btn--primary btn--lg" type="submit" style="width:100%; justify-content:center;">
+        Send my enquiry
+      </button>
+      <p class="form-err" id="enq-err"></p>
+      <p class="form-ok" id="enq-ok">Thanks &mdash; your enquiry is on its way. We&rsquo;ll reply within a working day.</p>
+      <p class="dialog__foot">Or email <a class="link" href="mailto:info@webbcareconsultancy.com">info@webbcareconsultancy.com</a> &middot; call <a class="link" href="tel:+447876453800">07876 453800</a>.</p>
+    </form>
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  var REASONS = [
+    {q:"I haven’t got time.",                                        a:"We build and set it up for you."},
+    {q:"I don’t know where to start.",                                a:"We start for you, with one pack that covers the essentials."},
+    {q:"There are too many tools to choose from.",                         a:"We’ve already chosen and tested them. You get one connected setup."},
+    {q:"I’m scared of getting it wrong.",                             a:"We build it, test it and support it, so you’re never on your own."},
+    {q:"I tried ChatGPT and didn’t know what to do next.",            a:"We turn AI into real jobs: answering customers, quotes, bookings, follow-ups."},
+    {q:"I’m not a techy person.",                                     a:"You don’t need to be. If you can use a phone, you can use this."},
+    {q:"I don’t trust it with my customers’ details.",           a:"We set it up properly, with your data kept in your accounts."},
+    {q:"AI is for big companies.",                                         a:"This pack is built for small businesses and sole traders."},
+    {q:"It must cost a fortune.",                                          a:"One price: £2,495 setup and £49 a month, plus VAT."},
+    {q:"Nothing talks to anything.",                                       a:"We connect your tools."},
+    {q:"I’m already paying for loads of subscriptions.",              a:"One pack replaces a pile of separate bits."},
+    {q:"Who do I call when something breaks?",                             a:"Us. Support is included."},
+    {q:"I don’t want to sound like a robot to my customers.",         a:"Everything is written in your voice and your brand."},
+    {q:"I don’t know what can be automated.",                         a:"We look at how you work and automate the repetitive parts."},
+    {q:"I’m too busy running the business.",                          a:"That’s exactly why we do it for you."},
+    {q:"I can’t make videos or content.",                             a:"Your business film, service films and social clips are included."},
+    {q:"People can’t find me online.",                                a:"Your new website is built to be found on Google and in AI search."},
+    {q:"AI changes every week.",                                           a:"We keep up so you don’t have to, with a yearly design refresh included."},
+    {q:"I’ll do it myself one day.",                                  a:"One day rarely comes. Your competitors are doing it now."},
+    {q:"I don’t want to be left behind.",                             a:"You won’t be. One pack makes you AI-ready."}
+  ];
+
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;','\'':'&#39;'}[c]); }); }
+
+  var grid = document.getElementById('reasonsGrid');
+  var html = '';
+  for (var i = 0; i < REASONS.length; i++) {
+    var r = REASONS[i];
+    html +=
+      '<button type="button" class="r20__card" data-idx="' + (i+1) + '" aria-pressed="false" aria-label="Reason ' + (i+1) + ': ' + esc(r.q) + '. Tap to see how the pack helps.">' +
+        '<span class="r20__card-inner">' +
+          '<span class="r20__face r20__face--front">' +
+            '<span class="r20__face-inner">' +
+              '<span class="r20__num">' + (i+1) + '</span>' +
+              '<span>' +
+                '<span class="r20__face-label">The reason</span>' +
+                '<p class="r20__face-text">&ldquo;' + esc(r.q) + '&rdquo;</p>' +
+              '</span>' +
+              '<span class="r20__face-hint">Tap to see how the pack helps</span>' +
+            '</span>' +
+          '</span>' +
+          '<span class="r20__face r20__face--back">' +
+            '<span class="r20__face-inner">' +
+              '<span class="r20__num">' + (i+1) + '</span>' +
+              '<span>' +
+                '<span class="r20__face-label">How the pack helps</span>' +
+                '<p class="r20__face-text">' + esc(r.a) + '</p>' +
+              '</span>' +
+              '<span class="r20__face-hint">Tap to flip back</span>' +
+            '</span>' +
+          '</span>' +
+        '</span>' +
+      '</button>';
+  }
+  grid.innerHTML = html;
+
+  var cards = Array.prototype.slice.call(grid.querySelectorAll('.r20__card'));
+  cards.forEach(function(card){
+    card.addEventListener('click', function(ev){
+      ev.preventDefault();
+      var on = card.classList.toggle('is-flipped');
+      card.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  });
+
+  var revealBtn = document.getElementById('revealAllBtn');
+  var allOn = false;
+  function setAll(on){
+    allOn = on;
+    cards.forEach(function(card){
+      card.classList.toggle('is-flipped', on);
+      card.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    revealBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    revealBtn.textContent = on ? 'Hide all' : 'Reveal all';
+  }
+  revealBtn.addEventListener('click', function(){ setAll(!allOn); });
+})();
+</script>
+
+</body>
+</html>

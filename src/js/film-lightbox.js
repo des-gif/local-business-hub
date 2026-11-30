@@ -199,7 +199,7 @@
   }
 
   function wire() {
-    var selectors = ['.sec-screen3__hit', '.sec-screen2__hit', '.sec-screen__play', '.hero-film__hit', 'button.short'];
+    var selectors = ['.sec-screen3__hit', '.sec-screen2__hit', '.sec-screen__play', '.hero-film__hit', 'button.short', '.wd-watch-film-btn', '.card-play-btn'];
     document.querySelectorAll(selectors.join(', ')).forEach(function (btn) {
       if (btn.getAttribute('data-lb-wired') === '1') return;
       btn.setAttribute('data-lb-wired', '1');

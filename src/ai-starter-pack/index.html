@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Business Starter Pack — Webb AI</title>
+<meta name="description" content="Your website, AI assistant, business tool, films and essentials — one connected pack for £2,495 setup plus £49/month. Built around your business.">
+<meta property="og:title" content="Webb AI — AI Business Starter Pack">
+<meta property="og:description" content="Your website, AI tools, films and business essentials — built around you. £2,495 setup + £49/month.">
+<meta name="theme-color" content="#080D1F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/webb-v2.css">
+
+<!-- ====================================================================
+     EDIT HERE — prices, package details, feature list.  All content for
+     this page lives below in one block so Des (or future Albert) can
+     adjust in a single place without hunting through the DOM.
+     ==================================================================== -->
+<style>
+:root{
+  /* Palette: inherit navy/cobalt/ivory from webb-v2.css */
+  --sp-navy:#080D1F; --sp-navy-2:#0D1328; --sp-panel:#101A3A;
+  --sp-cobalt:#2457FF; --sp-electric:#c5fa3f; --sp-ink:#F6F3ED;
+  --sp-mute:#9AA6C8; --sp-line:#1E2A52;
+  --sp-radius:18px; --sp-radius-sm:12px;
+}
+@media (prefers-reduced-motion: reduce){
+  .sp *,.sp *::before,.sp *::after{transition:none!important;animation:none!important}
+}
+
+.sp{color:var(--sp-ink);background:var(--sp-navy);min-height:100vh;position:relative;overflow:hidden}
+.sp .container{max-width:1240px;margin:0 auto;padding:0 clamp(16px,3vw,32px);position:relative;z-index:2}
+
+/* ---------- Background glow (top right, mimics design) ---------- */
+.sp__bg{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+.sp__bg::before,.sp__bg::after{content:"";position:absolute;border-radius:50%;filter:blur(90px);opacity:.75}
+.sp__bg::before{top:-220px;right:-200px;width:700px;height:700px;background:radial-gradient(circle,#2457FF 0%,rgba(36,87,255,0) 60%)}
+.sp__bg::after{top:-60px;right:120px;width:360px;height:360px;background:radial-gradient(circle,#4F7BFF 0%,rgba(79,123,255,0) 70%)}
+
+/* ---------- Hero ---------- */
+.sp-hero{padding:56px 0 20px;position:relative}
+.sp-hero .eyebrow{color:#C9D2EE;font-family:Manrope,sans-serif;font-weight:700;letter-spacing:.2em;font-size:12.5px;margin:0 0 20px;text-transform:uppercase}
+.sp-hero__logo{display:block;max-width:360px;width:100%;height:auto;margin:0 0 24px;border-radius:14px}
+.sp-hero__20-link{display:inline-block;color:#D5DCF2;font-family:Manrope,sans-serif;font-weight:700;font-size:13.5px;letter-spacing:.02em;text-decoration:underline;text-underline-offset:3px;margin:0 0 18px}
+.sp-hero__20-link:hover{color:var(--sp-electric,#c5fa3f)}
+@media (max-width:640px){.sp-hero__logo{max-width:280px;margin:0 0 20px}}
+.sp-hero__grid{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center}
+@media (max-width:980px){.sp-hero__grid{grid-template-columns:1fr;gap:32px}}
+.sp-hero h1{font-family:Manrope,sans-serif;font-weight:800;font-size:clamp(40px,5.6vw,72px);line-height:1.02;letter-spacing:-.015em;margin:0 0 18px;color:var(--sp-ink)}
+.sp-hero__lead{font-size:clamp(16px,1.4vw,19px);color:#D5DCF2;max-width:560px;margin:0 0 14px;line-height:1.55}
+.sp-hero__trade{color:var(--sp-electric);font-weight:700;text-decoration:none;font-size:14.5px;display:inline-block;margin:0 0 28px}
+.sp-hero__trade:hover{text-decoration:underline}
+
+/* ---------- Price card ---------- */
+.sp-price{background:rgba(13,19,40,.65);border:1px solid var(--sp-line);border-radius:var(--sp-radius);padding:22px 24px;max-width:520px;backdrop-filter:blur(6px)}
+.sp-price__row{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.sp-price__big{font-family:Manrope,sans-serif;font-weight:800;color:var(--sp-electric);font-size:clamp(34px,4vw,46px);line-height:1}
+.sp-price__suffix{font-family:Manrope,sans-serif;color:var(--sp-ink);font-weight:700;font-size:18px}
+.sp-price__monthly{display:block;color:#C9D2EE;font-size:15.5px;margin:6px 0 0;font-weight:600}
+.sp-price__vat{color:var(--sp-mute);font-size:12.5px;margin:4px 0 0}
+.sp-price__ctas{display:flex;gap:12px;align-items:center;margin:18px 0 0;flex-wrap:wrap}
+.btn-sp{background:var(--sp-electric);color:#071027;font-family:Manrope,sans-serif;font-weight:800;border:0;border-radius:11px;padding:13px 20px;cursor:pointer;font-size:15px;display:inline-flex;align-items:center;gap:10px;text-decoration:none;box-shadow:0 10px 30px rgba(197,250,63,.22);transition:transform .15s,background .15s}
+.btn-sp:hover{background:#b6ee2e;transform:translateY(-1px)}
+.btn-sp:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.btn-sp .arr{width:14px;height:14px}
+.btn-link{color:var(--sp-ink);text-decoration:none;font-weight:600;font-size:14.5px;border-bottom:1px solid rgba(246,243,237,.3);padding:2px 0}
+.btn-link:hover{border-color:var(--sp-electric);color:var(--sp-electric)}
+
+/* ---------- Hero visual (devices) ---------- */
+.sp-hero__visual{position:relative;min-height:380px;display:grid;place-items:center}
+.sp-stage{position:relative;width:100%;max-width:520px;aspect-ratio:1/.78}
+.sp-dev{position:absolute;border-radius:14px;overflow:hidden;background:#0a1026;box-shadow:0 20px 55px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.05)}
+.sp-dev img,.sp-dev video{display:block;width:100%;height:100%;object-fit:cover}
+.sp-laptop{top:8%;left:10%;width:72%;aspect-ratio:16/10;border:1px solid rgba(255,255,255,.08)}
+.sp-laptop::after{content:"";position:absolute;left:-6%;right:-6%;bottom:-5%;height:7%;background:linear-gradient(180deg,#1E2A52,#0D1328);border-radius:0 0 18px 18px;z-index:-1}
+.sp-phone{top:28%;right:4%;width:26%;aspect-ratio:9/19;border-radius:22px;border:1px solid rgba(255,255,255,.1);box-shadow:0 18px 40px rgba(0,0,0,.6)}
+.sp-film{top:62%;left:4%;width:36%;aspect-ratio:16/10;border-radius:12px}
+.sp-film .play{position:absolute;inset:0;display:grid;place-items:center;background:rgba(10,18,38,.25);pointer-events:none}
+.sp-film .play span{width:48px;height:48px;background:var(--sp-electric);border-radius:50%;display:grid;place-items:center;box-shadow:0 8px 22px rgba(57,255,20,.35)}
+.sp-film .play svg{width:20px;height:20px;color:#071027;margin-left:3px}
+.sp-pill{position:absolute;top:16%;right:1%;background:var(--sp-electric);color:#071027;font-family:Manrope,sans-serif;font-weight:800;font-size:11px;letter-spacing:.08em;padding:4px 10px;border-radius:7px;text-transform:uppercase}
+@media (max-width:980px){.sp-hero__visual{min-height:340px}.sp-stage{max-width:460px}}
+@media (max-width:560px){.sp-stage{max-width:380px}.sp-pill{display:none}}
+
+/* ---------- Features section ---------- */
+.sp-features{padding:48px 0 32px;position:relative;z-index:2}
+.sp-features__head{text-align:center;max-width:860px;margin:0 auto 36px}
+.sp-features__head h2{font-family:Manrope,sans-serif;font-weight:800;font-size:clamp(28px,3.5vw,42px);line-height:1.12;margin:0;letter-spacing:-.01em}
+.sp-features__head h2 em{color:var(--sp-electric);font-style:normal}
+
+.sp-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.sp-cards > :nth-child(4),.sp-cards > :nth-child(5){grid-column:span 1}
+@media (max-width:1040px){.sp-cards{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.sp-cards{grid-template-columns:1fr}}
+
+.sp-card{background:var(--sp-panel);border:1px solid var(--sp-line);border-radius:var(--sp-radius);padding:0;overflow:hidden;display:block}
+.sp-card > summary{list-style:none;cursor:default;padding:20px 22px 12px;display:flex;align-items:center;gap:14px}
+.sp-card > summary::-webkit-details-marker{display:none}
+.sp-card__num{font-family:Manrope,sans-serif;font-weight:800;color:var(--sp-mute);font-size:14px;letter-spacing:.06em}
+.sp-card__icon{width:40px;height:40px;background:rgba(36,87,255,.14);border:1px solid rgba(36,87,255,.35);border-radius:10px;display:grid;place-items:center;color:#5E8CFF;flex-shrink:0}
+.sp-card__icon svg{width:22px;height:22px;stroke-width:2.2}
+.sp-card__title{font-family:Manrope,sans-serif;font-weight:800;color:var(--sp-ink);font-size:18px;margin:0;flex:1}
+.sp-card__chip{display:none;background:rgba(57,255,20,.1);color:var(--sp-electric);border:1px solid rgba(57,255,20,.35);font-family:Manrope,sans-serif;font-weight:700;font-size:11px;padding:3px 9px;border-radius:999px;letter-spacing:.04em}
+.sp-card__chev{display:none;width:20px;height:20px;color:var(--sp-mute);transition:transform .25s}
+.sp-card[open] .sp-card__chev{transform:rotate(180deg)}
+.sp-card__body{padding:4px 22px 18px}
+.sp-card ul{list-style:none;margin:8px 0 10px;padding:0;display:grid;gap:10px}
+.sp-card ul li{color:#D5DCF2;font-size:14.5px;line-height:1.5;display:flex;gap:12px;align-items:flex-start}
+.sp-card ul li .n{font-family:Manrope,sans-serif;color:var(--sp-electric);font-weight:800;min-width:22px;font-size:14px;margin-top:1px}
+.sp-card__see{display:inline-flex;align-items:center;gap:6px;color:#8DB1FF;font-size:13px;font-weight:600;margin-top:8px;text-decoration:none;border-bottom:1px dashed rgba(141,177,255,.35);padding-bottom:1px}
+.sp-card__see:hover{color:var(--sp-electric);border-color:var(--sp-electric)}
+
+/* Mobile accordion mode */
+@media (max-width:640px){
+  .sp-card{display:block}
+  .sp-card > summary{cursor:pointer;padding:16px 18px}
+  .sp-card__chip{display:inline-flex}
+  .sp-card__chev{display:block;margin-left:4px}
+  .sp-card:not([open]) .sp-card__body{display:none}
+  .sp-card > summary:focus-visible{outline:3px solid var(--sp-electric);outline-offset:2px;border-radius:12px}
+}
+
+/* ---------- Promises ---------- */
+.sp-promises{padding:32px 0 20px;position:relative;z-index:2}
+.sp-promises__row{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;background:var(--sp-navy-2);border:1px solid var(--sp-line);border-radius:var(--sp-radius);padding:22px 24px}
+@media (max-width:760px){.sp-promises__row{grid-template-columns:1fr;gap:18px}}
+.sp-promise{display:flex;gap:14px;align-items:flex-start}
+.sp-promise__ic{width:42px;height:42px;border-radius:11px;background:rgba(57,255,20,.12);border:1px solid rgba(57,255,20,.35);color:var(--sp-electric);display:grid;place-items:center;flex-shrink:0}
+.sp-promise__ic svg{width:22px;height:22px}
+.sp-promise p{margin:0;font-size:14.5px;color:#D5DCF2;line-height:1.5}
+.sp-promise p b{color:var(--sp-ink);font-family:Manrope,sans-serif;font-weight:800;display:block;margin-bottom:3px;font-size:15px}
+.sp-footnote{text-align:center;color:var(--sp-mute);font-size:13px;margin:18px 0 0}
+
+/* ---------- Package details ---------- */
+.sp-package{padding:36px 0 36px;position:relative;z-index:2}
+.sp-package__box{background:var(--sp-navy-2);border:1px solid var(--sp-line);border-radius:var(--sp-radius);padding:28px 30px}
+.sp-package h2{font-family:Manrope,sans-serif;font-weight:800;font-size:clamp(22px,2.6vw,28px);margin:0 0 6px;color:var(--sp-ink)}
+.sp-package__sub{color:var(--sp-mute);margin:0 0 22px;font-size:14px}
+.sp-package__grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px 32px}
+@media (max-width:720px){.sp-package__grid{grid-template-columns:1fr}}
+.sp-package__row{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid var(--sp-line);font-size:14.5px}
+.sp-package__row:last-child{border-bottom:0}
+.sp-package__row b{color:var(--sp-ink);font-family:Manrope,sans-serif;font-weight:700}
+.sp-package__row span{color:#C9D2EE;text-align:right;max-width:60%}
+.sp-package__notes{margin:22px 0 0;font-size:13px;color:var(--sp-mute);line-height:1.55}
+.sp-package__notes li{margin-bottom:6px}
+
+/* ---------- Final CTA ---------- */
+.sp-final{padding:60px 0 100px;text-align:center;position:relative;z-index:2}
+.sp-final h2{font-family:Manrope,sans-serif;font-weight:800;font-size:clamp(28px,3.6vw,42px);line-height:1.15;margin:0 0 22px}
+.sp-final .btn-sp{font-size:17px;padding:16px 28px}
+
+/* ---------- Dialog (scoped) ---------- */
+.dialog{display:none}
+.dialog.is-open{display:grid;place-items:center;position:fixed;inset:0;background:rgba(3,6,16,.78);z-index:200;padding:16px}
+.dialog__panel{background:var(--sp-navy-2);border:1px solid var(--sp-line);border-radius:var(--sp-radius);padding:28px;width:min(500px,100%);max-height:90vh;overflow:auto;position:relative}
+.dialog__close{position:absolute;top:14px;right:14px;background:transparent;border:0;color:var(--sp-mute);cursor:pointer;padding:6px;border-radius:8px}
+.dialog__close:hover{background:rgba(255,255,255,.06);color:var(--sp-ink)}
+.dialog__panel h2{font-family:Manrope,sans-serif;font-weight:800;margin:0 0 6px;font-size:22px;color:var(--sp-ink)}
+.dialog__panel .sub{color:var(--sp-mute);margin:0 0 18px;font-size:14px}
+.dialog .form-field{display:grid;gap:6px;margin-bottom:12px;font-size:13.5px;font-weight:600;color:#C9D2EE}
+.dialog .form-field input,.dialog .form-field select,.dialog .form-field textarea{background:var(--sp-navy);border:1px solid var(--sp-line);border-radius:10px;padding:11px 13px;color:var(--sp-ink);font-size:15px;font-family:inherit;outline:none}
+.dialog .form-field input:focus,.dialog .form-field select:focus,.dialog .form-field textarea:focus{border-color:var(--sp-electric)}
+.dialog .form-field textarea{min-height:68px;resize:vertical}
+.dialog .form-err{color:#FF6B7A;margin:10px 0 0;font-size:14px;display:none}
+.dialog .form-ok{color:var(--sp-electric);margin:10px 0 0;font-size:14px;display:none}
+.dialog .dialog__foot{color:var(--sp-mute);font-size:13px;margin:12px 0 0;text-align:center}
+.dialog .dialog__foot .link{color:var(--sp-ink);border-bottom:1px solid var(--sp-line)}
+
+.backlink{display:inline-flex;align-items:center;gap:6px;color:var(--sp-mute);font-size:14px;margin:18px 0 0;text-decoration:none;position:relative;z-index:2}
+.backlink:hover{color:var(--sp-electric)}
+</style>
+</head>
+<body>
+
+<!-- ============== NAV (copied from home; identical except aria-current) ============== -->
+<header class="nav" id="nav">
+  <div class="container nav__inner">
+    <a class="brand" href="/" aria-label="Webb AI home">
+      <span class="brand__mark" aria-hidden="true"></span>
+      <span>WEBB AI</span>
+    </a>
+    <nav class="nav__links" aria-label="Primary">
+      <a href="/welcome" class="nav__welcome">Welcome</a>
+      <a href="/">Home</a>
+      <a href="/ai-starter-pack/" style="color:#c5fa3f;font-weight:800;">AI Starter Pack</a>
+      <a href="/#business-websites">Business websites</a>
+      <a href="/app-shop/">App Shop</a>
+      <a href="/#our-work">Our work</a>
+      <a href="/#about">About</a>
+      <a href="/#book-a-demo">Book a demo</a>
+    </nav>
+    <a class="btn btn--primary nav__cta" href="#" data-open-enquiry data-interest="General enquiry">Let's talk</a>
+    <button class="nav__burger" type="button" aria-label="Menu" aria-expanded="false" id="nav-burger">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="sp" id="top">
+  <div class="sp__bg" aria-hidden="true"></div>
+
+  <!-- ============== HERO ============== -->
+  <section class="sp-hero">
+    <div class="container">
+      <a class="sp-hero__20-link" href="/20-reasons/">20 reasons you haven&rsquo;t sorted AI yet &rarr;</a>
+      <picture>
+        <source srcset="/img/starter-pack/logo-starter-pack.webp" type="image/webp">
+        <img class="sp-hero__logo" src="/img/starter-pack/logo-starter-pack.png" alt="AI Business Starter Pack by Webb AI — your business, connected." width="900" height="460" fetchpriority="high">
+      </picture>
+      <div class="sp-hero__grid">
+        <div class="sp-hero__copy">
+          <h1>Your business.<br>Ready for what&rsquo;s next.</h1>
+          <p class="sp-hero__lead">Your website, AI tools, films and business essentials &mdash; built around you.</p>
+          <a class="sp-hero__trade" href="/#sectors">See it for your trade &rarr;</a>
+
+          <div class="sp-price" aria-label="Starter Pack price">
+            <div class="sp-price__row">
+              <span class="sp-price__big">&pound;2,495</span>
+              <span class="sp-price__suffix">setup</span>
+            </div>
+            <span class="sp-price__monthly">+ &pound;49 per month &middot; <span style="color:var(--sp-ink)">plus VAT</span></span>
+            <p class="sp-price__vat">All prices are plus VAT. Monthly usage and service allowances agreed before you order.</p>
+            <div class="sp-price__ctas">
+              <a class="btn-sp" href="#" data-open-enquiry data-interest="AI Business Starter Pack">
+                Discuss your starter pack
+                <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </a>
+              <a class="btn-link" href="#features">See everything included</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="sp-hero__visual">
+          <div class="sp-stage" role="img" aria-label="Laptop showing a business website next to a phone running the AI assistant, with a short business film to the side">
+            <div class="sp-dev sp-laptop">
+              <img src="/img/sectors/professional-services-portrait-1.webp" alt="A business website shown on a laptop screen" loading="eager">
+              <span class="sp-pill">LIVE</span>
+            </div>
+            <div class="sp-dev sp-phone">
+              <img src="/img/sectors/professional-services-portrait-2.webp" alt="A phone showing the AI assistant chatting with a customer" loading="eager">
+            </div>
+            <div class="sp-dev sp-film">
+              <img src="/video/professional-services-website.jpg" alt="Thumbnail of a short business film with a play button" loading="lazy">
+              <span class="play" aria-hidden="true"><span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== FEATURES ============== -->
+  <section class="sp-features" id="features">
+    <div class="container">
+      <div class="sp-features__head">
+        <h2>One connected pack. <em>20 useful essentials.</em></h2>
+      </div>
+
+      <div class="sp-cards" role="list">
+        <!-- CARD 01 -->
+        <details class="sp-card" role="listitem" open>
+          <summary>
+            <span class="sp-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/><path d="M12 8v4"/><circle cx="12" cy="14.5" r=".8" fill="currentColor"/></svg></span>
+            <h3 class="sp-card__title"><span class="sp-card__num">01 &middot;</span> Website &amp; AI</h3>
+            <span class="sp-card__chip">4 included</span>
+            <svg class="sp-card__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+          </summary>
+          <div class="sp-card__body">
+            <ul>
+              <li><span class="n">1</span>Your website, including AI assistant, business tool, enquiry inbox and automatic replies.</li>
+              <li><span class="n">2</span>Automatic customer review requests.</li>
+              <li><span class="n">3</span>Repeat-work reminders.</li>
+              <li><span class="n">4</span>Google Business Profile setup support.</li>
+            </ul>
+            <a class="sp-card__see" href="/sectors/professional-services/">See how it works &rarr;</a>
+          </div>
+        </details>
+
+        <!-- CARD 02 -->
+        <details class="sp-card" role="listitem" open>
+          <summary>
+            <span class="sp-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polygon points="4 4 10 4 10 20 4 20 4 4"/><polygon points="14 4 20 4 20 20 14 20 14 4"/><polygon points="22 12 13 6 13 18 22 12" fill="currentColor" stroke="none"/></svg></span>
+            <h3 class="sp-card__title"><span class="sp-card__num">02 &middot;</span> Films &amp; brand</h3>
+            <span class="sp-card__chip">4 included</span>
+            <svg class="sp-card__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+          </summary>
+          <div class="sp-card__body">
+            <ul>
+              <li><span class="n">5</span>Business film, service films and social media films.</li>
+              <li><span class="n">6</span>Logo, colours and fonts.</li>
+              <li><span class="n">7</span>Digital business card with a QR code.</li>
+              <li><span class="n">8</span>Printable flyer and leaflet with a website QR code.</li>
+            </ul>
+            <a class="sp-card__see" href="/#sectors">See sample films &rarr;</a>
+          </div>
+        </details>
+
+        <!-- CARD 03 -->
+        <details class="sp-card" role="listitem" open>
+          <summary>
+            <span class="sp-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></span>
+            <h3 class="sp-card__title"><span class="sp-card__num">03 &middot;</span> Everyday tools</h3>
+            <span class="sp-card__chip">4 included</span>
+            <svg class="sp-card__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+          </summary>
+          <div class="sp-card__body">
+            <ul>
+              <li><span class="n">9</span>Branded customer app.</li>
+              <li><span class="n">10</span>Business planner for diary, jobs, tasks and priorities.</li>
+              <li><span class="n">11</span>Branded quote and invoice templates.</li>
+              <li><span class="n">12</span>Price list or service menu for online and print.</li>
+            </ul>
+            <a class="sp-card__see" href="/app-shop/">Browse the App Shop &rarr;</a>
+          </div>
+        </details>
+
+        <!-- CARD 04 -->
+        <details class="sp-card" role="listitem" open>
+          <summary>
+            <span class="sp-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M6 20V10"/><path d="M11 20V6"/><path d="M16 20v-7"/><path d="M21 20V4"/></svg></span>
+            <h3 class="sp-card__title"><span class="sp-card__num">04 &middot;</span> Marketing &amp; results</h3>
+            <span class="sp-card__chip">4 included</span>
+            <svg class="sp-card__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+          </summary>
+          <div class="sp-card__body">
+            <ul>
+              <li><span class="n">13</span>Monthly results report covering recorded enquiries, assistant questions and available review data.</li>
+              <li><span class="n">14</span>Social media launch kit: graphics, posts and a launch email.</li>
+              <li><span class="n">15</span>Monthly customer newsletter, prepared for approval and sent to the agreed mailing list.</li>
+              <li><span class="n">16</span>AI content helper for drafting weekly posts and replies.</li>
+            </ul>
+          </div>
+        </details>
+
+        <!-- CARD 05 -->
+        <details class="sp-card" role="listitem" open>
+          <summary>
+            <span class="sp-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 0 1 18 0v4a2 2 0 0 1-2 2h-1v-6h3"/><path d="M3 11v4a2 2 0 0 0 2 2h1v-6H3"/><path d="M18 17v1a3 3 0 0 1-3 3h-3"/></svg></span>
+            <h3 class="sp-card__title"><span class="sp-card__num">05 &middot;</span> Setup &amp; support</h3>
+            <span class="sp-card__chip">4 included</span>
+            <svg class="sp-card__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+          </summary>
+          <div class="sp-card__body">
+            <ul>
+              <li><span class="n">17</span>Business email address and professional signature.</li>
+              <li><span class="n">18</span>One-to-one AI training and short how-to videos.</li>
+              <li><span class="n">19</span>Yearly design refresh and a new business film.</li>
+              <li><span class="n">20</span>Dedicated support with one named contact.</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== PROMISES ============== -->
+  <section class="sp-promises">
+    <div class="container">
+      <div class="sp-promises__row">
+        <div class="sp-promise">
+          <span class="sp-promise__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span>
+          <p><b>You approve everything</b>Before anything goes live, you&rsquo;ve seen it and signed it off.</p>
+        </div>
+        <div class="sp-promise">
+          <span class="sp-promise__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18"/><path d="M8 3v4M16 3v4"/></svg></span>
+          <p><b>Seven-day launch target</b>Once your content, access and approvals are ready.</p>
+        </div>
+        <div class="sp-promise">
+          <span class="sp-promise__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73L13 2.27a2 2 0 0 0-2 0L4 6.27A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.3 7L12 12l8.7-5"/><path d="M12 22V12"/></svg></span>
+          <p><b>One fixed pack</b>Choosing not to use an included part does not reduce the price.</p>
+        </div>
+      </div>
+      <p class="sp-footnote">Monthly usage and service allowances agreed before you order.</p>
+    </div>
+  </section>
+
+  <!-- ============== PACKAGE DETAILS (editable) ============== -->
+  <!-- EDIT HERE: allowance numbers.  Keep plain English and avoid "unlimited". -->
+  <section class="sp-package">
+    <div class="container">
+      <div class="sp-package__box">
+        <h2>Package details</h2>
+        <p class="sp-package__sub">What&rsquo;s in the pack. These figures are confirmed with you before you order.</p>
+        <div class="sp-package__grid">
+          <div class="sp-package__row"><b>Business film</b><span>1 &times; up to 90 seconds</span></div>
+          <div class="sp-package__row"><b>Service films</b><span>Up to 3 &times; 30&ndash;60 seconds</span></div>
+          <div class="sp-package__row"><b>Social media films</b><span>Up to 4 short clips (15&ndash;30 seconds)</span></div>
+          <div class="sp-package__row"><b>Website</b><span>Up to 7 pages, mobile-first</span></div>
+          <div class="sp-package__row"><b>Branded customer app</b><span>1 app, installable on phones</span></div>
+          <div class="sp-package__row"><b>AI assistant allowance</b><span>Up to 2,000 conversations per month</span></div>
+          <div class="sp-package__row"><b>Branded email accounts</b><span>Up to 2 mailboxes on your domain</span></div>
+          <div class="sp-package__row"><b>Customer newsletter</b><span>1 per month, up to 1,000 subscribers</span></div>
+          <div class="sp-package__row"><b>Support</b><span>Email &amp; chat, 1 working day response</span></div>
+          <div class="sp-package__row"><b>Yearly refresh</b><span>1 design refresh &amp; 1 new business film per year</span></div>
+          <div class="sp-package__row"><b>Third-party costs</b><span>Domain, Google &amp; AI usage over allowance billed separately</span></div>
+          <div class="sp-package__row"><b>VAT treatment</b><span>All prices are plus VAT (Webb AI is VAT-registered)</span></div>
+        </div>
+        <ul class="sp-package__notes">
+          <li>Google Business Profile verification and other external approvals may take longer than the website launch.</li>
+          <li>We send review requests on your behalf. We can&rsquo;t guarantee positive reviews or search rankings.</li>
+          <li>We don&rsquo;t publish invented testimonials, customer counts or results.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== FINAL CTA ============== -->
+  <section class="sp-final">
+    <div class="container">
+      <h2>Ready to put AI to work in your business?</h2>
+      <a class="btn-sp" href="#" data-open-enquiry data-interest="AI Business Starter Pack">
+        Discuss your starter pack
+        <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <div class="container">
+    <a class="backlink" href="/">&larr; Back to Webb AI</a>
+  </div>
+</main>
+
+<!-- ============== Enquiry dialog (local copy, adds AI Starter Pack option) ============== -->
+<div class="dialog" id="enquiry-dialog" role="dialog" aria-modal="true" aria-labelledby="enq-title" aria-hidden="true">
+  <div class="dialog__panel">
+    <button class="dialog__close" type="button" aria-label="Close" id="enq-close">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <h2 id="enq-title">Send us an enquiry</h2>
+    <p class="sub">A real person from the team reads every one of these and replies within a working day.</p>
+    <form id="enquiry-form" action="/.netlify/functions/enquiry" method="POST" novalidate>
+      <input type="text" name="company-website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;">
+      <div class="form-field">
+        <label for="enq-interest">Interested in</label>
+        <select id="enq-interest" name="type" required>
+          <option value="AI Business Starter Pack">AI Business Starter Pack</option>
+          <option value="General enquiry">General enquiry</option>
+          <option value="Business website">Business website</option>
+          <option value="Talk to us">Talk to us (call back)</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label for="enq-name">Your name</label>
+        <input type="text" id="enq-name" name="name" required autocomplete="name">
+      </div>
+      <div class="form-field">
+        <label for="enq-email">Email</label>
+        <input type="email" id="enq-email" name="email" required autocomplete="email">
+      </div>
+      <div class="form-field">
+        <label for="enq-phone">Phone (optional)</label>
+        <input type="tel" id="enq-phone" name="phone" autocomplete="tel">
+      </div>
+      <div class="form-field">
+        <label for="enq-message">Short message (optional)</label>
+        <textarea id="enq-message" name="message" placeholder="A sentence or two is plenty &mdash; we&rsquo;ll ask questions in the reply."></textarea>
+      </div>
+      <button class="btn btn--primary btn--lg" type="submit" style="width:100%; justify-content:center;">
+        Send my enquiry
+      </button>
+      <p class="form-err" id="enq-err"></p>
+      <p class="form-ok" id="enq-ok">Thanks &mdash; your enquiry is on its way. We&rsquo;ll reply within a working day.</p>
+      <p class="dialog__foot">Or email <a class="link" href="mailto:info@webbcareconsultancy.com">info@webbcareconsultancy.com</a> &middot; call <a class="link" href="tel:+447876453800">07876 453800</a>.</p>
+    </form>
+  </div>
+</div>
+
+<script src="/js/webb-v2.js" defer></script>
+<script>
+// Accordion-on-mobile-only: all cards open on wide screens; only the first open on phones.
+(function(){
+  'use strict';
+  var mq = window.matchMedia('(max-width: 640px)');
+  var cards = document.querySelectorAll('.sp-card');
+  function apply(){
+    cards.forEach(function(c, i){ c.open = !mq.matches || i === 0; });
+  }
+  apply();
+  if (mq.addEventListener) mq.addEventListener('change', apply);
+  else mq.addListener(apply);
+})();
+</script>
+
+</body>
+</html>

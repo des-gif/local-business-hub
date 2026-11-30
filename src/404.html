@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Page not found &mdash; Webb AI.</title>
+<meta name="description" content="That page isn't here. Head back to Webb AI or into our care home.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#080D1F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/webb-v2.css">
+<style>
+.nf{background:#080D1F;color:#f5f7ff;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:48px 20px;font-family:Inter,system-ui,sans-serif;position:relative;overflow:hidden}
+.nf::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,rgba(37,87,255,.18) 0%,transparent 60%);pointer-events:none}
+.nf__card{max-width:640px;width:100%;text-align:center;position:relative;z-index:1}
+.nf__brand{display:inline-flex;align-items:center;gap:10px;color:#c5fa3f;font-family:Manrope,sans-serif;font-weight:800;letter-spacing:.14em;font-size:13.5px;text-transform:uppercase;text-decoration:none;margin-bottom:28px}
+.nf__code{font-family:Manrope,sans-serif;font-weight:800;font-size:clamp(68px,10vw,120px);color:#c5fa3f;line-height:1;margin:0 0 10px;letter-spacing:-.02em}
+.nf__title{font-family:Manrope,sans-serif;font-weight:800;font-size:clamp(28px,4vw,42px);margin:0 0 16px;color:#fff;line-height:1.1;letter-spacing:-.01em}
+.nf__sub{font-size:clamp(16px,1.5vw,18.5px);line-height:1.55;color:rgba(245,247,255,.82);margin:0 auto 32px;max-width:520px}
+.nf__ctas{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.nf__cta{font-family:Manrope,sans-serif;font-weight:800;font-size:15.5px;padding:14px 26px;border-radius:999px;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:transform .15s,background .15s,border-color .15s}
+.nf__cta--primary{background:#c5fa3f;color:#080D1F;box-shadow:0 10px 28px rgba(197,250,63,.25)}
+.nf__cta--primary:hover{background:#b1e635;transform:translateY(-1px)}
+.nf__cta--ghost{background:transparent;color:#f5f7ff;border:1.5px solid rgba(245,247,255,.35)}
+.nf__cta--ghost:hover{border-color:#c5fa3f;color:#c5fa3f}
+.nf__links{margin-top:28px;display:flex;flex-wrap:wrap;gap:18px;justify-content:center;font-size:14px}
+.nf__links a{color:rgba(245,247,255,.6);text-decoration:none}
+.nf__links a:hover{color:#c5fa3f}
+@media(max-width:480px){.nf__ctas{flex-direction:column}.nf__cta{width:100%;justify-content:center}}
+</style>
+</head>
+<body>
+
+<main class="nf" role="main">
+  <div class="nf__card">
+    <a class="nf__brand" href="/" aria-label="Webb AI home">WEBB AI</a>
+    <p class="nf__code">404</p>
+    <h1 class="nf__title">That page isn&rsquo;t here.</h1>
+    <p class="nf__sub">The link might be old, mistyped, or the page has moved. Head back to the home page or jump straight to our care world.</p>
+    <div class="nf__ctas">
+      <a class="nf__cta nf__cta--primary" href="/">&larr; Back to Webb AI</a>
+      <a class="nf__cta nf__cta--ghost" href="/care/">Care home &rarr;</a>
+    </div>
+    <div class="nf__links">
+      <a href="/app-shop/">App Shop</a>
+      <a href="/ai-starter-pack/">AI Starter Pack</a>
+      <a href="/care-starter-pack/">Care Starter Pack</a>
+      <a href="/#book-a-demo">Book a demo</a>
+    </div>
+  </div>
+</main>
+
+</body>
+</html>

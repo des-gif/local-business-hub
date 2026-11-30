@@ -1,0 +1,55 @@
+{
+  "voice": "en-GB-RyanNeural",
+  "rate": "-5%",
+  "pause_ms": 900,
+  "scenes": [
+    {
+      "n": 1,
+      "mp3": "/audio/intro/scene-1.mp3",
+      "vtt": "/audio/intro/scene-1.vtt",
+      "duration": 2.376
+    },
+    {
+      "n": 2,
+      "mp3": "/audio/intro/scene-2.mp3",
+      "vtt": "/audio/intro/scene-2.vtt",
+      "duration": 5.712
+    },
+    {
+      "n": 3,
+      "mp3": "/audio/intro/scene-3.mp3",
+      "vtt": "/audio/intro/scene-3.vtt",
+      "duration": 1.896
+    },
+    {
+      "n": 4,
+      "mp3": "/audio/intro/scene-4.mp3",
+      "vtt": "/audio/intro/scene-4.vtt",
+      "duration": 2.448
+    },
+    {
+      "n": 5,
+      "mp3": "/audio/intro/scene-5.mp3",
+      "vtt": "/audio/intro/scene-5.vtt",
+      "duration": 2.784
+    },
+    {
+      "n": 6,
+      "mp3": "/audio/intro/scene-6.mp3",
+      "vtt": "/audio/intro/scene-6.vtt",
+      "duration": 7.2
+    },
+    {
+      "n": 7,
+      "mp3": "/audio/intro/scene-7.mp3",
+      "vtt": "/audio/intro/scene-7.vtt",
+      "duration": 23.232
+    },
+    {
+      "n": 8,
+      "mp3": "/audio/intro/scene-8.mp3",
+      "vtt": "/audio/intro/scene-8.vtt",
+      "duration": 12.48
+    }
+  ]
+}

@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Webb Care Business Suite &mdash; your home, your figures, your control.</title>
+<meta name="description" content="Four specialist apps built around children's homes and adult care homes. Made for providers, owners and senior leaders.">
+<meta property="og:title" content="Webb Care Business Suite &mdash; your home, your figures, your control.">
+<meta property="og:description" content="Four specialist apps built around children's homes and adult care homes.">
+<meta name="theme-color" content="#060A1C">
+<link rel="canonical" href="https://shop.webbcareconsultancy.com/care/business-suite/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/webb-v2.css">
+<style>
+:root{
+  --cbs-navy:#060A1C;
+  --cbs-navy2:#0B1230;
+  --cbs-line:rgba(255,255,255,.12);
+  --cbs-lime:#c5fa3f;
+  --cbs-violet:#8b5cf6;
+  --cbs-violet2:#a78bfa;
+  --cbs-ink:#f5f7ff;
+  --cbs-mut:rgba(245,247,255,.72);
+}
+.cbs{background:var(--cbs-navy);color:var(--cbs-ink);min-height:100vh;font-family:Inter,system-ui,sans-serif;position:relative;overflow-x:hidden}
+.cbs .container{max-width:1200px;margin:0 auto;padding:0 clamp(16px,3vw,32px)}
+
+/* --- Ambient violet/blue ribbon (whole-page, behind everything) --- */
+.cbs-bg{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.cbs-bg::before{
+  content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 55% 45% at 78% 22%, rgba(139,92,246,.42) 0%, transparent 65%),
+    radial-gradient(ellipse 48% 40% at 92% 55%, rgba(99,102,241,.32) 0%, transparent 65%),
+    radial-gradient(ellipse 60% 50% at 85% 88%, rgba(124,58,237,.28) 0%, transparent 65%),
+    radial-gradient(ellipse 40% 35% at 12% 18%, rgba(56,110,255,.20) 0%, transparent 65%),
+    radial-gradient(ellipse 50% 55% at 8% 70%, rgba(37,87,255,.14) 0%, transparent 65%);
+  filter:blur(6px);
+}
+.cbs-bg__swirl{position:absolute;right:-18%;top:-8%;width:88%;height:120%;opacity:.9}
+.cbs-bg__swirl svg{width:100%;height:100%;display:block;filter:blur(18px)}
+.cbs-bg__grain{position:absolute;inset:0;background:
+  radial-gradient(1px 1px at 20% 30%, rgba(255,255,255,.06), transparent 50%),
+  radial-gradient(1px 1px at 70% 60%, rgba(255,255,255,.04), transparent 50%),
+  radial-gradient(1px 1px at 40% 80%, rgba(255,255,255,.05), transparent 50%);
+  mix-blend-mode:screen;opacity:.6}
+.cbs > *:not(.cbs-bg){position:relative;z-index:1}
+
+/* --- Nav --- */
+.cbs-nav{padding:18px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.cbs-nav__inner{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.cbs-brand{display:inline-flex;align-items:center;gap:12px;text-decoration:none;color:var(--cbs-ink)}
+.cbs-brand__mark{width:28px;height:28px;border-radius:7px;background:linear-gradient(135deg,var(--cbs-lime) 0%,#22d3ee 100%);box-shadow:0 0 0 1px rgba(255,255,255,.1) inset}
+.cbs-brand__wm{font-family:Manrope,sans-serif;font-weight:800;font-size:17px;letter-spacing:.14em}
+.cbs-brand__sub{font-family:Manrope,sans-serif;font-weight:700;font-size:14px;color:rgba(245,247,255,.68);letter-spacing:.01em;margin-left:4px;border-left:1px solid rgba(255,255,255,.14);padding-left:14px}
+.cbs-nav__links{display:flex;align-items:center;gap:26px;font-family:Manrope,sans-serif;font-weight:700;font-size:14.5px}
+.cbs-nav__links a{color:var(--cbs-ink);text-decoration:none;opacity:.86;transition:opacity .15s,color .15s}
+.cbs-nav__links a:hover{opacity:1;color:var(--cbs-lime)}
+.cbs-nav__cta{background:var(--cbs-lime);color:var(--cbs-navy)!important;padding:10px 20px;border-radius:999px;opacity:1!important;box-shadow:0 8px 22px rgba(197,250,63,.26);transition:transform .15s,background .15s}
+.cbs-nav__cta:hover{background:#b1e635;transform:translateY(-1px);color:var(--cbs-navy)!important}
+@media(max-width:720px){
+  .cbs-brand__sub{display:none}
+  .cbs-nav__links{gap:14px;font-size:13.5px}
+}
+
+/* --- Hero --- */
+.cbs-hero{padding:56px 0 20px}
+.cbs-hero__grid{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center}
+@media(max-width:860px){.cbs-hero__grid{grid-template-columns:1fr;gap:34px}}
+.cbs-pill{display:inline-flex;align-items:center;gap:8px;background:rgba(197,250,63,.08);border:1px solid rgba(197,250,63,.4);color:var(--cbs-lime);font-family:Manrope,sans-serif;font-weight:800;font-size:12px;padding:8px 16px;border-radius:999px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 24px}
+.cbs-h1{font-family:Manrope,sans-serif;font-weight:800;letter-spacing:-.02em;font-size:clamp(42px,6vw,76px);line-height:1.02;margin:0 0 22px;color:var(--cbs-ink)}
+.cbs-h1 .lime{color:var(--cbs-lime)}
+.cbs-hero__lead{font-size:clamp(17px,1.7vw,21px);line-height:1.5;color:var(--cbs-ink);margin:0 0 22px;max-width:560px;font-weight:600}
+.cbs-madefor{display:inline-flex;align-items:center;gap:12px;color:rgba(245,247,255,.68);font-size:14.5px;font-weight:600;margin:0}
+.cbs-madefor::before{content:"";width:4px;height:22px;border-radius:3px;background:var(--cbs-lime);box-shadow:0 0 12px rgba(197,250,63,.5)}
+
+/* --- Tilted glass preview card --- */
+.cbs-glass{position:relative;background:linear-gradient(145deg, rgba(139,92,246,.18) 0%, rgba(14,21,48,.72) 60%);border:1px solid rgba(167,139,250,.45);border-radius:22px;padding:22px 24px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transform:perspective(900px) rotateY(-4deg) rotateX(2deg) rotate(-1.2deg);box-shadow:0 30px 70px rgba(0,0,0,.5),0 0 60px rgba(139,92,246,.35),0 0 0 1px rgba(167,139,250,.15) inset}
+.cbs-glass__head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.cbs-glass__title{font-family:Manrope,sans-serif;font-weight:800;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(245,247,255,.9);margin:0}
+.cbs-glass__badge{font-family:Inter,sans-serif;font-style:italic;font-weight:500;font-size:12px;color:rgba(245,247,255,.6)}
+.cbs-glass__rows{display:grid;gap:14px}
+.cbs-glass__row{display:grid;grid-template-columns:28px 1fr 22px;gap:12px;align-items:center}
+.cbs-glass__ic{width:28px;height:28px;border-radius:7px;background:rgba(167,139,250,.14);color:var(--cbs-violet2);display:grid;place-items:center;flex-shrink:0}
+.cbs-glass__ic svg{width:16px;height:16px}
+.cbs-glass__bar{height:4px;border-radius:999px;background:rgba(255,255,255,.14);position:relative;overflow:hidden}
+.cbs-glass__bar::after{content:"";position:absolute;left:0;top:0;bottom:0;width:72%;background:rgba(255,255,255,.28);border-radius:999px}
+.cbs-glass__row[data-pct="78"] .cbs-glass__bar::after{width:78%}
+.cbs-glass__row[data-pct="86"] .cbs-glass__bar::after{width:86%}
+.cbs-glass__row[data-pct="64"] .cbs-glass__bar::after{width:64%}
+.cbs-glass__up{color:var(--cbs-lime);font-family:Manrope,sans-serif;font-weight:800;font-size:13px;text-align:right;line-height:1;filter:drop-shadow(0 0 6px rgba(197,250,63,.5))}
+.cbs-glass__chart{margin-top:18px;height:110px;position:relative;background:linear-gradient(180deg, rgba(139,92,246,.1) 0%, rgba(139,92,246,0) 100%);border-radius:12px;padding:8px 10px;border:1px solid rgba(167,139,250,.14)}
+.cbs-glass__chart svg{display:block;width:100%;height:100%}
+
+/* --- Big glass selector buttons --- */
+.cbs-select{display:flex;justify-content:center;gap:20px;padding:28px 0 20px;flex-wrap:wrap}
+.cbs-select__btn{display:inline-flex;align-items:center;gap:14px;min-width:280px;justify-content:center;background:linear-gradient(145deg, rgba(139,92,246,.14) 0%, rgba(14,21,48,.6) 100%);border:1px solid rgba(255,255,255,.14);color:var(--cbs-ink);font-family:Manrope,sans-serif;font-weight:800;font-size:17px;padding:20px 32px;border-radius:999px;text-decoration:none;backdrop-filter:blur(10px);transition:transform .18s,border-color .18s,box-shadow .18s;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.cbs-select__btn:hover{transform:translateY(-2px);border-color:rgba(167,139,250,.7);box-shadow:0 14px 40px rgba(139,92,246,.35)}
+.cbs-select__btn.is-featured{border-color:rgba(167,139,250,.6);box-shadow:0 10px 30px rgba(0,0,0,.35), 0 0 40px rgba(139,92,246,.4), 0 0 0 1px rgba(167,139,250,.35) inset}
+.cbs-select__btn.is-featured:hover{box-shadow:0 14px 42px rgba(139,92,246,.55), 0 0 0 1px rgba(167,139,250,.55) inset}
+.cbs-select__ic{width:26px;height:26px;display:grid;place-items:center}
+.cbs-select__ic svg{width:26px;height:26px}
+.cbs-select__ic--lime{color:var(--cbs-lime);filter:drop-shadow(0 0 8px rgba(197,250,63,.4))}
+.cbs-select__ic--violet{color:var(--cbs-violet2);filter:drop-shadow(0 0 8px rgba(167,139,250,.45))}
+
+/* --- Built around (left-aligned, lime underline) --- */
+.cbs-built{padding:48px 0 72px}
+.cbs-built__head{margin:0 0 32px}
+.cbs-built__title{font-family:Manrope,sans-serif;font-weight:800;font-size:clamp(34px,4.8vw,56px);line-height:1.05;margin:0 0 14px;color:var(--cbs-ink);letter-spacing:-.01em}
+.cbs-built__ul{display:block;width:72px;height:4px;border-radius:3px;background:var(--cbs-lime);box-shadow:0 0 16px rgba(197,250,63,.55)}
+
+.cbs-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.cbs-grid__full{grid-column:1 / -1}
+@media(max-width:720px){.cbs-grid{grid-template-columns:1fr}}
+
+/* --- Cards --- */
+.cbs-card{position:relative;background:linear-gradient(150deg, rgba(139,92,246,.14) 0%, rgba(14,21,48,.6) 70%);border:1px solid rgba(167,139,250,.22);border-radius:20px;padding:24px 26px;display:grid;grid-template-columns:1fr auto;gap:22px;align-items:center;overflow:hidden;text-decoration:none;color:var(--cbs-ink);transition:transform .2s,border-color .2s,box-shadow .2s;box-shadow:0 12px 36px rgba(0,0,0,.35), 0 0 32px rgba(139,92,246,.1) inset}
+.cbs-card:hover{transform:translateY(-3px);border-color:rgba(167,139,250,.55);box-shadow:0 14px 46px rgba(139,92,246,.35), 0 0 32px rgba(139,92,246,.12) inset}
+.cbs-card--strong{background:linear-gradient(150deg, rgba(139,92,246,.24) 0%, rgba(20,18,55,.72) 70%);border-color:rgba(167,139,250,.38);box-shadow:0 16px 44px rgba(0,0,0,.4), 0 0 40px rgba(139,92,246,.2) inset}
+.cbs-card__body{display:flex;flex-direction:column;gap:12px;min-width:0}
+.cbs-card__head{display:flex;align-items:center;gap:14px}
+.cbs-card__ic{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;flex-shrink:0}
+.cbs-card__ic svg{width:22px;height:22px}
+.cbs-card__ic--violet{background:rgba(167,139,250,.14);color:var(--cbs-violet2)}
+.cbs-card__ic--lime{background:rgba(197,250,63,.14);color:var(--cbs-lime)}
+.cbs-card__title{font-family:Manrope,sans-serif;font-weight:800;font-size:clamp(19px,1.95vw,23px);line-height:1.1;margin:0;color:var(--cbs-ink);letter-spacing:-.005em;white-space:nowrap}
+@media(max-width:860px){.cbs-card__title{white-space:normal}}
+.cbs-card__title .num{color:var(--cbs-lime);font-weight:800;margin-right:6px;filter:drop-shadow(0 0 6px rgba(197,250,63,.4))}
+.cbs-card__desc{color:var(--cbs-mut);font-size:15.5px;line-height:1.55;margin:0}
+.cbs-card__link{display:inline-flex;align-items:center;gap:8px;color:var(--cbs-ink);font-family:Manrope,sans-serif;font-weight:800;font-size:14.5px;text-decoration:none;align-self:flex-start;transition:gap .15s;margin-top:4px}
+.cbs-card__link .arr{color:var(--cbs-lime);font-size:18px;line-height:1;filter:drop-shadow(0 0 6px rgba(197,250,63,.5))}
+.cbs-card__link:hover{gap:12px}
+.cbs-card__chips{display:flex;gap:8px;flex-wrap:wrap;margin:2px 0 0}
+.cbs-chip{display:inline-flex;align-items:center;gap:6px;background:rgba(197,250,63,.1);color:var(--cbs-ink);border:1px solid rgba(197,250,63,.3);padding:6px 12px;border-radius:999px;font-family:Manrope,sans-serif;font-weight:700;font-size:12.5px}
+.cbs-chip svg{width:12px;height:12px;color:var(--cbs-lime)}
+
+/* --- Card right-side visuals --- */
+.cbs-vis{width:110px;height:90px;display:grid;place-items:center;flex-shrink:0}
+.cbs-vis svg{width:100%;height:100%;display:block}
+.cbs-vis--wide{width:200px;height:130px}
+@media(max-width:720px){
+  .cbs-card{grid-template-columns:1fr;gap:16px}
+  .cbs-vis{width:100%;height:90px;justify-self:stretch}
+  .cbs-vis svg{max-width:220px;margin:0 auto}
+}
+
+/* --- Closing glass bar --- */
+.cbs-band{padding:36px 0 56px}
+.cbs-band__bar{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;background:linear-gradient(145deg, rgba(139,92,246,.18) 0%, rgba(14,21,48,.72) 70%);border:1px solid rgba(167,139,250,.3);border-radius:22px;padding:28px 32px;box-shadow:0 18px 46px rgba(0,0,0,.4), 0 0 44px rgba(139,92,246,.18)}
+.cbs-band__title{font-family:Manrope,sans-serif;font-weight:800;font-size:clamp(20px,2.4vw,26px);line-height:1.2;margin:0;color:var(--cbs-ink);letter-spacing:-.005em}
+.cbs-band__cta{display:inline-flex;align-items:center;gap:10px;background:var(--cbs-lime);color:var(--cbs-navy);font-family:Manrope,sans-serif;font-weight:800;font-size:16px;padding:16px 28px;border-radius:999px;text-decoration:none;box-shadow:0 12px 32px rgba(197,250,63,.3);transition:transform .15s,background .15s;white-space:nowrap}
+.cbs-band__cta:hover{background:#b1e635;transform:translateY(-1px)}
+@media(max-width:720px){
+  .cbs-band__bar{grid-template-columns:1fr;text-align:center}
+  .cbs-band__cta{justify-self:center}
+}
+
+/* --- Enquiry form --- */
+.cbs-enq{padding:36px 0 88px}
+.cbs-enq__head{text-align:center;margin:0 auto 24px;max-width:640px}
+.cbs-enq__head h2{font-family:Manrope,sans-serif;font-weight:800;font-size:clamp(26px,3vw,34px);color:var(--cbs-ink);margin:0 0 10px}
+.cbs-enq__head p{color:var(--cbs-mut);font-size:16px;margin:0}
+.cbs-enq__form{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:760px;margin:0 auto;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:24px;backdrop-filter:blur(8px)}
+.cbs-enq__form label{display:grid;gap:6px;font-family:Manrope,sans-serif;font-weight:700;font-size:13.5px;color:rgba(245,247,255,.85)}
+.cbs-enq__form label.full{grid-column:1 / -1}
+.cbs-enq__form input,.cbs-enq__form textarea{background:#080D1F;border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:12px 14px;color:var(--cbs-ink);font-size:15px;font-family:inherit}
+.cbs-enq__form input:focus,.cbs-enq__form textarea:focus{outline:none;border-color:var(--cbs-lime)}
+.cbs-enq__form textarea{min-height:92px;resize:vertical}
+.cbs-enq__submit{display:flex;gap:14px;align-items:center;grid-column:1 / -1;flex-wrap:wrap}
+.cbs-enq__submit button{background:var(--cbs-lime);color:var(--cbs-navy);font-family:Manrope,sans-serif;font-weight:800;font-size:16px;padding:14px 28px;border:0;border-radius:999px;cursor:pointer;transition:background .15s,transform .15s}
+.cbs-enq__submit button:hover{background:#b1e635;transform:translateY(-1px)}
+.cbs-enq__submit span{color:rgba(245,247,255,.6);font-size:13.5px}
+@media(max-width:640px){.cbs-enq__form{grid-template-columns:1fr}}
+
+@media(max-width:860px){
+  .cbs-glass{transform:none}
+}
+</style>
+</head>
+<body class="cbs">
+
+<div class="cbs-bg" aria-hidden="true">
+  <div class="cbs-bg__swirl">
+    <svg viewBox="0 0 800 1000" preserveAspectRatio="none">
+      <defs>
+        <radialGradient id="cbsSw1" cx="55%" cy="35%" r="55%">
+          <stop offset="0%" stop-color="#a78bfa" stop-opacity="0.85"/>
+          <stop offset="50%" stop-color="#7c3aed" stop-opacity="0.35"/>
+          <stop offset="100%" stop-color="#1e1b4b" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="cbsSw2" cx="40%" cy="75%" r="60%">
+          <stop offset="0%" stop-color="#6366f1" stop-opacity="0.6"/>
+          <stop offset="100%" stop-color="#1e1b4b" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <path d="M100,100 C 300,60 560,260 660,420 C 740,560 540,700 460,820 C 360,960 160,920 80,820 C 20,720 100,580 180,440 C 260,320 60,220 100,100 Z" fill="url(#cbsSw1)"/>
+      <ellipse cx="560" cy="780" rx="320" ry="220" fill="url(#cbsSw2)"/>
+    </svg>
+  </div>
+  <div class="cbs-bg__grain"></div>
+</div>
+
+<header class="cbs-nav" aria-label="Primary">
+  <div class="container cbs-nav__inner">
+    <a class="cbs-brand" href="/care/" aria-label="Webb AI home">
+      <span class="cbs-brand__mark" aria-hidden="true"></span>
+      <span class="cbs-brand__wm">WEBB AI</span>
+      <span class="cbs-brand__sub">Care Business Suite</span>
+    </a>
+    <nav class="cbs-nav__links" aria-label="Primary">
+      <a href="/care/">For providers</a>
+      <a href="#enquiry">Book a demo</a>
+      <a href="#enquiry" class="cbs-nav__cta">Let&rsquo;s talk</a>
+    </nav>
+  </div>
+</header>
+
+<section class="cbs-hero">
+  <div class="container">
+    <div class="cbs-hero__grid">
+      <div class="cbs-hero__left">
+        <p class="cbs-pill"><span style="width:6px;height:6px;border-radius:50%;background:#c5fa3f;display:inline-block"></span> Exclusively for care-home leaders</p>
+        <h1 class="cbs-h1">Your home.<br>Your figures.<br><span class="lime">Your control.</span></h1>
+        <p class="cbs-hero__lead">Four specialist apps built around children&rsquo;s homes and adult care homes.</p>
+        <p class="cbs-madefor">Made for providers, owners and senior leaders.</p>
+      </div>
+
+      <aside class="cbs-glass" aria-label="Illustrative home-at-a-glance preview">
+        <div class="cbs-glass__head">
+          <h2 class="cbs-glass__title">Your home at a glance</h2>
+          <span class="cbs-glass__badge">Illustrative preview</span>
+        </div>
+        <div class="cbs-glass__rows">
+          <div class="cbs-glass__row" data-pct="86">
+            <span class="cbs-glass__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 4.5-9 4.5-9-4.5L12 3z"/><path d="M3 12l9 4.5 9-4.5"/><path d="M3 16.5l9 4.5 9-4.5"/></svg></span>
+            <span class="cbs-glass__bar"></span>
+            <span class="cbs-glass__up" aria-label="trend up">&#9650;</span>
+          </div>
+          <div class="cbs-glass__row" data-pct="78">
+            <span class="cbs-glass__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.3"/><path d="M3 20c0-3 2.7-5 6-5s6 2 6 5"/><path d="M14 20c0-2.2 1.6-4 4-4s3 1.5 3 4"/></svg></span>
+            <span class="cbs-glass__bar"></span>
+            <span class="cbs-glass__up" aria-label="trend up">&#9650;</span>
+          </div>
+          <div class="cbs-glass__row" data-pct="64">
+            <span class="cbs-glass__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 9 9h-9V3z"/><path d="M14 2a8 8 0 0 1 8 8h-8V2z"/></svg></span>
+            <span class="cbs-glass__bar"></span>
+            <span class="cbs-glass__up" aria-label="trend up">&#9650;</span>
+          </div>
+        </div>
+        <div class="cbs-glass__chart" aria-hidden="true">
+          <svg viewBox="0 0 320 100" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="cbsAreaV" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#a78bfa" stop-opacity="0.55"/>
+                <stop offset="100%" stop-color="#a78bfa" stop-opacity="0"/>
+              </linearGradient>
+              <linearGradient id="cbsStrokeV" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#8b5cf6"/>
+                <stop offset="100%" stop-color="#e9d5ff"/>
+              </linearGradient>
+            </defs>
+            <path d="M0 78 L40 70 L80 74 L120 58 L160 60 L200 42 L240 46 L280 26 L320 10 L320 100 L0 100 Z" fill="url(#cbsAreaV)"/>
+            <path d="M0 78 L40 70 L80 74 L120 58 L160 60 L200 42 L240 46 L280 26 L320 10" fill="none" stroke="url(#cbsStrokeV)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="320" cy="10" r="4.5" fill="#ffffff" stroke="#a78bfa" stroke-width="1.5"/>
+          </svg>
+        </div>
+      </aside>
+    </div>
+
+    <div class="cbs-select">
+      <a class="cbs-select__btn is-featured" href="/care/childrens-homes/#ai-tools">
+        <span class="cbs-select__ic cbs-select__ic--lime" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg>
+        </span>
+        Children&rsquo;s homes
+      </a>
+      <a class="cbs-select__btn" href="/care/adult-residential-care-homes/#ai-tools">
+        <span class="cbs-select__ic cbs-select__ic--violet" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M8 7h2M14 7h2M8 11h2M14 11h2M8 15h2M14 15h2"/><path d="M10 21v-4h4v4"/></svg>
+        </span>
+        Adult care homes
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="cbs-leadmsg" aria-labelledby="webb-lead-h">
+  <div class="container">
+    <div class="webb-lead">
+      <h2 class="webb-lead__h" id="webb-lead-h">Webb AI puts you <span class="webb-lead__lime">in control</span> of your children&rsquo;s home</h2>
+      <p class="webb-lead__p">Over years of working as care consultants, we&rsquo;ve seen children&rsquo;s homes run into trouble with the regulator or even close when leaders fail to do their jobs. As a provider, you&rsquo;re still a leader. You need to keep oversight of your own business, know what&rsquo;s happening in your home and step in when things start to go wrong.</p>
+      <p class="webb-lead__p">You own the home. You carry the responsibility. You should be able to see what&rsquo;s happening and decide what to do about it.</p>
+      <p class="webb-lead__p">When a manager says, &ldquo;It&rsquo;s sorted,&rdquo; Webb AI helps you ask what that actually means. Who acted on the safeguarding concern? Was a LADO referral considered? Why has the same incident happened again? Can staff show what they learned in training? The AI helps you work through the records and prepare the questions. You decide what needs to happen, who is responsible and when you&rsquo;ll check it.</p>
+      <p class="webb-lead__p">That control goes beyond compliance. You can see what your business can afford, what&rsquo;s holding up a new home, who&rsquo;s ready to start work and whether staff have the plans and skills they need. If you want a second opinion, you can speak to an experienced care consultant.</p>
+      <p class="webb-lead__p">That&rsquo;s why the training belongs in the package. When you find a gap, you can give staff the right training, ask the manager to check what they can do on shift and come back to see whether it made a difference.</p>
+      <p class="webb-lead__p webb-lead__p--emph">We took what experienced providers learn over years and built it into AI you can use from day one. You get the information to challenge an assurance, the tools to act on your decision and the evidence to see it through.</p>
+    </div>
+  </div>
+</section>
+
+<section class="cbs-built">
+  <div class="container">
+    <div class="cbs-built__head">
+      <h2 class="cbs-built__title">Built around your care home.</h2>
+      <span class="cbs-built__ul" aria-hidden="true"></span>
+    </div>
+    <div class="cbs-grid">
+
+      <!-- 01 Safe Home & Compliance — stacked checklists -->
+      <a class="cbs-card" href="/care/tools/safe-home-compliance-tracker/?from=business-suite">
+        <div class="cbs-card__body">
+                    <span class="cbs-card__badge">WEBB AI 01</span>
+<div class="cbs-card__head">
+            <span class="cbs-card__ic cbs-card__ic--violet" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8.5-8 9-4.5-.5-8-4-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg>
+            </span>
+            <h3 class="cbs-card__title">Your AI Safe Home &amp; Compliance Tracker</h3>
+          </div>
+          <p class="cbs-card__desc">Keep checks, risks and actions visible.</p>
+          <div class="cbs-card__chips">
+            <span class="cbs-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Ofsted</span>
+            <span class="cbs-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>CQC</span>
+          </div>
+          <span class="cbs-card__link">Explore the Compliance Tracker <span class="arr">&rarr;</span></span>
+        </div>
+        <div class="cbs-vis" aria-hidden="true">
+          <svg viewBox="0 0 140 110">
+            <defs>
+              <linearGradient id="chkCard" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#a78bfa" stop-opacity="0.35"/><stop offset="100%" stop-color="#a78bfa" stop-opacity="0.08"/></linearGradient>
+            </defs>
+            <g transform="translate(6 10) rotate(-5 60 42)">
+              <rect width="118" height="68" rx="9" fill="url(#chkCard)" stroke="rgba(167,139,250,.55)" stroke-width="1.2"/>
+              <path d="M14 20l5 5 12-12" stroke="#c5fa3f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              <rect x="40" y="16" width="60" height="5" rx="2" fill="rgba(255,255,255,.22)"/>
+              <path d="M14 40l5 5 12-12" stroke="#c5fa3f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              <rect x="40" y="36" width="50" height="5" rx="2" fill="rgba(255,255,255,.22)"/>
+            </g>
+            <g transform="translate(14 36) rotate(5 60 42)" opacity="0.8">
+              <rect width="118" height="68" rx="9" fill="url(#chkCard)" stroke="rgba(167,139,250,.5)" stroke-width="1.2"/>
+              <path d="M14 20l5 5 12-12" stroke="#c5fa3f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              <rect x="40" y="16" width="56" height="5" rx="2" fill="rgba(255,255,255,.22)"/>
+              <path d="M14 40l5 5 12-12" stroke="#c5fa3f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              <rect x="40" y="36" width="44" height="5" rx="2" fill="rgba(255,255,255,.22)"/>
+            </g>
+          </svg>
+        </div>
+      </a>
+
+      <!-- 02 Care Consultancy — speech bubble + phone -->
+      <a class="cbs-card" href="/care/tools/care-consultancy/?from=business-suite">
+        <div class="cbs-card__body">
+                    <span class="cbs-card__badge">WEBB AI 02</span>
+<div class="cbs-card__head">
+            <span class="cbs-card__ic cbs-card__ic--lime" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v12H8l-4 4V5z"/><circle cx="9" cy="11" r="1" fill="currentColor"/><circle cx="12" cy="11" r="1" fill="currentColor"/><circle cx="15" cy="11" r="1" fill="currentColor"/></svg>
+            </span>
+            <h3 class="cbs-card__title">Your AI Care Consultancy App</h3>
+          </div>
+          <p class="cbs-card__desc">Speak to an experienced care consultant about any issue affecting your home.</p>
+          <span class="cbs-card__link">Speak to a care consultant <span class="arr">&rarr;</span></span>
+        </div>
+        <div class="cbs-vis" aria-hidden="true">
+          <svg viewBox="0 0 140 110">
+            <defs>
+              <linearGradient id="bubbleFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#c5fa3f" stop-opacity="0.45"/><stop offset="100%" stop-color="#c5fa3f" stop-opacity="0.08"/></linearGradient>
+              <linearGradient id="bubble2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#a78bfa" stop-opacity="0.45"/><stop offset="100%" stop-color="#a78bfa" stop-opacity="0.08"/></linearGradient>
+            </defs>
+            <path d="M12 16 h70 a8 8 0 0 1 8 8 v22 a8 8 0 0 1 -8 8 h-42 l-12 10 v-10 h-16 a8 8 0 0 1 -8 -8 v-22 a8 8 0 0 1 8 -8 z" fill="url(#bubbleFill)" stroke="rgba(197,250,63,.65)" stroke-width="1.3"/>
+            <g fill="rgba(197,250,63,.95)"><circle cx="34" cy="35" r="2.5"/><circle cx="46" cy="35" r="2.5"/><circle cx="58" cy="35" r="2.5"/></g>
+            <path d="M48 56 h70 a8 8 0 0 1 8 8 v18 a8 8 0 0 1 -8 8 h-34 l-10 8 v-8 h-26 a8 8 0 0 1 -8 -8 v-18 a8 8 0 0 1 8 -8 z" fill="url(#bubble2)" stroke="rgba(167,139,250,.65)" stroke-width="1.3"/>
+            <g fill="rgba(167,139,250,.95)"><circle cx="72" cy="73" r="2.5"/><circle cx="84" cy="73" r="2.5"/><circle cx="96" cy="73" r="2.5"/></g>
+          </svg>
+        </div>
+      </a>
+
+      <!-- 03 Finance Hub — rising bars -->
+      <a class="cbs-card" href="/care/tools/finance-hub/?from=business-suite">
+        <div class="cbs-card__body">
+                    <span class="cbs-card__badge">WEBB AI 03</span>
+<div class="cbs-card__head">
+            <span class="cbs-card__ic cbs-card__ic--violet" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 20h16"/><path d="M6 17V9"/><path d="M11 17v-6"/><path d="M16 17V6"/><path d="M21 17v-3"/></svg>
+            </span>
+            <h3 class="cbs-card__title">Your AI Care Home Finance Hub</h3>
+          </div>
+          <p class="cbs-card__desc">Cashflow, finance dashboard and profit &amp; loss, all in one view.</p>
+          <span class="cbs-card__link">Explore the Finance Hub <span class="arr">&rarr;</span></span>
+        </div>
+        <div class="cbs-vis" aria-hidden="true">
+          <svg viewBox="0 0 140 110">
+            <defs>
+              <linearGradient id="vBar" x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.2"/><stop offset="100%" stop-color="#a78bfa" stop-opacity="0.9"/></linearGradient>
+            </defs>
+            <rect x="12"  y="68" width="22" height="34" rx="5" fill="url(#vBar)" stroke="rgba(167,139,250,.6)" stroke-width="1"/>
+            <rect x="46"  y="52" width="22" height="50" rx="5" fill="url(#vBar)" stroke="rgba(167,139,250,.6)" stroke-width="1"/>
+            <rect x="80"  y="34" width="22" height="68" rx="5" fill="url(#vBar)" stroke="rgba(167,139,250,.6)" stroke-width="1"/>
+            <rect x="114" y="14" width="22" height="88" rx="5" fill="url(#vBar)" stroke="rgba(167,139,250,.6)" stroke-width="1"/>
+          </svg>
+        </div>
+      </a>
+
+      <!-- 04 Setup & Registration Planner — stepped plan -->
+      <a class="cbs-card" href="/care/tools/setup-registration-planner/?from=business-suite">
+        <div class="cbs-card__body">
+                    <span class="cbs-card__badge">WEBB AI 04</span>
+<div class="cbs-card__head">
+            <span class="cbs-card__ic cbs-card__ic--lime" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19h4v-4H3zM10 19h4v-9h-4zM17 19h4V5h-4z"/></svg>
+            </span>
+            <h3 class="cbs-card__title">Your AI Children’s Home Setup &amp; Registration Planner</h3>
+          </div>
+          <p class="cbs-card__desc">Open a children&rsquo;s home with a staged plan and ready evidence.</p>
+          <span class="cbs-card__link">Explore the Setup Planner <span class="arr">&rarr;</span></span>
+        </div>
+        <div class="cbs-vis" aria-hidden="true">
+          <svg viewBox="0 0 140 110">
+            <defs>
+              <linearGradient id="stepFill" x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stop-color="#c5fa3f" stop-opacity="0.15"/><stop offset="100%" stop-color="#c5fa3f" stop-opacity="0.75"/></linearGradient>
+            </defs>
+            <rect x="8"   y="80" width="30" height="22" rx="5" fill="url(#stepFill)" stroke="rgba(197,250,63,.6)" stroke-width="1"/>
+            <rect x="42"  y="58" width="30" height="44" rx="5" fill="url(#stepFill)" stroke="rgba(197,250,63,.6)" stroke-width="1"/>
+            <rect x="76"  y="36" width="30" height="66" rx="5" fill="url(#stepFill)" stroke="rgba(197,250,63,.6)" stroke-width="1"/>
+            <rect x="110" y="14" width="24" height="88" rx="5" fill="url(#stepFill)" stroke="rgba(197,250,63,.6)" stroke-width="1"/>
+            <path d="M14 80 L52 58 L90 36 L124 14" fill="none" stroke="#c5fa3f" stroke-width="1.5" stroke-dasharray="2 3" opacity="0.6"/>
+          </svg>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<section class="cbs-band">
+  <div class="container">
+    <div class="cbs-band__bar">
+      <h2 class="cbs-band__title">Made for your home. Built for your responsibilities.</h2>
+      <a class="cbs-band__cta" href="#enquiry">Discuss your care home <span aria-hidden="true">&rarr;</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="cbs-enq" id="enquiry" aria-labelledby="cbs-enq-h">
+  <div class="container">
+    <div class="cbs-enq__head">
+      <h2 id="cbs-enq-h">Tell us about your care home.</h2>
+      <p>Share a sentence or two and a real person from the team will reply within a working day. Or email <a href="mailto:info@webbcareconsultancy.com" style="color:#c5fa3f;text-decoration:underline">info@webbcareconsultancy.com</a>.</p>
+    </div>
+    <form class="cbs-enq__form" id="cbs-form" action="/.netlify/functions/enquiry" method="POST" novalidate>
+      <input type="hidden" name="type" value="Care Business Suite enquiry">
+      <input type="hidden" name="audience" value="Care provider">
+      <input type="hidden" name="sector" value="care-business-suite">
+      <input type="text" name="company-website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0">
+      <label>Your name<input name="name" required autocomplete="name"></label>
+      <label>Service / organisation (optional)<input name="business" autocomplete="organization"></label>
+      <label>Email<input name="email" type="email" required autocomplete="email"></label>
+      <label>Phone (optional)<input name="phone" type="tel" autocomplete="tel"></label>
+      <label class="full">Short message (optional)<textarea name="message" placeholder="A sentence or two is plenty &mdash; we'll ask questions in the reply."></textarea></label>
+      <div class="cbs-enq__submit">
+        <button type="submit">Send my enquiry</button>
+        <span>We reply within a working day.</span>
+      </div>
+    </form>
+  </div>
+</section>
+
+<script>
+(function(){
+  'use strict';
+  var form = document.getElementById('cbs-form');
+  if (!form) return;
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var btn = form.querySelector('button[type="submit"]');
+    if (!btn) return;
+    var orig = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = 'Sending…';
+    var fd = new FormData(form);
+    var body = {};
+    fd.forEach(function(v,k){ body[k]=v; });
+    fetch(form.action, {
+      method:'POST',
+      headers:{'content-type':'application/json'},
+      body: JSON.stringify(body)
+    }).then(function(r){
+      if (!r.ok) throw new Error('bad_response_'+r.status);
+      form.innerHTML = '<p style="grid-column:1/-1;color:#c5fa3f;font-family:Manrope,sans-serif;font-weight:800;font-size:17px;text-align:center;padding:20px 0">Thank you — we\'ll be in touch within a working day.</p>';
+    }).catch(function(){
+      btn.disabled = false;
+      btn.textContent = orig;
+      alert('Something went wrong — please try again, or email info@webbcareconsultancy.com');
+    });
+  });
+})();
+</script>
+
+</body>
+</html>

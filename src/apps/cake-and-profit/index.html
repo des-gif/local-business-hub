@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cake &amp; Profit &mdash; know exactly what every cake costs you.</title>
+<meta name="description" content="Know exactly what every cake costs you to make — ingredients, packaging and your own time. Suggests a fair selling price with the profit you choose. Update one ingredient, every recipe updates with it. Works offline, recipes stay on your own device.">
+<meta name="theme-color" content="#7a3d00">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23c15400'%3E%3Cpath d='M12 2a2 2 0 0 1 2 2v2a2 2 0 1 1-4 0V4a2 2 0 0 1 2-2zm-6 9a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v9H6v-9zm-2 11h16v2H4v-2z'/%3E%3C/svg%3E">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font:16px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#fcf7f0;color:#2a1a0a;min-height:100vh}
+h1,h2,h3{margin:0 0 .4em;font-family:'Manrope',sans-serif;font-weight:800;letter-spacing:-.01em}
+a{color:#c15400;text-decoration:none}
+button{font:inherit;cursor:pointer}
+input,textarea,select{font:inherit;color:inherit}
+
+.app-nav{background:#7a3d00;color:#fff;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:50;box-shadow:0 2px 8px rgba(0,0,0,.14)}
+.app-nav__brand{display:flex;align-items:center;gap:10px;font-weight:800;font-family:'Manrope',sans-serif}
+.app-nav__brand-dot{width:10px;height:10px;border-radius:999px;background:#fdbb5f;box-shadow:0 0 10px rgba(253,187,95,.8)}
+.app-nav__home{color:rgba(255,255,255,.8);font-size:14px;font-weight:600}
+.app-nav__home:hover{color:#fdbb5f}
+
+.container{max-width:960px;margin:0 auto;padding:16px}
+
+.tabs{display:flex;gap:6px;border-bottom:1px solid #ebd8be;margin:4px 0 18px;overflow-x:auto}
+.tab{background:none;border:0;padding:12px 14px;color:#6a4c1c;font-weight:700;border-bottom:3px solid transparent;white-space:nowrap}
+.tab.active{color:#c15400;border-bottom-color:#c15400}
+
+.card{background:#fff;border:1px solid #ecdcbc;border-radius:12px;padding:18px;margin-bottom:14px;box-shadow:0 1px 2px rgba(60,30,0,.03)}
+.card h3{font-size:15px;color:#6a4c1c;letter-spacing:.06em;text-transform:uppercase;margin:0 0 12px}
+
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.field label{font-size:13px;color:#6a4c1c;font-weight:700}
+.field input,.field textarea,.field select{width:100%;padding:11px 12px;border:1px solid #e0cfae;border-radius:8px;background:#fff;color:#2a1a0a}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:540px){.row{grid-template-columns:1fr}}
+
+.btn{display:inline-flex;align-items:center;gap:6px;background:#c15400;color:#fff;padding:12px 18px;border:0;border-radius:999px;font-weight:800;font-family:'Manrope',sans-serif}
+.btn:hover{background:#a14600}
+.btn--ghost{background:#fff;color:#2a1a0a;border:1px solid #e0cfae}
+.btn--ghost:hover{background:#fdf4e6}
+.btn--sm{padding:8px 14px;font-size:14px}
+.btn--danger{background:#fff;color:#b0203a;border:1px solid #f0c5ce}
+.btn--danger:hover{background:#ffe5ea}
+
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+
+.ingr-row{display:grid;grid-template-columns:1.6fr 70px 90px 80px 90px 32px;gap:8px;align-items:center;padding:8px 6px;border-bottom:1px solid #f1e3c8}
+.ingr-row:last-child{border-bottom:0}
+.ingr-row input,.ingr-row select{padding:8px 10px;font-size:14px}
+.ingr-row__unit{font-size:13px;color:#6a4c1c}
+.ingr-row__cost{font-weight:800;color:#2a1a0a;text-align:right}
+.ingr-row__del{background:#fff;border:1px solid #e0cfae;border-radius:8px;color:#b0203a;width:32px;height:32px;display:flex;align-items:center;justify-content:center;padding:0}
+.ingr-row__head{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#6a4c1c;font-weight:700;padding:6px}
+@media (max-width:620px){.ingr-row{grid-template-columns:1fr 60px 76px 72px 80px 28px;font-size:13px}.ingr-row__head{font-size:11px}}
+
+.recipe-tile{background:#fff;border:1px solid #ecdcbc;border-radius:12px;padding:14px;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.recipe-tile:hover{transform:translateY(-1px);box-shadow:0 6px 14px rgba(60,30,0,.08)}
+.recipe-tile__name{font-weight:800;font-family:'Manrope',sans-serif;color:#2a1a0a;font-size:17px;margin-bottom:4px}
+.recipe-tile__meta{color:#6a4c1c;font-size:13px}
+.recipe-tile__price{font-size:20px;color:#c15400;font-weight:800;margin-top:6px}
+
+.recipes{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.list-empty{color:#6a4c1c;font-style:italic;padding:16px 0}
+
+.recipe-ingr{display:grid;grid-template-columns:1fr 70px 100px 80px 32px;gap:8px;align-items:center;padding:8px 6px;border-bottom:1px solid #f1e3c8}
+.recipe-ingr select,.recipe-ingr input{padding:8px 10px;font-size:14px}
+.recipe-ingr__cost{text-align:right;font-weight:700}
+.recipe-ingr__del{background:#fff;border:1px solid #e0cfae;border-radius:8px;color:#b0203a;width:32px;height:32px;display:flex;align-items:center;justify-content:center;padding:0}
+@media (max-width:620px){.recipe-ingr{grid-template-columns:1fr 54px 80px 70px 28px;font-size:13px}}
+
+.price-box{background:#fff7eb;border:1px solid #f0d8a8;border-radius:10px;padding:14px;margin-top:12px}
+.price-row{display:flex;justify-content:space-between;font-size:15px;padding:4px 0}
+.price-row--big{font-size:22px;font-weight:800;color:#c15400;border-top:1px solid #f0d8a8;padding-top:10px;margin-top:6px}
+.slider-row{display:grid;grid-template-columns:1fr 70px;gap:12px;align-items:center;margin:14px 0 6px}
+.slider-row input[type=range]{width:100%}
+
+.detail-head{display:flex;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.detail-back{background:#fff;border:1px solid #e0cfae;border-radius:999px;padding:8px 14px;font-weight:700;color:#2a1a0a}
+
+.hint{color:#6a4c1c;font-size:13px;margin:6px 0 0}
+.hide{display:none !important}
+</style>
+</head>
+<body>
+
+<nav class="app-nav">
+  <div class="app-nav__brand"><span class="app-nav__brand-dot"></span><span>Cake &amp; Profit</span></div>
+  <a class="app-nav__home" href="/app-shop/">&larr; App Shop</a>
+</nav>
+
+<div class="container">
+  <div class="tabs" id="tabs">
+    <button class="tab active" data-view="recipes">Recipes</button>
+    <button class="tab" data-view="ingredients">Ingredients</button>
+    <button class="tab" data-view="packaging">Packaging</button>
+    <button class="tab" data-view="settings">Settings</button>
+  </div>
+
+  <!-- ===== RECIPES ===== -->
+  <section id="view-recipes">
+    <div class="card">
+      <h3>Your recipes</h3>
+      <div id="recipes-list" class="recipes"></div>
+      <div class="actions"><button class="btn" id="new-recipe" type="button">+ New recipe</button></div>
+    </div>
+  </section>
+
+  <!-- ===== INGREDIENTS ===== -->
+  <section id="view-ingredients" class="hide">
+    <div class="card">
+      <h3>Ingredients library</h3>
+      <div class="ingr-row">
+        <div class="ingr-row__head">Name</div>
+        <div class="ingr-row__head">Pack size</div>
+        <div class="ingr-row__head">Unit</div>
+        <div class="ingr-row__head">Pack &pound;</div>
+        <div class="ingr-row__head" style="text-align:right">Per unit</div>
+        <div></div>
+      </div>
+      <div id="ingredients-rows"></div>
+      <div class="actions">
+        <button class="btn btn--ghost btn--sm" id="add-ingredient" type="button">+ Add ingredient</button>
+        <button class="btn btn--sm" id="save-ingredients" type="button">Save</button>
+      </div>
+      <p class="hint">Update one pack price here &mdash; every recipe that uses it updates with it.</p>
+    </div>
+  </section>
+
+  <!-- ===== PACKAGING ===== -->
+  <section id="view-packaging" class="hide">
+    <div class="card">
+      <h3>Packaging library</h3>
+      <div class="ingr-row">
+        <div class="ingr-row__head">Name</div>
+        <div class="ingr-row__head">Pack qty</div>
+        <div class="ingr-row__head">Unit</div>
+        <div class="ingr-row__head">Pack &pound;</div>
+        <div class="ingr-row__head" style="text-align:right">Per unit</div>
+        <div></div>
+      </div>
+      <div id="packaging-rows"></div>
+      <div class="actions">
+        <button class="btn btn--ghost btn--sm" id="add-packaging" type="button">+ Add packaging</button>
+        <button class="btn btn--sm" id="save-packaging" type="button">Save</button>
+      </div>
+      <p class="hint">Boxes, boards, ribbon, sleeves &mdash; anything per-cake.</p>
+    </div>
+  </section>
+
+  <!-- ===== SETTINGS ===== -->
+  <section id="view-settings" class="hide">
+    <div class="card">
+      <h3>Your time &amp; electricity</h3>
+      <div class="row">
+        <div class="field"><label>Your hourly rate (&pound;)</label><input id="s-rate" type="number" step="0.01" placeholder="15"></div>
+        <div class="field"><label>Electricity &amp; overheads per cake (&pound;)</label><input id="s-overhead" type="number" step="0.01" placeholder="1.50"></div>
+      </div>
+      <div class="field">
+        <label>Default profit margin (%)</label>
+        <input id="s-margin" type="number" step="1" min="0" max="500" placeholder="60">
+        <p class="hint">Suggested selling price = all costs &div; (1 &minus; margin %).</p>
+      </div>
+      <div class="actions"><button class="btn" id="save-settings" type="button">Save</button></div>
+    </div>
+  </section>
+
+  <!-- ===== RECIPE DETAIL ===== -->
+  <section id="view-detail" class="hide">
+    <div class="detail-head">
+      <button class="detail-back" id="detail-back" type="button">&larr; Recipes</button>
+      <input id="r-name" placeholder="Recipe name (e.g. 6&quot; Vanilla sponge)" style="padding:10px 14px;border:1px solid #e0cfae;border-radius:8px;font-size:17px;font-weight:700;flex:1;min-width:200px">
+    </div>
+
+    <div class="card">
+      <h3>Ingredients in this recipe</h3>
+      <div class="recipe-ingr">
+        <div class="ingr-row__head">Ingredient</div>
+        <div class="ingr-row__head">Qty</div>
+        <div class="ingr-row__head">Unit</div>
+        <div class="ingr-row__head" style="text-align:right">Cost</div>
+        <div></div>
+      </div>
+      <div id="recipe-ingr-rows"></div>
+      <div class="actions"><button class="btn btn--ghost btn--sm" id="add-recipe-ingr" type="button">+ Add ingredient</button></div>
+    </div>
+
+    <div class="card">
+      <h3>Packaging per cake</h3>
+      <div class="recipe-ingr">
+        <div class="ingr-row__head">Item</div>
+        <div class="ingr-row__head">Qty</div>
+        <div class="ingr-row__head">Unit</div>
+        <div class="ingr-row__head" style="text-align:right">Cost</div>
+        <div></div>
+      </div>
+      <div id="recipe-pack-rows"></div>
+      <div class="actions"><button class="btn btn--ghost btn--sm" id="add-recipe-pack" type="button">+ Add packaging</button></div>
+    </div>
+
+    <div class="card">
+      <h3>Your time</h3>
+      <div class="field"><label>Minutes to make</label><input id="r-minutes" type="number" min="0" step="5" placeholder="90"></div>
+
+      <div class="price-box">
+        <div class="price-row"><span>Ingredients</span><span id="pb-ingr">&pound;0.00</span></div>
+        <div class="price-row"><span>Packaging</span><span id="pb-pack">&pound;0.00</span></div>
+        <div class="price-row"><span>Your time <span id="pb-time-mins" style="color:#6a4c1c">(0 min)</span></span><span id="pb-time">&pound;0.00</span></div>
+        <div class="price-row"><span>Electricity &amp; overheads</span><span id="pb-over">&pound;0.00</span></div>
+        <div class="price-row"><span><b>Total cost to make</b></span><span id="pb-cost"><b>&pound;0.00</b></span></div>
+
+        <div class="slider-row">
+          <input id="r-margin" type="range" min="0" max="80" step="1">
+          <div><input id="r-margin-num" type="number" min="0" max="500" style="width:100%;padding:8px;border:1px solid #e0cfae;border-radius:8px;"> <small style="color:#6a4c1c">% profit</small></div>
+        </div>
+
+        <div class="price-row price-row--big"><span>Suggested selling price</span><span id="pb-sell">&pound;0.00</span></div>
+        <div class="price-row"><span>Profit per cake</span><span id="pb-profit">&pound;0.00</span></div>
+      </div>
+
+      <div class="actions">
+        <button class="btn" id="save-recipe" type="button">Save recipe</button>
+        <button class="btn btn--danger" id="delete-recipe" type="button">Delete recipe</button>
+      </div>
+      <p class="hint">Suggested selling price = total cost &div; (1 &minus; profit % as a decimal).</p>
+    </div>
+  </section>
+</div>
+
+<script>
+'use strict';
+(function(){
+  const LSS = 'cap:settings:v1';
+  const LSI = 'cap:ingredients:v1';
+  const LSP = 'cap:packaging:v1';
+  const LSR = 'cap:recipes:v1';
+  const fmt = n => '£' + (Number(n)||0).toFixed(2);
+  const uid = () => Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+  const esc = s => String(s||'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  const views = {
+    recipes: document.getElementById('view-recipes'),
+    ingredients: document.getElementById('view-ingredients'),
+    packaging: document.getElementById('view-packaging'),
+    settings: document.getElementById('view-settings'),
+    detail: document.getElementById('view-detail'),
+  };
+  function switchView(v){
+    document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.view === v));
+    for (const k in views) views[k].classList.toggle('hide', k !== v);
+    if (v === 'ingredients') renderIngredients();
+    if (v === 'packaging') renderPackaging();
+    if (v === 'recipes') renderRecipes();
+  }
+  document.getElementById('tabs').addEventListener('click', e => {
+    const b = e.target.closest('.tab'); if (!b) return;
+    switchView(b.dataset.view);
+  });
+
+  // ---------- Storage ----------
+  function L(key, def){ try { return JSON.parse(localStorage.getItem(key) || JSON.stringify(def)); } catch(_) { return def; } }
+  function S(key, val){ localStorage.setItem(key, JSON.stringify(val)); }
+
+  const defaults = {
+    settings: { rate: 15, overhead: 1.5, margin: 60 },
+    ingredients: [
+      { id: uid(), name: 'Plain flour', size: 1500, unit: 'g', packPrice: 1.20 },
+      { id: uid(), name: 'Caster sugar', size: 1000, unit: 'g', packPrice: 1.10 },
+      { id: uid(), name: 'Butter', size: 250, unit: 'g', packPrice: 2.20 },
+      { id: uid(), name: 'Eggs (medium)', size: 6, unit: 'egg', packPrice: 1.80 },
+      { id: uid(), name: 'Vanilla extract', size: 100, unit: 'ml', packPrice: 4.00 },
+      { id: uid(), name: 'Milk', size: 1000, unit: 'ml', packPrice: 1.45 },
+      { id: uid(), name: 'Icing sugar', size: 500, unit: 'g', packPrice: 0.95 },
+    ],
+    packaging: [
+      { id: uid(), name: '6" cake box', size: 1, unit: 'box', packPrice: 0.85 },
+      { id: uid(), name: '8" cake box', size: 1, unit: 'box', packPrice: 1.20 },
+      { id: uid(), name: 'Cake board', size: 1, unit: 'board', packPrice: 0.60 },
+      { id: uid(), name: 'Cellophane bag', size: 50, unit: 'bag', packPrice: 4.50 },
+    ],
+    recipes: [],
+  };
+
+  // Settings
+  function loadSettings(){
+    const s = Object.assign({}, defaults.settings, L(LSS, {}));
+    document.getElementById('s-rate').value = s.rate;
+    document.getElementById('s-overhead').value = s.overhead;
+    document.getElementById('s-margin').value = s.margin;
+    return s;
+  }
+  document.getElementById('save-settings').addEventListener('click', () => {
+    const s = {
+      rate: parseFloat(document.getElementById('s-rate').value) || 0,
+      overhead: parseFloat(document.getElementById('s-overhead').value) || 0,
+      margin: parseFloat(document.getElementById('s-margin').value) || 0,
+    };
+    S(LSS, s);
+    alert('Settings saved on this device.');
+  });
+
+  // ---------- Ingredients ----------
+  function getIngredients(){ return L(LSI, defaults.ingredients); }
+  function setIngredients(list){ S(LSI, list); }
+  function perUnit(item){ return item.size > 0 ? item.packPrice / item.size : 0; }
+
+  function buildLibRow(it, type){
+    const row = document.createElement('div');
+    row.className = 'ingr-row';
+    row.dataset.id = it.id;
+    row.innerHTML = `
+      <input data-f="name" value="${esc(it.name)}">
+      <input data-f="size" type="number" step="0.01" min="0" value="${it.size}">
+      <input data-f="unit" value="${esc(it.unit||'')}">
+      <input data-f="packPrice" type="number" step="0.01" min="0" value="${it.packPrice}">
+      <div class="ingr-row__cost" data-f="pu">${fmt(perUnit(it))}/${esc(it.unit||'')}</div>
+      <button class="ingr-row__del" type="button" aria-label="Remove">&times;</button>
+    `;
+    const upd = () => {
+      it.name = row.querySelector('[data-f=name]').value.trim();
+      it.size = parseFloat(row.querySelector('[data-f=size]').value) || 0;
+      it.unit = row.querySelector('[data-f=unit]').value.trim();
+      it.packPrice = parseFloat(row.querySelector('[data-f=packPrice]').value) || 0;
+      row.querySelector('[data-f=pu]').textContent = fmt(perUnit(it)) + '/' + (it.unit||'');
+    };
+    row.querySelectorAll('input').forEach(i => i.addEventListener('input', upd));
+    row.querySelector('.ingr-row__del').addEventListener('click', () => {
+      row.remove();
+      if (type === 'ing') setIngredients(getIngredients().filter(x => x.id !== it.id));
+      else setPackaging(getPackaging().filter(x => x.id !== it.id));
+    });
+    return row;
+  }
+
+  function renderIngredients(){
+    const parent = document.getElementById('ingredients-rows');
+    parent.innerHTML = '';
+    getIngredients().forEach(it => parent.appendChild(buildLibRow(it, 'ing')));
+  }
+  document.getElementById('add-ingredient').addEventListener('click', () => {
+    const it = { id: uid(), name: '', size: 1000, unit: 'g', packPrice: 0 };
+    const list = getIngredients(); list.push(it); setIngredients(list);
+    document.getElementById('ingredients-rows').appendChild(buildLibRow(it, 'ing'));
+  });
+  document.getElementById('save-ingredients').addEventListener('click', () => {
+    const rows = document.querySelectorAll('#ingredients-rows .ingr-row');
+    const list = [];
+    rows.forEach(r => list.push({
+      id: r.dataset.id,
+      name: r.querySelector('[data-f=name]').value.trim(),
+      size: parseFloat(r.querySelector('[data-f=size]').value) || 0,
+      unit: r.querySelector('[data-f=unit]').value.trim(),
+      packPrice: parseFloat(r.querySelector('[data-f=packPrice]').value) || 0,
+    }));
+    setIngredients(list);
+    alert('Ingredients saved. Any recipe using them will update automatically.');
+  });
+
+  // ---------- Packaging ----------
+  function getPackaging(){ return L(LSP, defaults.packaging); }
+  function setPackaging(list){ S(LSP, list); }
+  function renderPackaging(){
+    const parent = document.getElementById('packaging-rows');
+    parent.innerHTML = '';
+    getPackaging().forEach(it => parent.appendChild(buildLibRow(it, 'pack')));
+  }
+  document.getElementById('add-packaging').addEventListener('click', () => {
+    const it = { id: uid(), name: '', size: 1, unit: 'box', packPrice: 0 };
+    const list = getPackaging(); list.push(it); setPackaging(list);
+    document.getElementById('packaging-rows').appendChild(buildLibRow(it, 'pack'));
+  });
+  document.getElementById('save-packaging').addEventListener('click', () => {
+    const rows = document.querySelectorAll('#packaging-rows .ingr-row');
+    const list = [];
+    rows.forEach(r => list.push({
+      id: r.dataset.id,
+      name: r.querySelector('[data-f=name]').value.trim(),
+      size: parseFloat(r.querySelector('[data-f=size]').value) || 0,
+      unit: r.querySelector('[data-f=unit]').value.trim(),
+      packPrice: parseFloat(r.querySelector('[data-f=packPrice]').value) || 0,
+    }));
+    setPackaging(list);
+    alert('Packaging saved.');
+  });
+
+  // ---------- Recipes ----------
+  function getRecipes(){ return L(LSR, defaults.recipes); }
+  function setRecipes(list){ S(LSR, list); }
+
+  function recipeCost(r){
+    const ingrLib = getIngredients();
+    const packLib = getPackaging();
+    const s = loadSettings();
+    const ing = (r.ingredients||[]).reduce((sum, row) => {
+      const it = ingrLib.find(x => x.id === row.id);
+      if (!it) return sum;
+      return sum + (row.qty||0) * perUnit(it);
+    }, 0);
+    const pk = (r.packaging||[]).reduce((sum, row) => {
+      const it = packLib.find(x => x.id === row.id);
+      if (!it) return sum;
+      return sum + (row.qty||0) * perUnit(it);
+    }, 0);
+    const timeCost = (r.minutes||0) / 60 * (s.rate||0);
+    const overhead = s.overhead || 0;
+    return { ing, pk, timeCost, overhead, total: ing + pk + timeCost + overhead, s };
+  }
+
+  function sellPrice(cost, marginPct){
+    const m = Math.max(0, Math.min(99, marginPct||0));
+    return cost / (1 - m/100);
+  }
+
+  function renderRecipes(){
+    const list = getRecipes();
+    const el = document.getElementById('recipes-list');
+    if (!list.length) {
+      el.innerHTML = '<p class="list-empty">No recipes yet. Tap "+ New recipe" to add one.</p>';
+      return;
+    }
+    el.innerHTML = '';
+    list.forEach(r => {
+      const c = recipeCost(r);
+      const sp = sellPrice(c.total, r.margin != null ? r.margin : c.s.margin);
+      const tile = document.createElement('button');
+      tile.className = 'recipe-tile';
+      tile.setAttribute('type','button');
+      tile.innerHTML = `
+        <div class="recipe-tile__name">${esc(r.name||'(untitled recipe)')}</div>
+        <div class="recipe-tile__meta">Costs ${fmt(c.total)} to make &middot; ${r.minutes||0} min</div>
+        <div class="recipe-tile__price">${fmt(sp)}</div>
+      `;
+      tile.addEventListener('click', () => openRecipe(r.id));
+      el.appendChild(tile);
+    });
+  }
+
+  document.getElementById('new-recipe').addEventListener('click', () => {
+    const r = { id: uid(), name: '', ingredients: [], packaging: [], minutes: 60, margin: loadSettings().margin };
+    const list = getRecipes(); list.push(r); setRecipes(list);
+    openRecipe(r.id);
+  });
+
+  let currentRecipeId = null;
+  function openRecipe(id){
+    currentRecipeId = id;
+    const r = getRecipes().find(x => x.id === id); if (!r) return;
+    document.getElementById('r-name').value = r.name || '';
+    document.getElementById('r-minutes').value = r.minutes || 0;
+    const s = loadSettings();
+    const margin = r.margin != null ? r.margin : s.margin;
+    document.getElementById('r-margin').value = margin;
+    document.getElementById('r-margin-num').value = margin;
+    renderRecipeIngr(r);
+    renderRecipePack(r);
+    recalc();
+    switchView('detail');
+  }
+
+  function buildRecipeRow(libKind, row){
+    const lib = libKind === 'ing' ? getIngredients() : getPackaging();
+    const el = document.createElement('div');
+    el.className = 'recipe-ingr';
+    el.dataset.id = row.id || '';
+    const opts = lib.map(it => `<option value="${it.id}" ${it.id===row.id?'selected':''}>${esc(it.name)}</option>`).join('');
+    el.innerHTML = `
+      <select data-f="id"><option value="">— pick —</option>${opts}</select>
+      <input data-f="qty" type="number" step="0.01" min="0" value="${row.qty||0}">
+      <div class="ingr-row__unit" data-f="unit"></div>
+      <div class="recipe-ingr__cost" data-f="cost">£0.00</div>
+      <button class="recipe-ingr__del" type="button" aria-label="Remove">&times;</button>
+    `;
+    const upd = () => {
+      row.id = el.querySelector('[data-f=id]').value;
+      row.qty = parseFloat(el.querySelector('[data-f=qty]').value) || 0;
+      const it = lib.find(x => x.id === row.id);
+      el.querySelector('[data-f=unit]').textContent = it ? it.unit : '';
+      el.querySelector('[data-f=cost]').textContent = fmt(it ? row.qty * perUnit(it) : 0);
+      recalc();
+    };
+    el.querySelectorAll('input,select').forEach(i => i.addEventListener('input', upd));
+    el.querySelector('.recipe-ingr__del').addEventListener('click', () => {
+      const r = getRecipes().find(x => x.id === currentRecipeId);
+      if (!r) return;
+      const arr = libKind === 'ing' ? r.ingredients : r.packaging;
+      const idx = Array.from(el.parentNode.children).indexOf(el);
+      arr.splice(idx, 1);
+      setRecipes(getRecipes());
+      el.remove(); recalc();
+    });
+    upd();
+    return el;
+  }
+
+  function renderRecipeIngr(r){
+    const p = document.getElementById('recipe-ingr-rows');
+    p.innerHTML = '';
+    (r.ingredients||[]).forEach(row => p.appendChild(buildRecipeRow('ing', row)));
+  }
+  function renderRecipePack(r){
+    const p = document.getElementById('recipe-pack-rows');
+    p.innerHTML = '';
+    (r.packaging||[]).forEach(row => p.appendChild(buildRecipeRow('pack', row)));
+  }
+
+  document.getElementById('add-recipe-ingr').addEventListener('click', () => {
+    const r = getRecipes().find(x => x.id === currentRecipeId); if (!r) return;
+    r.ingredients = r.ingredients || [];
+    const nr = { id:'', qty: 0 };
+    r.ingredients.push(nr);
+    document.getElementById('recipe-ingr-rows').appendChild(buildRecipeRow('ing', nr));
+  });
+  document.getElementById('add-recipe-pack').addEventListener('click', () => {
+    const r = getRecipes().find(x => x.id === currentRecipeId); if (!r) return;
+    r.packaging = r.packaging || [];
+    const nr = { id:'', qty: 0 };
+    r.packaging.push(nr);
+    document.getElementById('recipe-pack-rows').appendChild(buildRecipeRow('pack', nr));
+  });
+
+  document.getElementById('r-name').addEventListener('input', recalc);
+  document.getElementById('r-minutes').addEventListener('input', recalc);
+  const mSlider = document.getElementById('r-margin');
+  const mInput = document.getElementById('r-margin-num');
+  mSlider.addEventListener('input', () => { mInput.value = mSlider.value; recalc(); });
+  mInput.addEventListener('input', () => { mSlider.value = mInput.value; recalc(); });
+
+  function readRecipeFromForm(){
+    const r = getRecipes().find(x => x.id === currentRecipeId);
+    if (!r) return null;
+    r.name = document.getElementById('r-name').value.trim();
+    r.minutes = parseFloat(document.getElementById('r-minutes').value) || 0;
+    r.margin = parseFloat(mInput.value) || 0;
+    r.ingredients = Array.from(document.querySelectorAll('#recipe-ingr-rows .recipe-ingr')).map(el => ({
+      id: el.querySelector('[data-f=id]').value,
+      qty: parseFloat(el.querySelector('[data-f=qty]').value) || 0,
+    }));
+    r.packaging = Array.from(document.querySelectorAll('#recipe-pack-rows .recipe-ingr')).map(el => ({
+      id: el.querySelector('[data-f=id]').value,
+      qty: parseFloat(el.querySelector('[data-f=qty]').value) || 0,
+    }));
+    return r;
+  }
+
+  function recalc(){
+    const r = readRecipeFromForm(); if (!r) return;
+    const c = recipeCost(r);
+    document.getElementById('pb-ingr').textContent = fmt(c.ing);
+    document.getElementById('pb-pack').textContent = fmt(c.pk);
+    document.getElementById('pb-time').textContent = fmt(c.timeCost);
+    document.getElementById('pb-time-mins').textContent = '(' + (r.minutes||0) + ' min @ ' + fmt(c.s.rate) + '/h)';
+    document.getElementById('pb-over').textContent = fmt(c.overhead);
+    document.getElementById('pb-cost').innerHTML = '<b>' + fmt(c.total) + '</b>';
+    const sp = sellPrice(c.total, r.margin);
+    document.getElementById('pb-sell').textContent = fmt(sp);
+    document.getElementById('pb-profit').textContent = fmt(sp - c.total);
+  }
+
+  document.getElementById('save-recipe').addEventListener('click', () => {
+    readRecipeFromForm();
+    setRecipes(getRecipes());
+    alert('Recipe saved on this device.');
+  });
+  document.getElementById('delete-recipe').addEventListener('click', () => {
+    if (!confirm('Delete this recipe?')) return;
+    const list = getRecipes().filter(x => x.id !== currentRecipeId);
+    setRecipes(list);
+    currentRecipeId = null;
+    switchView('recipes');
+  });
+  document.getElementById('detail-back').addEventListener('click', () => {
+    readRecipeFromForm();
+    setRecipes(getRecipes());
+    switchView('recipes');
+  });
+
+  // ---------- Boot ----------
+  loadSettings();
+  renderRecipes();
+})();
+</script>
+</body>
+</html>

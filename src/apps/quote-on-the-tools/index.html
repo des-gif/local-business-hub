@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Quote on the Tools &mdash; branded quote builder for the van</title>
+<meta name="description" content="A branded PDF quote builder that lives on your phone. Enter the customer, labour and materials and send a professional quote before you leave the driveway. Works offline. Your prices stay on your own device.">
+<meta name="theme-color" content="#0b1640">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%232563EB'%3E%3Cpath d='M19 3H8a2 2 0 0 0-2 2v2H4v12a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-2h2V5a2 2 0 0 0-2-2zM8 11h7v2H8v-2zm0-3h7v2H8V8z'/%3E%3C/svg%3E">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font:16px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#f4f6fb;color:#151a2d;min-height:100vh}
+h1,h2,h3{margin:0 0 .4em;font-family:'Manrope',sans-serif;font-weight:800;letter-spacing:-.01em}
+a{color:#2563EB;text-decoration:none}
+button{font:inherit;cursor:pointer}
+input,textarea,select{font:inherit;color:inherit}
+
+.app-nav{background:#0b1640;color:#fff;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:50;box-shadow:0 2px 8px rgba(0,0,0,.14)}
+.app-nav__brand{display:flex;align-items:center;gap:10px;font-weight:800;font-family:'Manrope',sans-serif}
+.app-nav__brand-dot{width:10px;height:10px;border-radius:999px;background:#c5fa3f;box-shadow:0 0 8px rgba(197,250,63,.7)}
+.app-nav__title{font-size:16px}
+.app-nav__home{color:rgba(255,255,255,.75);font-size:14px;font-weight:600}
+.app-nav__home:hover{color:#c5fa3f}
+
+.container{max-width:860px;margin:0 auto;padding:16px}
+.tabs{display:flex;gap:6px;border-bottom:1px solid #d7dceb;margin:4px 0 18px;overflow-x:auto}
+.tab{background:none;border:0;padding:12px 14px;color:#4a5578;font-weight:700;border-bottom:3px solid transparent;white-space:nowrap}
+.tab.active{color:#2563EB;border-bottom-color:#2563EB}
+
+.card{background:#fff;border:1px solid #e3e8f4;border-radius:12px;padding:18px;margin-bottom:14px;box-shadow:0 1px 2px rgba(10,20,50,.03)}
+.card h3{font-size:15px;color:#6b7390;letter-spacing:.06em;text-transform:uppercase;margin:0 0 12px}
+
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.field label{font-size:13px;color:#4a5578;font-weight:700}
+.field input,.field textarea,.field select{width:100%;padding:11px 12px;border:1px solid #d1d7e8;border-radius:8px;background:#fff;color:#151a2d}
+.field textarea{min-height:60px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:540px){.row{grid-template-columns:1fr}}
+
+.items{display:flex;flex-direction:column;gap:8px}
+.item{display:grid;grid-template-columns:1fr 70px 100px 100px 32px;gap:6px;align-items:center}
+.item input{padding:9px 10px;font-size:14px}
+.item__desc{min-width:0}
+.item__del{background:#fff;border:1px solid #d1d7e8;border-radius:8px;color:#b0203a;width:32px;height:32px;display:flex;align-items:center;justify-content:center;padding:0}
+.item__del:hover{background:#ffe5ea}
+@media (max-width:540px){.item{grid-template-columns:1fr 60px 86px 86px 28px}}
+
+.btn{display:inline-flex;align-items:center;gap:6px;background:#2563EB;color:#fff;padding:12px 18px;border:0;border-radius:999px;font-weight:800;font-family:'Manrope',sans-serif}
+.btn:hover{background:#1E4FD1}
+.btn--ghost{background:#fff;color:#151a2d;border:1px solid #d1d7e8}
+.btn--ghost:hover{background:#f0f3fa}
+.btn--sm{padding:8px 14px;font-size:14px}
+
+.totals{display:flex;flex-direction:column;gap:6px;margin-top:14px;background:#f7f9ff;padding:14px;border-radius:10px}
+.totals__row{display:flex;justify-content:space-between;font-size:15px}
+.totals__row--grand{font-weight:800;font-size:18px;color:#0b1640;border-top:1px solid #d7dceb;padding-top:8px;margin-top:4px}
+
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+
+.list-empty{color:#6b7390;font-style:italic;padding:16px 0}
+.quote-row{display:grid;grid-template-columns:1fr auto auto;gap:8px;padding:12px;border-bottom:1px solid #eef1f8;align-items:center}
+.quote-row:last-child{border-bottom:0}
+.quote-row__meta{color:#6b7390;font-size:13px}
+.quote-row__total{font-weight:800;color:#0b1640}
+.badge{font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:#f0f3fa;color:#4a5578;text-transform:uppercase;letter-spacing:.06em}
+.badge--sent{background:#dbeafe;color:#1e40af}
+.badge--won{background:#d1fae5;color:#065f46}
+
+/* Print PDF view */
+@media print {
+  body{background:#fff;color:#111}
+  .app-nav,.tabs,.actions,.btn,.item__del,.card h3.hide-print{display:none !important}
+  .container{max-width:none;padding:0}
+  .card{border:0;box-shadow:none;padding:0;margin:0}
+  #view-new,#view-quotes,#view-settings{display:none !important}
+  #view-print{display:block !important}
+}
+#view-print{display:none;padding:28px 40px;color:#111;background:#fff}
+#view-print .pq-head{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #0b1640;padding-bottom:14px;margin-bottom:22px}
+#view-print .pq-biz{font-family:'Manrope',sans-serif}
+#view-print .pq-biz h1{font-size:26px;margin:0 0 4px;color:#0b1640}
+#view-print .pq-biz .sub{color:#4a5578;font-size:13px;white-space:pre-line}
+#view-print .pq-meta{text-align:right;font-size:13px;color:#4a5578}
+#view-print .pq-meta b{color:#0b1640;display:block;font-size:14px}
+#view-print .pq-to{margin-bottom:22px}
+#view-print .pq-to .lbl{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#6b7390;margin-bottom:4px}
+#view-print table{width:100%;border-collapse:collapse;margin-bottom:12px}
+#view-print thead th{text-align:left;padding:8px 6px;background:#f7f9ff;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#4a5578;border-bottom:1px solid #d7dceb}
+#view-print thead th.num,#view-print tbody td.num{text-align:right;white-space:nowrap}
+#view-print tbody td{padding:9px 6px;border-bottom:1px solid #eef1f8;font-size:14px}
+#view-print tfoot td{padding:6px;font-size:14px}
+#view-print tfoot td.lbl{text-align:right;color:#4a5578}
+#view-print tfoot td.num{text-align:right;font-weight:700}
+#view-print tfoot tr.grand td{border-top:2px solid #0b1640;font-size:17px;color:#0b1640;padding-top:10px}
+#view-print .pq-notes{margin-top:22px;font-size:13px;color:#4a5578;white-space:pre-line}
+#view-print .pq-foot{margin-top:28px;padding-top:12px;border-top:1px solid #d7dceb;color:#6b7390;font-size:12px;text-align:center}
+
+.hint{color:#6b7390;font-size:13px;margin:6px 0 0}
+.lv{display:flex;flex-direction:column;gap:10px;padding:14px 0}
+.hide{display:none !important}
+</style>
+</head>
+<body>
+
+<nav class="app-nav">
+  <div class="app-nav__brand"><span class="app-nav__brand-dot"></span><span>Quote on the Tools</span></div>
+  <a class="app-nav__home" href="/app-shop/">&larr; App Shop</a>
+</nav>
+
+<div class="container">
+  <div class="tabs" id="tabs">
+    <button class="tab active" data-view="new">New quote</button>
+    <button class="tab" data-view="quotes">Saved quotes</button>
+    <button class="tab" data-view="settings">Business</button>
+  </div>
+
+  <!-- ===== NEW QUOTE ===== -->
+  <section id="view-new">
+    <div class="card">
+      <h3>Customer</h3>
+      <div class="row">
+        <div class="field"><label>Name</label><input id="c-name" placeholder="Mrs Patel"></div>
+        <div class="field"><label>Phone</label><input id="c-phone" type="tel" inputmode="tel"></div>
+      </div>
+      <div class="row">
+        <div class="field"><label>Email</label><input id="c-email" type="email" inputmode="email"></div>
+        <div class="field"><label>Job address</label><input id="c-address"></div>
+      </div>
+      <div class="field"><label>Job description</label><textarea id="j-desc" placeholder="Fit new consumer unit, replace 6 downlights in kitchen."></textarea></div>
+    </div>
+
+    <div class="card">
+      <h3>Labour</h3>
+      <div class="items" id="labour-items"></div>
+      <button class="btn btn--ghost btn--sm" id="add-labour" type="button">+ Add labour line</button>
+    </div>
+
+    <div class="card">
+      <h3>Materials</h3>
+      <div class="items" id="materials-items"></div>
+      <button class="btn btn--ghost btn--sm" id="add-material" type="button">+ Add material</button>
+    </div>
+
+    <div class="card">
+      <h3>Totals</h3>
+      <div class="row">
+        <div class="field">
+          <label>VAT rate</label>
+          <select id="q-vat">
+            <option value="0">No VAT</option>
+            <option value="20" selected>20% VAT</option>
+            <option value="5">5% reduced</option>
+          </select>
+        </div>
+        <div class="field"><label>Valid for (days)</label><input id="q-valid" type="number" value="30" min="1"></div>
+      </div>
+      <div class="field"><label>Notes for the customer</label><textarea id="q-notes" placeholder="50% deposit on acceptance, balance on completion."></textarea></div>
+
+      <div class="totals">
+        <div class="totals__row"><span>Subtotal</span><span id="t-sub">&pound;0.00</span></div>
+        <div class="totals__row"><span>VAT (<span id="t-vat-pct">20</span>%)</span><span id="t-vat">&pound;0.00</span></div>
+        <div class="totals__row totals__row--grand"><span>Total</span><span id="t-grand">&pound;0.00</span></div>
+      </div>
+
+      <div class="actions">
+        <button class="btn" id="save-quote" type="button">Save quote</button>
+        <button class="btn btn--ghost" id="preview-pdf" type="button">Preview &amp; print PDF</button>
+        <button class="btn btn--ghost" id="reset-quote" type="button">Clear</button>
+      </div>
+      <p class="hint">Saved on this device only. Nothing is uploaded.</p>
+    </div>
+  </section>
+
+  <!-- ===== SAVED QUOTES ===== -->
+  <section id="view-quotes" class="hide">
+    <div class="card">
+      <h3>Saved quotes</h3>
+      <div id="quotes-list" class="lv"></div>
+    </div>
+  </section>
+
+  <!-- ===== BUSINESS / SETTINGS ===== -->
+  <section id="view-settings" class="hide">
+    <div class="card">
+      <h3>Business details (printed on every quote)</h3>
+      <div class="field"><label>Business name</label><input id="b-name" placeholder="Smith Electrical Ltd"></div>
+      <div class="row">
+        <div class="field"><label>Phone</label><input id="b-phone" type="tel"></div>
+        <div class="field"><label>Email</label><input id="b-email" type="email"></div>
+      </div>
+      <div class="field"><label>Address / trading from</label><textarea id="b-address" placeholder="12 High Street&#10;London N1 7GU"></textarea></div>
+      <div class="row">
+        <div class="field"><label>VAT number (if registered)</label><input id="b-vat"></div>
+        <div class="field"><label>Company number (if Ltd)</label><input id="b-coreg"></div>
+      </div>
+      <div class="field"><label>Default hourly rate (&pound;)</label><input id="b-rate" type="number" step="0.01" placeholder="45"></div>
+      <div class="actions"><button class="btn" id="save-biz" type="button">Save business details</button></div>
+      <p class="hint">Stored only on this phone/device. Clear the device &rarr; data is gone.</p>
+    </div>
+  </section>
+
+  <!-- ===== PRINT PDF VIEW ===== -->
+  <section id="view-print" aria-hidden="true"></section>
+</div>
+
+<script>
+'use strict';
+(function(){
+  const LS_BIZ='qott:biz:v1';
+  const LS_QUOTES='qott:quotes:v1';
+  const LS_DRAFT='qott:draft:v1';
+  const fmt = n => '£' + (Number(n)||0).toFixed(2);
+
+  // ---------- Tabs ----------
+  const views = { new: document.getElementById('view-new'),
+                  quotes: document.getElementById('view-quotes'),
+                  settings: document.getElementById('view-settings') };
+  document.getElementById('tabs').addEventListener('click', e => {
+    const btn = e.target.closest('.tab'); if (!btn) return;
+    document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t === btn));
+    const v = btn.dataset.view;
+    for (const k in views) views[k].classList.toggle('hide', k !== v);
+    if (v === 'quotes') renderQuotes();
+  });
+
+  // ---------- Business details ----------
+  const biz = {
+    name:'', phone:'', email:'', address:'', vat:'', coreg:'', rate:'',
+  };
+  function loadBiz(){
+    try { Object.assign(biz, JSON.parse(localStorage.getItem(LS_BIZ)||'{}')); } catch(_){}
+    for (const k of Object.keys(biz)) {
+      const el = document.getElementById('b-'+k);
+      if (el) el.value = biz[k] || '';
+    }
+  }
+  function saveBiz(){
+    for (const k of Object.keys(biz)) {
+      const el = document.getElementById('b-'+k);
+      if (el) biz[k] = el.value.trim();
+    }
+    localStorage.setItem(LS_BIZ, JSON.stringify(biz));
+    alert('Business details saved on this device.');
+  }
+  document.getElementById('save-biz').addEventListener('click', saveBiz);
+
+  // ---------- Quote form ----------
+  const labourList = document.getElementById('labour-items');
+  const materialsList = document.getElementById('materials-items');
+
+  function addRow(list, isLabour) {
+    const row = document.createElement('div');
+    row.className = 'item';
+    const defaultRate = isLabour ? (biz.rate || '') : '';
+    row.innerHTML = `
+      <input class="item__desc" placeholder="${isLabour ? 'Description (e.g. Fit downlights)' : 'Materials (e.g. LED downlights × 6)'}" data-f="desc">
+      <input type="number" step="0.01" min="0" placeholder="${isLabour ? 'Hours' : 'Qty'}" data-f="qty" inputmode="decimal">
+      <input type="number" step="0.01" min="0" placeholder="${isLabour ? 'Rate £/h' : 'Unit £'}" value="${defaultRate}" data-f="rate" inputmode="decimal">
+      <input type="text" placeholder="£0.00" data-f="line" readonly tabindex="-1" aria-label="Line total">
+      <button class="item__del" type="button" aria-label="Remove line">&times;</button>
+    `;
+    list.appendChild(row);
+    row.querySelector('.item__del').addEventListener('click', () => { row.remove(); recalc(); });
+    row.addEventListener('input', recalc);
+    recalc();
+  }
+  document.getElementById('add-labour').addEventListener('click', () => addRow(labourList, true));
+  document.getElementById('add-material').addEventListener('click', () => addRow(materialsList, false));
+
+  function readRows(list) {
+    return Array.from(list.children).map(row => {
+      const desc = row.querySelector('[data-f=desc]').value.trim();
+      const qty = parseFloat(row.querySelector('[data-f=qty]').value) || 0;
+      const rate = parseFloat(row.querySelector('[data-f=rate]').value) || 0;
+      const line = qty * rate;
+      row.querySelector('[data-f=line]').value = fmt(line);
+      return { desc, qty, rate, line };
+    });
+  }
+
+  function recalc(){
+    const lab = readRows(labourList);
+    const mat = readRows(materialsList);
+    const sub = [...lab, ...mat].reduce((s, r) => s + r.line, 0);
+    const vatPct = parseFloat(document.getElementById('q-vat').value) || 0;
+    const vat = sub * (vatPct/100);
+    const grand = sub + vat;
+    document.getElementById('t-sub').textContent = fmt(sub);
+    document.getElementById('t-vat').textContent = fmt(vat);
+    document.getElementById('t-vat-pct').textContent = vatPct;
+    document.getElementById('t-grand').textContent = fmt(grand);
+    saveDraft();
+    return { lab, mat, sub, vatPct, vat, grand };
+  }
+
+  document.getElementById('q-vat').addEventListener('change', recalc);
+  document.getElementById('q-valid').addEventListener('input', saveDraft);
+  document.getElementById('q-notes').addEventListener('input', saveDraft);
+  ['c-name','c-phone','c-email','c-address','j-desc'].forEach(id => document.getElementById(id).addEventListener('input', saveDraft));
+
+  // ---------- Draft persistence ----------
+  function saveDraft(){
+    const d = {
+      c: {
+        name: $v('c-name'), phone: $v('c-phone'), email: $v('c-email'),
+        address: $v('c-address'),
+      },
+      jobDesc: $v('j-desc'),
+      lab: readRows(labourList),
+      mat: readRows(materialsList),
+      vat: $v('q-vat'),
+      valid: $v('q-valid'),
+      notes: $v('q-notes'),
+    };
+    localStorage.setItem(LS_DRAFT, JSON.stringify(d));
+  }
+  function $v(id){ return (document.getElementById(id).value || '').trim(); }
+
+  function loadDraft(){
+    let d;
+    try { d = JSON.parse(localStorage.getItem(LS_DRAFT)||'null'); } catch(_){}
+    if (!d) { addRow(labourList, true); addRow(materialsList, false); return; }
+    for (const k of ['name','phone','email','address']) {
+      const el = document.getElementById('c-'+k); if (el && d.c) el.value = d.c[k]||'';
+    }
+    document.getElementById('j-desc').value = d.jobDesc || '';
+    (d.lab && d.lab.length ? d.lab : [null]).forEach(r => {
+      addRow(labourList, true);
+      const row = labourList.lastElementChild;
+      if (r) {
+        row.querySelector('[data-f=desc]').value = r.desc||'';
+        row.querySelector('[data-f=qty]').value = r.qty||'';
+        row.querySelector('[data-f=rate]').value = r.rate||'';
+      }
+    });
+    (d.mat && d.mat.length ? d.mat : [null]).forEach(r => {
+      addRow(materialsList, false);
+      const row = materialsList.lastElementChild;
+      if (r) {
+        row.querySelector('[data-f=desc]').value = r.desc||'';
+        row.querySelector('[data-f=qty]').value = r.qty||'';
+        row.querySelector('[data-f=rate]').value = r.rate||'';
+      }
+    });
+    document.getElementById('q-vat').value = d.vat || '20';
+    document.getElementById('q-valid').value = d.valid || '30';
+    document.getElementById('q-notes').value = d.notes || '';
+    recalc();
+  }
+
+  // ---------- Save quote (final) ----------
+  document.getElementById('save-quote').addEventListener('click', () => {
+    const q = buildQuoteObject();
+    if (!q.c.name) return alert('Please enter the customer name.');
+    const quotes = loadQuotes();
+    quotes.push(q);
+    localStorage.setItem(LS_QUOTES, JSON.stringify(quotes));
+    alert('Quote #' + q.ref + ' saved on this device.');
+  });
+
+  document.getElementById('reset-quote').addEventListener('click', () => {
+    if (!confirm('Clear the current quote?')) return;
+    localStorage.removeItem(LS_DRAFT);
+    location.reload();
+  });
+
+  function buildQuoteObject(){
+    const t = recalc();
+    const ref = 'Q-' + String(Date.now()).slice(-7);
+    return {
+      ref,
+      createdAt: new Date().toISOString(),
+      status: 'sent',
+      c: {
+        name: $v('c-name'), phone: $v('c-phone'), email: $v('c-email'),
+        address: $v('c-address'),
+      },
+      jobDesc: $v('j-desc'),
+      lab: t.lab, mat: t.mat,
+      sub: t.sub, vatPct: t.vatPct, vat: t.vat, grand: t.grand,
+      valid: parseInt($v('q-valid')||'30', 10),
+      notes: $v('q-notes'),
+    };
+  }
+
+  function loadQuotes(){
+    try { return JSON.parse(localStorage.getItem(LS_QUOTES)||'[]'); } catch(_) { return []; }
+  }
+
+  function renderQuotes(){
+    const quotes = loadQuotes().slice().reverse();
+    const list = document.getElementById('quotes-list');
+    if (!quotes.length) {
+      list.innerHTML = '<p class="list-empty">No saved quotes yet. Build one in the "New quote" tab.</p>';
+      return;
+    }
+    list.innerHTML = '';
+    quotes.forEach(q => {
+      const row = document.createElement('div');
+      row.className = 'quote-row';
+      const date = new Date(q.createdAt).toLocaleDateString('en-GB');
+      row.innerHTML = `
+        <div>
+          <div><b>${escapeHtml(q.c.name)}</b> &middot; <span class="badge badge--${q.status}">${q.status}</span></div>
+          <div class="quote-row__meta">${escapeHtml(q.ref)} &middot; ${date} &middot; ${escapeHtml(q.jobDesc||'').slice(0,60)}</div>
+        </div>
+        <div class="quote-row__total">${fmt(q.grand)}</div>
+        <div><button class="btn btn--ghost btn--sm" data-print="${escapeHtml(q.ref)}" type="button">Print</button></div>
+      `;
+      list.appendChild(row);
+    });
+    list.querySelectorAll('[data-print]').forEach(b => b.addEventListener('click', () => {
+      const ref = b.getAttribute('data-print');
+      const quote = loadQuotes().find(x => x.ref === ref);
+      if (quote) renderPrintAndOpen(quote);
+    }));
+  }
+
+  // ---------- Print view ----------
+  document.getElementById('preview-pdf').addEventListener('click', () => {
+    if (!biz.name) {
+      if (!confirm('Business name not set — the printed quote will have a blank header. Continue?')) return;
+    }
+    renderPrintAndOpen(buildQuoteObject());
+  });
+
+  function renderPrintAndOpen(q){
+    const v = document.getElementById('view-print');
+    const rows = (arr, header) => `
+      <tr><td colspan="4" style="background:#eef2fa;padding:6px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:11px;color:#4a5578;">${header}</td></tr>
+      ${arr.filter(r=>r.desc||r.line).map(r => `
+        <tr>
+          <td>${escapeHtml(r.desc||'')}</td>
+          <td class="num">${(r.qty||0).toFixed(2)}</td>
+          <td class="num">${fmt(r.rate||0)}</td>
+          <td class="num">${fmt(r.line||0)}</td>
+        </tr>`).join('') || `<tr><td colspan="4" style="color:#6b7390;font-style:italic;padding:8px;">&mdash;</td></tr>`}
+    `;
+    const bizLines = [biz.phone, biz.email, biz.vat && 'VAT '+biz.vat, biz.coreg && 'Co. '+biz.coreg].filter(Boolean).join('  ·  ');
+    v.innerHTML = `
+      <div class="pq-head">
+        <div class="pq-biz">
+          <h1>${escapeHtml(biz.name||'Your business name')}</h1>
+          <div class="sub">${escapeHtml(biz.address||'')}</div>
+          <div class="sub">${escapeHtml(bizLines)}</div>
+        </div>
+        <div class="pq-meta">
+          <b>QUOTE</b>
+          <div>${escapeHtml(q.ref)}</div>
+          <div>${new Date(q.createdAt).toLocaleDateString('en-GB')}</div>
+          <div>Valid ${q.valid||30} days</div>
+        </div>
+      </div>
+      <div class="pq-to">
+        <div class="lbl">Quote for</div>
+        <div><b>${escapeHtml(q.c.name)}</b></div>
+        <div>${escapeHtml(q.c.address||'')}</div>
+        <div>${escapeHtml([q.c.phone,q.c.email].filter(Boolean).join('  ·  '))}</div>
+      </div>
+      ${q.jobDesc ? `<div class="pq-to"><div class="lbl">The job</div><div>${escapeHtml(q.jobDesc)}</div></div>` : ''}
+      <table>
+        <thead><tr><th>Description</th><th class="num">Qty / h</th><th class="num">Rate</th><th class="num">Total</th></tr></thead>
+        <tbody>
+          ${rows(q.lab,'Labour')}
+          ${rows(q.mat,'Materials')}
+        </tbody>
+        <tfoot>
+          <tr><td></td><td></td><td class="lbl">Subtotal</td><td class="num">${fmt(q.sub)}</td></tr>
+          <tr><td></td><td></td><td class="lbl">VAT (${q.vatPct}%)</td><td class="num">${fmt(q.vat)}</td></tr>
+          <tr class="grand"><td></td><td></td><td class="lbl">Total</td><td class="num">${fmt(q.grand)}</td></tr>
+        </tfoot>
+      </table>
+      ${q.notes ? `<div class="pq-notes">${escapeHtml(q.notes)}</div>` : ''}
+      <div class="pq-foot">Thank you &mdash; a 50% deposit (or as per notes above) secures the dates.</div>
+    `;
+    // Switch view then print
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    for (const k in views) views[k].classList.add('hide');
+    v.classList.remove('hide');
+    v.style.display = 'block';
+    setTimeout(() => window.print(), 50);
+    window.addEventListener('afterprint', function onDone(){
+      v.style.display = '';
+      window.removeEventListener('afterprint', onDone);
+      // Return to New Quote tab
+      document.querySelector('.tab[data-view=new]').click();
+    });
+  }
+
+  function escapeHtml(s){ return String(s||'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+  // ---------- Boot ----------
+  loadBiz();
+  loadDraft();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Hairstylist's Chair &mdash; every client, every colour, every detail.</title>
+<meta name="description" content="Keep contact details, exact colour formulas, visit notes, appointments and before/after photos for every client in one place. Works offline. Everything stays private on your own device.">
+<meta name="theme-color" content="#5c1e5a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%235c1e5a'%3E%3Cpath d='M12 2a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm-7 20c0-4 4-7 7-7s7 3 7 7H5z'/%3E%3C/svg%3E">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font:16px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#faf6fa;color:#2a1a2a;min-height:100vh}
+h1,h2,h3{margin:0 0 .4em;font-family:'Manrope',sans-serif;font-weight:800;letter-spacing:-.01em}
+a{color:#8a2d87;text-decoration:none}
+button{font:inherit;cursor:pointer}
+input,textarea,select{font:inherit;color:inherit}
+
+.app-nav{background:#5c1e5a;color:#fff;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:50;box-shadow:0 2px 8px rgba(0,0,0,.14)}
+.app-nav__brand{display:flex;align-items:center;gap:10px;font-weight:800;font-family:'Manrope',sans-serif}
+.app-nav__brand-dot{width:10px;height:10px;border-radius:999px;background:#f3c7f0;box-shadow:0 0 10px rgba(243,199,240,.9)}
+.app-nav__home{color:rgba(255,255,255,.8);font-size:14px;font-weight:600}
+.app-nav__home:hover{color:#f3c7f0}
+
+.container{max-width:960px;margin:0 auto;padding:16px}
+
+.tabs{display:flex;gap:6px;border-bottom:1px solid #e8d4e6;margin:4px 0 18px;overflow-x:auto}
+.tab{background:none;border:0;padding:12px 14px;color:#6b4a6a;font-weight:700;border-bottom:3px solid transparent;white-space:nowrap}
+.tab.active{color:#8a2d87;border-bottom-color:#8a2d87}
+
+.card{background:#fff;border:1px solid #ecd9ea;border-radius:12px;padding:18px;margin-bottom:14px;box-shadow:0 1px 2px rgba(60,20,60,.03)}
+.card h3{font-size:15px;color:#6b4a6a;letter-spacing:.06em;text-transform:uppercase;margin:0 0 12px}
+
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.field label{font-size:13px;color:#6b4a6a;font-weight:700}
+.field input,.field textarea,.field select{width:100%;padding:11px 12px;border:1px solid #e0cfde;border-radius:8px;background:#fff;color:#2a1a2a}
+.field textarea{min-height:60px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:540px){.row{grid-template-columns:1fr}}
+
+.btn{display:inline-flex;align-items:center;gap:6px;background:#8a2d87;color:#fff;padding:12px 18px;border:0;border-radius:999px;font-weight:800;font-family:'Manrope',sans-serif}
+.btn:hover{background:#6e2370}
+.btn--ghost{background:#fff;color:#2a1a2a;border:1px solid #e0cfde}
+.btn--ghost:hover{background:#faf0f8}
+.btn--sm{padding:8px 14px;font-size:14px}
+.btn--danger{background:#fff;color:#b0203a;border:1px solid #f0c5ce}
+.btn--danger:hover{background:#ffe5ea}
+
+.searchbar{display:flex;gap:8px;margin-bottom:14px}
+.searchbar input{flex:1;padding:11px 14px;border:1px solid #e0cfde;border-radius:999px;background:#fff}
+
+.clients{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.client-tile{background:#fff;border:1px solid #ecd9ea;border-radius:12px;padding:14px;text-align:left;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.client-tile:hover{transform:translateY(-1px);box-shadow:0 6px 14px rgba(60,20,60,.08)}
+.client-tile__name{font-weight:800;font-family:'Manrope',sans-serif;color:#2a1a2a;margin-bottom:4px;font-size:17px}
+.client-tile__meta{color:#6b4a6a;font-size:13px}
+.client-tile__chip{display:inline-block;margin-top:8px;padding:2px 8px;border-radius:999px;background:#f5e0f3;color:#6b4a6a;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+
+.list-empty{color:#6b4a6a;font-style:italic;padding:16px 0}
+
+.visit{border:1px solid #ecd9ea;border-radius:10px;padding:12px;margin-bottom:10px;background:#faf6fa}
+.visit__head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.visit__date{font-weight:800;color:#2a1a2a}
+.visit__notes{white-space:pre-line;font-size:14px;color:#3a2a3a}
+.visit__formula{font-family:'SF Mono',Monaco,monospace;background:#fff;border-left:3px solid #8a2d87;padding:8px 10px;margin:8px 0;font-size:13px;white-space:pre-line}
+
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-top:8px}
+.photo{position:relative;border-radius:8px;overflow:hidden;background:#f0dfee;aspect-ratio:1/1}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.photo__label{position:absolute;bottom:4px;left:4px;background:rgba(0,0,0,.6);color:#fff;font-size:10px;padding:2px 6px;border-radius:4px;font-weight:700}
+.photo__del{position:absolute;top:4px;right:4px;background:rgba(255,255,255,.9);border:0;border-radius:999px;width:22px;height:22px;display:flex;align-items:center;justify-content:center;color:#b0203a;font-weight:800}
+
+.apps{display:flex;flex-direction:column;gap:10px}
+.appt{background:#fff;border:1px solid #ecd9ea;border-radius:10px;padding:12px;display:grid;grid-template-columns:72px 1fr auto;gap:12px;align-items:center}
+.appt__when{background:#faf0f8;padding:8px;border-radius:8px;text-align:center}
+.appt__day{font-weight:800;font-size:20px;color:#8a2d87;line-height:1}
+.appt__mo{font-size:11px;color:#6b4a6a;text-transform:uppercase;letter-spacing:.06em;margin-top:2px}
+.appt__time{font-size:11px;color:#6b4a6a;margin-top:4px;font-weight:700}
+.appt__who{font-weight:800;color:#2a1a2a}
+.appt__svc{color:#6b4a6a;font-size:14px}
+.appt__past{opacity:.6}
+
+.detail-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.detail-back{background:#fff;border:1px solid #e0cfde;border-radius:999px;padding:8px 14px;font-weight:700;color:#2a1a2a}
+
+.hint{color:#6b4a6a;font-size:13px;margin:6px 0 0}
+.hide{display:none !important}
+
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+</style>
+</head>
+<body>
+
+<nav class="app-nav">
+  <div class="app-nav__brand"><span class="app-nav__brand-dot"></span><span>The Hairstylist's Chair</span></div>
+  <a class="app-nav__home" href="/app-shop/">&larr; App Shop</a>
+</nav>
+
+<div class="container">
+  <div class="tabs" id="tabs">
+    <button class="tab active" data-view="clients">Clients</button>
+    <button class="tab" data-view="appointments">Appointments</button>
+    <button class="tab" data-view="new">+ New client</button>
+  </div>
+
+  <!-- ===== CLIENTS LIST ===== -->
+  <section id="view-clients">
+    <div class="searchbar"><input id="search" placeholder="Search by name..."></div>
+    <div id="clients-list" class="clients"></div>
+  </section>
+
+  <!-- ===== APPOINTMENTS ===== -->
+  <section id="view-appointments" class="hide">
+    <div class="card">
+      <h3>Add an appointment</h3>
+      <div class="row">
+        <div class="field"><label>Client</label><select id="a-client"></select></div>
+        <div class="field"><label>Date & time</label><input id="a-when" type="datetime-local"></div>
+      </div>
+      <div class="field"><label>Service</label><input id="a-service" placeholder="Cut &amp; colour (root 6/22, bleach, toner)"></div>
+      <div class="actions"><button class="btn" id="add-appt" type="button">Save appointment</button></div>
+      <p class="hint">Appointments are stored on this device only.</p>
+    </div>
+    <div class="card">
+      <h3>Upcoming</h3>
+      <div id="apps-upcoming" class="apps"></div>
+    </div>
+    <div class="card">
+      <h3>Past</h3>
+      <div id="apps-past" class="apps"></div>
+    </div>
+  </section>
+
+  <!-- ===== NEW / EDIT CLIENT ===== -->
+  <section id="view-new" class="hide">
+    <div class="card">
+      <h3 id="new-head">New client</h3>
+      <div class="field"><label>Name</label><input id="n-name" placeholder="Priya Patel"></div>
+      <div class="row">
+        <div class="field"><label>Phone</label><input id="n-phone" type="tel" inputmode="tel"></div>
+        <div class="field"><label>Email</label><input id="n-email" type="email" inputmode="email"></div>
+      </div>
+      <div class="field"><label>Hair type / base notes</label><textarea id="n-hair" placeholder="Natural base 4, thick, grows fast. Allergic to PPD — use ammonia-free line only."></textarea></div>
+      <div class="field"><label>Last known colour formula</label><textarea id="n-formula" placeholder="Base: 6N 50ml + 20 vol&#10;Mids/ends: 7.43 + 6.34 50ml total + 10 vol&#10;Toner: Shade EQ 9V, 5 min"></textarea></div>
+      <div class="actions">
+        <button class="btn" id="save-client" type="button">Save client</button>
+        <button class="btn btn--ghost hide" id="cancel-client" type="button">Cancel</button>
+      </div>
+      <p class="hint">Nothing leaves this device. Back up by exporting below.</p>
+    </div>
+  </section>
+
+  <!-- ===== CLIENT DETAIL ===== -->
+  <section id="view-detail" class="hide">
+    <div class="detail-head">
+      <button class="detail-back" id="detail-back" type="button">&larr; All clients</button>
+      <h2 id="detail-name" style="margin:0"></h2>
+    </div>
+
+    <div class="card">
+      <h3>Contact</h3>
+      <div id="detail-contact"></div>
+      <div class="actions">
+        <button class="btn btn--ghost btn--sm" id="edit-client" type="button">Edit client</button>
+        <button class="btn btn--danger btn--sm" id="delete-client" type="button">Delete client</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Add visit (with colour formula)</h3>
+      <div class="field"><label>Date</label><input id="v-date" type="date"></div>
+      <div class="field"><label>Service</label><input id="v-service" placeholder="Cut &amp; colour root touch-up"></div>
+      <div class="field"><label>Colour formula</label><textarea id="v-formula" placeholder="Root: 6N + 20 vol (30g)&#10;Toner: Shade EQ 9V, 5 min"></textarea></div>
+      <div class="field"><label>Notes</label><textarea id="v-notes" placeholder="Wanted a touch cooler at the ends. Sold 2× shampoo + 1× mask."></textarea></div>
+      <div class="field">
+        <label>Before / after photos</label>
+        <input id="v-photos" type="file" accept="image/*" multiple capture="environment">
+        <div class="photos" id="v-photos-preview"></div>
+        <p class="hint">Images are stored on this device as small 800px JPEGs. They never leave the phone.</p>
+      </div>
+      <div class="actions"><button class="btn" id="save-visit" type="button">Save visit</button></div>
+    </div>
+
+    <div class="card">
+      <h3>Visit history</h3>
+      <div id="visits-list"></div>
+    </div>
+  </section>
+</div>
+
+<script>
+'use strict';
+(function(){
+  const LS='hsc:clients:v1';
+  const LSA='hsc:appts:v1';
+  const views = {
+    clients: document.getElementById('view-clients'),
+    appointments: document.getElementById('view-appointments'),
+    new: document.getElementById('view-new'),
+    detail: document.getElementById('view-detail'),
+  };
+  let currentClientId = null;
+  let editingVisitId = null;
+  let pendingPhotos = [];
+
+  function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,6); }
+  function load(){ try { return JSON.parse(localStorage.getItem(LS)||'[]'); } catch(_){ return []; } }
+  function save(list){ localStorage.setItem(LS, JSON.stringify(list)); }
+  function loadA(){ try { return JSON.parse(localStorage.getItem(LSA)||'[]'); } catch(_){ return []; } }
+  function saveA(list){ localStorage.setItem(LSA, JSON.stringify(list)); }
+  function escapeHtml(s){ return String(s||'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+  // ---------- Tabs ----------
+  document.getElementById('tabs').addEventListener('click', e => {
+    const btn = e.target.closest('.tab'); if (!btn) return;
+    switchView(btn.dataset.view, true);
+  });
+  function switchView(v, resetForm){
+    document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.view === v));
+    for (const k in views) views[k].classList.toggle('hide', k !== v);
+    if (v === 'clients') renderClients();
+    if (v === 'appointments') renderAppts();
+    if (v === 'new' && resetForm) { currentClientId = null; resetNewForm(); }
+  }
+
+  // ---------- Clients list ----------
+  document.getElementById('search').addEventListener('input', renderClients);
+  function renderClients(){
+    const q = document.getElementById('search').value.trim().toLowerCase();
+    const clients = load().sort((a,b) => a.name.localeCompare(b.name));
+    const el = document.getElementById('clients-list');
+    const filtered = clients.filter(c => !q || c.name.toLowerCase().includes(q));
+    if (!filtered.length) {
+      el.innerHTML = `<p class="list-empty">${q ? 'No match for "'+escapeHtml(q)+'"' : 'No clients yet. Tap "+ New client" to add one.'}</p>`;
+      return;
+    }
+    el.innerHTML = '';
+    filtered.forEach(c => {
+      const visits = (c.visits||[]).length;
+      const last = (c.visits||[]).slice().sort((a,b)=>b.date.localeCompare(a.date))[0];
+      const tile = document.createElement('button');
+      tile.className = 'client-tile';
+      tile.setAttribute('type','button');
+      tile.innerHTML = `
+        <div class="client-tile__name">${escapeHtml(c.name)}</div>
+        <div class="client-tile__meta">${escapeHtml(c.phone||c.email||'')}</div>
+        <span class="client-tile__chip">${visits} visit${visits===1?'':'s'}${last ? ' &middot; last ' + escapeHtml(last.date) : ''}</span>
+      `;
+      tile.addEventListener('click', () => openClient(c.id));
+      el.appendChild(tile);
+    });
+  }
+
+  // ---------- New / edit client form ----------
+  function resetNewForm(){
+    document.getElementById('new-head').textContent = 'New client';
+    ['n-name','n-phone','n-email','n-hair','n-formula'].forEach(id => document.getElementById(id).value = '');
+    document.getElementById('cancel-client').classList.add('hide');
+  }
+  document.getElementById('save-client').addEventListener('click', () => {
+    const name = document.getElementById('n-name').value.trim();
+    if (!name) return alert('Please enter a name.');
+    const list = load();
+    if (currentClientId) {
+      const c = list.find(x => x.id === currentClientId);
+      if (!c) return;
+      c.name = name;
+      c.phone = document.getElementById('n-phone').value.trim();
+      c.email = document.getElementById('n-email').value.trim();
+      c.hair = document.getElementById('n-hair').value.trim();
+      c.lastFormula = document.getElementById('n-formula').value.trim();
+    } else {
+      list.push({
+        id: uid(),
+        name,
+        phone: document.getElementById('n-phone').value.trim(),
+        email: document.getElementById('n-email').value.trim(),
+        hair: document.getElementById('n-hair').value.trim(),
+        lastFormula: document.getElementById('n-formula').value.trim(),
+        visits: [],
+      });
+    }
+    save(list);
+    currentClientId = null;
+    switchView('clients', false);
+  });
+  document.getElementById('cancel-client').addEventListener('click', () => {
+    if (currentClientId) openClient(currentClientId);
+    else switchView('clients', false);
+  });
+
+  // ---------- Client detail ----------
+  function openClient(id){
+    currentClientId = id;
+    const c = load().find(x => x.id === id);
+    if (!c) return;
+    document.getElementById('detail-name').textContent = c.name;
+    document.getElementById('detail-contact').innerHTML = `
+      <div>${escapeHtml(c.phone||'')}${c.email ? ' &middot; ' + escapeHtml(c.email) : ''}</div>
+      ${c.hair ? `<div style="margin-top:8px;color:#6b4a6a;white-space:pre-line;">${escapeHtml(c.hair)}</div>` : ''}
+      ${c.lastFormula ? `<div class="visit__formula" style="margin-top:10px;">Last known formula:\n${escapeHtml(c.lastFormula)}</div>` : ''}
+    `;
+    renderVisits(c);
+    document.getElementById('v-date').value = new Date().toISOString().slice(0,10);
+    pendingPhotos = [];
+    renderPhotoPreview();
+    document.getElementById('v-service').value = '';
+    document.getElementById('v-formula').value = c.lastFormula || '';
+    document.getElementById('v-notes').value = '';
+    document.getElementById('v-photos').value = '';
+    editingVisitId = null;
+    switchView('detail', false);
+  }
+  document.getElementById('detail-back').addEventListener('click', () => { switchView('clients', false); });
+  document.getElementById('edit-client').addEventListener('click', () => {
+    const c = load().find(x => x.id === currentClientId); if (!c) return;
+    document.getElementById('new-head').textContent = 'Edit client';
+    document.getElementById('n-name').value = c.name;
+    document.getElementById('n-phone').value = c.phone||'';
+    document.getElementById('n-email').value = c.email||'';
+    document.getElementById('n-hair').value = c.hair||'';
+    document.getElementById('n-formula').value = c.lastFormula||'';
+    document.getElementById('cancel-client').classList.remove('hide');
+    switchView('new', false);
+  });
+  document.getElementById('delete-client').addEventListener('click', () => {
+    if (!confirm('Delete this client and all their visits?')) return;
+    const list = load().filter(x => x.id !== currentClientId);
+    save(list);
+    saveA(loadA().filter(a => a.clientId !== currentClientId));
+    currentClientId = null;
+    switchView('clients', false);
+  });
+
+  // ---------- Photo handling ----------
+  document.getElementById('v-photos').addEventListener('change', async (e) => {
+    const files = Array.from(e.target.files || []);
+    for (const f of files) {
+      try {
+        const dataUrl = await shrinkImage(f, 800);
+        pendingPhotos.push({ id: uid(), data: dataUrl, label: pendingPhotos.length === 0 ? 'before' : 'after' });
+      } catch(err){ console.warn('shrink failed', err); }
+    }
+    renderPhotoPreview();
+  });
+  function renderPhotoPreview(){
+    const el = document.getElementById('v-photos-preview');
+    el.innerHTML = '';
+    pendingPhotos.forEach(p => {
+      const d = document.createElement('div');
+      d.className = 'photo';
+      d.innerHTML = `
+        <img src="${p.data}" alt="">
+        <span class="photo__label">${escapeHtml(p.label)}</span>
+        <button class="photo__del" type="button" aria-label="Remove">&times;</button>
+      `;
+      d.querySelector('.photo__del').addEventListener('click', () => {
+        pendingPhotos = pendingPhotos.filter(x => x.id !== p.id);
+        renderPhotoPreview();
+      });
+      d.querySelector('.photo__label').addEventListener('click', () => {
+        p.label = p.label === 'before' ? 'after' : 'before';
+        renderPhotoPreview();
+      });
+      el.appendChild(d);
+    });
+  }
+  async function shrinkImage(file, maxSide){
+    return new Promise((resolve, reject) => {
+      const img = new Image();
+      const url = URL.createObjectURL(file);
+      img.onload = () => {
+        URL.revokeObjectURL(url);
+        const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+        const w = Math.round(img.width * scale);
+        const h = Math.round(img.height * scale);
+        const canvas = document.createElement('canvas');
+        canvas.width = w; canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, w, h);
+        resolve(canvas.toDataURL('image/jpeg', 0.78));
+      };
+      img.onerror = reject;
+      img.src = url;
+    });
+  }
+
+  // ---------- Save visit ----------
+  document.getElementById('save-visit').addEventListener('click', () => {
+    const list = load();
+    const c = list.find(x => x.id === currentClientId); if (!c) return;
+    const date = document.getElementById('v-date').value;
+    const service = document.getElementById('v-service').value.trim();
+    const formula = document.getElementById('v-formula').value.trim();
+    const notes = document.getElementById('v-notes').value.trim();
+    if (!date || !service) return alert('Please add a date and the service.');
+    const visit = {
+      id: uid(), date, service, formula, notes,
+      photos: pendingPhotos.slice(),
+    };
+    c.visits = c.visits || [];
+    c.visits.push(visit);
+    if (formula) c.lastFormula = formula;
+    save(list);
+    openClient(currentClientId);
+  });
+
+  function renderVisits(c){
+    const el = document.getElementById('visits-list');
+    const visits = (c.visits||[]).slice().sort((a,b) => b.date.localeCompare(a.date));
+    if (!visits.length) { el.innerHTML = '<p class="list-empty">No visits saved yet.</p>'; return; }
+    el.innerHTML = '';
+    visits.forEach(v => {
+      const d = document.createElement('div');
+      d.className = 'visit';
+      d.innerHTML = `
+        <div class="visit__head"><span class="visit__date">${escapeHtml(v.date)}</span><button class="btn btn--danger btn--sm" data-del="${v.id}" type="button">Delete</button></div>
+        <div><b>${escapeHtml(v.service)}</b></div>
+        ${v.formula ? `<div class="visit__formula">${escapeHtml(v.formula)}</div>` : ''}
+        ${v.notes ? `<div class="visit__notes">${escapeHtml(v.notes)}</div>` : ''}
+        ${v.photos && v.photos.length ? `<div class="photos">${v.photos.map(p=>`<div class="photo"><img src="${p.data}" alt=""><span class="photo__label">${escapeHtml(p.label||'')}</span></div>`).join('')}</div>` : ''}
+      `;
+      d.querySelector('[data-del]').addEventListener('click', () => {
+        if (!confirm('Delete this visit?')) return;
+        const list = load();
+        const cc = list.find(x => x.id === currentClientId); if (!cc) return;
+        cc.visits = (cc.visits||[]).filter(x => x.id !== v.id);
+        save(list);
+        openClient(currentClientId);
+      });
+      el.appendChild(d);
+    });
+  }
+
+  // ---------- Appointments ----------
+  function renderAppts(){
+    const aClient = document.getElementById('a-client');
+    const clients = load().sort((a,b) => a.name.localeCompare(b.name));
+    aClient.innerHTML = '<option value="">— Pick a client —</option>' + clients.map(c => `<option value="${c.id}">${escapeHtml(c.name)}</option>`).join('');
+    const now = Date.now();
+    const appts = loadA().slice().sort((a,b) => a.when.localeCompare(b.when));
+    const upcoming = appts.filter(a => new Date(a.when).getTime() >= now);
+    const past = appts.filter(a => new Date(a.when).getTime() < now);
+    document.getElementById('apps-upcoming').innerHTML = upcoming.length ? '' : '<p class="list-empty">No upcoming appointments.</p>';
+    document.getElementById('apps-past').innerHTML = past.length ? '' : '<p class="list-empty">No past appointments.</p>';
+    const addRow = (parent, a, isPast) => {
+      const c = load().find(x => x.id === a.clientId);
+      const d = new Date(a.when);
+      const el = document.createElement('div');
+      el.className = 'appt' + (isPast ? ' appt__past' : '');
+      el.innerHTML = `
+        <div class="appt__when">
+          <div class="appt__day">${d.getDate()}</div>
+          <div class="appt__mo">${d.toLocaleString('en-GB',{month:'short'})}</div>
+          <div class="appt__time">${d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}</div>
+        </div>
+        <div>
+          <div class="appt__who">${escapeHtml(c ? c.name : '(deleted client)')}</div>
+          <div class="appt__svc">${escapeHtml(a.service||'')}</div>
+        </div>
+        <div><button class="btn btn--danger btn--sm" data-adel="${a.id}" type="button">Delete</button></div>
+      `;
+      el.querySelector('[data-adel]').addEventListener('click', () => {
+        if (!confirm('Delete this appointment?')) return;
+        saveA(loadA().filter(x => x.id !== a.id));
+        renderAppts();
+      });
+      parent.appendChild(el);
+    };
+    upcoming.forEach(a => addRow(document.getElementById('apps-upcoming'), a, false));
+    past.slice().reverse().slice(0,20).forEach(a => addRow(document.getElementById('apps-past'), a, true));
+  }
+  document.getElementById('add-appt').addEventListener('click', () => {
+    const cid = document.getElementById('a-client').value;
+    const when = document.getElementById('a-when').value;
+    const service = document.getElementById('a-service').value.trim();
+    if (!cid || !when) return alert('Pick a client and a date/time.');
+    const list = loadA();
+    list.push({ id: uid(), clientId: cid, when, service });
+    saveA(list);
+    document.getElementById('a-when').value = '';
+    document.getElementById('a-service').value = '';
+    renderAppts();
+  });
+
+  // ---------- Boot ----------
+  renderClients();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Care Starter Pack — Webb AI</title>
+<meta name="description" content="Accredited training, AI tools and provider systems. For senior leaders and care home owners. £3,995 setup + £149/month, plus VAT.">
+<meta property="og:title" content="AI Care Starter Pack — Webb AI">
+<meta property="og:description" content="Accredited training, AI tools and provider systems — built for care.">
+<meta name="theme-color" content="#0B0514">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/webb-v2.css">
+<style>
+:root{
+  --csp-navy:#070612; --csp-navy-2:#120a24; --csp-panel:#1a0f36;
+  --csp-purple:#a855f7; --csp-purple-2:#9333ea;
+  --csp-ink:#F6F3ED; --csp-mute:#C9BEDB; --csp-line:#2e2152;
+  --csp-radius:18px; --csp-radius-sm:12px;
+}
+@media (prefers-reduced-motion: reduce){
+  .csp *,.csp *::before,.csp *::after{transition:none!important;animation:none!important}
+}
+
+.csp{color:var(--csp-ink);background:var(--csp-navy);min-height:100vh;position:relative;overflow-x:clip;font-family:'Inter',sans-serif}
+.csp .container{max-width:1240px;margin:0 auto;padding:0 clamp(16px,3vw,32px);position:relative;z-index:2}
+
+/* Background glow */
+.csp__bg{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+.csp__bg::before,.csp__bg::after{content:"";position:absolute;border-radius:50%;filter:blur(100px);opacity:.75}
+.csp__bg::before{top:-220px;right:-200px;width:720px;height:720px;background:radial-gradient(circle,var(--csp-purple) 0%,rgba(168,85,247,0) 60%)}
+.csp__bg::after{top:-60px;right:120px;width:360px;height:360px;background:radial-gradient(circle,#c084fc 0%,rgba(192,132,252,0) 70%)}
+
+/* ---------- Mini header ---------- */
+.csp-nav{position:relative;z-index:3;padding:22px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.csp-nav__inner{display:flex;align-items:center;justify-content:space-between;gap:18px}
+.csp-nav__brand{display:inline-flex;align-items:center;gap:10px;font-family:Manrope,sans-serif;font-weight:800;letter-spacing:.02em;color:#fff;font-size:17px;text-decoration:none}
+.csp-nav__brand span.dot{display:inline-block;width:12px;height:12px;border-radius:999px;background:var(--csp-purple);box-shadow:0 0 18px rgba(168,85,247,.55)}
+.csp-nav__links{display:flex;align-items:center;gap:22px}
+.csp-nav__links a{color:var(--csp-mute);font-family:Manrope,sans-serif;font-weight:700;font-size:14.5px;text-decoration:none}
+.csp-nav__links a:hover{color:#fff}
+.csp-nav__cta{background:var(--csp-purple);color:#13052e;padding:10px 16px;border-radius:999px;font-family:Manrope,sans-serif;font-weight:800;font-size:14px;text-decoration:none;box-shadow:0 10px 30px rgba(168,85,247,.22);transition:transform .15s}
+.csp-nav__cta:hover{transform:translateY(-1px)}
+@media (max-width:720px){
+  .csp-nav__links{display:none}
+  .csp-nav__brand{font-size:15px}
+}
+
+/* ---------- Hero ---------- */
+.csp-hero{padding:48px 0 24px;position:relative}
+.csp-hero .eyebrow{color:#D9CDF0;font-family:Manrope,sans-serif;font-weight:700;letter-spacing:.2em;font-size:12.5px;margin:0 0 18px;text-transform:uppercase}
+.csp-hero__grid{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center}
+@media (max-width:980px){.csp-hero__grid{grid-template-columns:1fr;gap:28px}}
+.csp-hero h1{font-family:Manrope,sans-serif;font-weight:800;font-size:clamp(38px,5.4vw,70px);line-height:1.02;letter-spacing:-.015em;margin:0 0 14px;color:#fff}
+.csp-hero h1 em{font-style:normal;color:var(--csp-purple)}
+.csp-hero__sub{font-family:Manrope,sans-serif;font-weight:700;color:#E7DFF6;font-size:clamp(18px,1.9vw,24px);margin:0 0 10px}
+.csp-hero__lead{font-size:clamp(16px,1.3vw,18px);color:#D9CDF0;max-width:560px;margin:0 0 10px;line-height:1.55}
+.csp-hero__lead strong{color:#fff;font-weight:700}
+.csp-hero__tag{color:var(--csp-purple);font-family:Manrope,sans-serif;font-weight:700;font-size:14.5px;text-transform:uppercase;letter-spacing:.14em;margin:18px 0 0}
+
+/* ---------- Price card ---------- */
+.csp-price{background:rgba(26,15,54,.65);border:1px solid var(--csp-line);border-radius:var(--csp-radius);padding:24px;backdrop-filter:blur(6px)}
+.csp-price__row{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.csp-price__big{font-family:Manrope,sans-serif;font-weight:800;color:var(--csp-purple);font-size:clamp(34px,4vw,46px);line-height:1}
+.csp-price__suffix{font-family:Manrope,sans-serif;color:#fff;font-weight:700;font-size:18px}
+.csp-price__monthly{display:block;color:#E7DFF6;font-size:15.5px;margin:6px 0 0;font-weight:600}
+.csp-price__vat{color:var(--csp-mute);font-size:12.5px;margin:4px 0 0}
+.csp-price__small{color:var(--csp-mute);font-size:13px;line-height:1.5;margin:14px 0 0}
+.csp-price__ctas{display:flex;gap:12px;align-items:center;margin:18px 0 0;flex-wrap:wrap}
+
+.btn-csp{background:var(--csp-purple);color:#13052e;font-family:Manrope,sans-serif;font-weight:800;border:0;border-radius:11px;padding:13px 22px;cursor:pointer;font-size:15px;display:inline-flex;align-items:center;gap:10px;text-decoration:none;box-shadow:0 10px 30px rgba(168,85,247,.28);transition:transform .15s,background .15s}
+.btn-csp:hover{background:var(--csp-purple-2);color:#fff;transform:translateY(-1px)}
+.btn-csp:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.btn-csp--ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.3);box-shadow:none}
+.btn-csp--ghost:hover{border-color:var(--csp-purple);color:var(--csp-purple);background:transparent}
+
+/* ---------- Section rails ---------- */
+.csp-section{padding:56px 0;position:relative}
+.csp-section__title{font-family:Manrope,sans-serif;font-weight:800;color:#fff;font-size:clamp(28px,3.2vw,42px);line-height:1.08;margin:0 0 6px;letter-spacing:-.015em}
+.csp-section__kicker{color:var(--csp-purple);font-family:Manrope,sans-serif;font-weight:700;letter-spacing:.2em;font-size:12.5px;margin:0 0 14px;text-transform:uppercase}
+.csp-section__lead{color:var(--csp-mute);font-size:16px;line-height:1.55;max-width:680px;margin:0 0 36px}
+
+/* ---------- Picker ---------- */
+.csp-counter{position:sticky;top:12px;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 18px;background:rgba(26,15,54,.9);border:1px solid var(--csp-line);border-radius:14px;backdrop-filter:blur(8px);margin:0 0 20px}
+.csp-counter__label{font-family:Manrope,sans-serif;font-weight:700;color:#fff;font-size:15px}
+.csp-counter__num{color:var(--csp-purple)}
+.csp-counter__cta{display:inline-flex}
+
+.csp-group{margin:0 0 36px}
+.csp-group__title{font-family:Manrope,sans-serif;font-weight:800;color:#fff;font-size:22px;margin:0 0 16px;padding:0 0 10px;border-bottom:1px solid var(--csp-line)}
+.csp-group__grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+
+.csp-card{display:grid;grid-template-columns:28px 28px 1fr auto;gap:10px;align-items:start;padding:14px 16px;border:1px solid var(--csp-line);background:rgba(18,10,36,.6);border-radius:14px;cursor:pointer;transition:border-color .15s,transform .15s,background .15s;position:relative}
+.csp-card:hover{border-color:var(--csp-purple)}
+.csp-card__box{position:absolute;opacity:0;pointer-events:none}
+.csp-card__tick{width:24px;height:24px;border:1.5px solid var(--csp-line);border-radius:7px;display:flex;align-items:center;justify-content:center;color:transparent;background:transparent;flex:0 0 24px;transition:all .15s;margin-top:2px}
+.csp-card__num{font-family:Manrope,sans-serif;font-weight:800;color:var(--csp-purple);font-size:14px;line-height:1.5;flex:0 0 28px;text-align:right}
+.csp-card__text{font-family:Inter,sans-serif;color:#E7DFF6;font-size:14.5px;line-height:1.4}
+.csp-card__ready{font-family:Manrope,sans-serif;font-weight:700;color:var(--csp-purple);font-size:11px;padding:3px 8px;border:1px solid rgba(168,85,247,.4);border-radius:999px;align-self:start;text-transform:uppercase;letter-spacing:.06em;white-space:nowrap}
+
+.csp-card__box:checked ~ .csp-card__tick,
+.csp-card:has(.csp-card__box:checked) .csp-card__tick{background:var(--csp-purple);border-color:var(--csp-purple);color:#13052e}
+.csp-card:has(.csp-card__box:checked){background:rgba(168,85,247,.14);border-color:var(--csp-purple)}
+
+.csp-card[data-disabled="1"]{opacity:.45;cursor:not-allowed}
+.csp-card[data-disabled="1"]:hover{border-color:var(--csp-line)}
+
+.csp-cta{display:flex;flex-direction:column;align-items:center;gap:14px;padding:50px 0 20px;text-align:center}
+.csp-cta h2{font-family:Manrope,sans-serif;font-weight:800;color:#fff;font-size:clamp(28px,3.4vw,42px);margin:0}
+.csp-cta__actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+
+/* ---------- Footer ---------- */
+.csp-footer{padding:36px 0 56px;border-top:1px solid var(--csp-line);color:var(--csp-mute);font-size:13.5px;text-align:center}
+.csp-footer a{color:var(--csp-mute);text-decoration:underline;text-underline-offset:3px}
+.csp-footer a:hover{color:#fff}
+
+/* ---------- Dialog (self-contained; reuses webb-v2.css .dialog classes) ---------- */
+/* No extra CSS needed — we reuse .dialog from webb-v2.css so the look matches. */
+</style>
+<script src="/js/card-films.js" defer></script>
+<script src="/js/film-lightbox.js" defer></script>
+</head>
+<body class="csp">
+<div class="csp__bg" aria-hidden="true"></div>
+
+<!-- ============== MINI NAV ============== -->
+<header class="csp-nav">
+  <div class="container csp-nav__inner">
+    <a class="csp-nav__brand" href="/care/" aria-label="Webb AI home">
+      <span class="dot" aria-hidden="true"></span>
+      <span>WEBB AI</span>
+    </a>
+    <nav class="csp-nav__links" aria-label="Primary">
+      <a href="/welcome" style="color:#c5fa3f;font-weight:800;">Welcome</a>
+      <a href="/care/">Care home</a>
+      <a href="#book-a-demo">Book a demo</a>
+    </nav>
+    <a class="csp-nav__cta" href="#" data-open-csp-enquiry>Let&rsquo;s talk</a>
+  </div>
+</header>
+
+<!-- ============== HERO ============== -->
+<section class="csp-hero">
+  <div class="container">
+    <p class="eyebrow">AI Care Starter Pack by Webb AI</p>
+    <div class="csp-hero__grid">
+      <div>
+        <h1>AI built for <em>care.</em></h1>
+        <p class="csp-hero__sub">Specialist apps and accredited training for care providers, owners and senior leaders.</p>
+        <p class="csp-hero__lead">We build it. Connect it. Show you how it works. Your team stays in control.</p>
+        <p class="csp-hero__tag">One clear price. Bang &mdash; that simple.</p>
+      </div>
+      <aside class="csp-price" aria-label="Pricing">
+        <div class="csp-price__row">
+          <span class="csp-price__big">&pound;3,995</span>
+          <span class="csp-price__suffix">setup</span>
+        </div>
+        <span class="csp-price__monthly">then &pound;149 a month</span>
+        <p class="csp-price__vat">Plus VAT. Minimum 12 months.</p>
+        <p class="csp-price__small">Price is for one home. Accredited Physical Intervention training included for up to 10 staff &mdash; extra places and extra homes priced on request.</p>
+        <div class="csp-price__ctas">
+          <a class="btn-csp" href="#tools">See what&rsquo;s included
+            <svg class="arr" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+          <a class="btn-csp btn-csp--ghost" href="#" data-open-csp-enquiry>Book a demo</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============== WHAT'S INCLUDED (glass tiles) ============== -->
+<section id="tools" class="ai-tiles ai-tiles--care" aria-labelledby="ai-tiles-h">
+  <div class="ai-tiles__bg" aria-hidden="true"></div>
+  <div class="ai-tiles__scrim" aria-hidden="true"></div>
+  <div class="container">
+    <div class="ai-tiles__head">
+      <h2 class="ai-tiles__title" id="ai-tiles-h">AI built for care.</h2>
+      <p class="ai-tiles__mid">This is your complete AI suite for providers and home owners.</p>
+      <p class="ai-tiles__sub ai-tiles__sub--care">Specialist apps and accredited training for care providers, owners and senior leaders.</p>
+    </div>
+      <div class="webb-lead">
+        <h2 class="webb-lead__h">Webb AI puts you <span class="webb-lead__lime">in control</span> of your children&rsquo;s home</h2>
+        <p class="webb-lead__p">Over years of working as care consultants, we&rsquo;ve seen children&rsquo;s homes run into trouble with the regulator or even close when leaders fail to do their jobs. As a provider, you&rsquo;re still a leader. You need to keep oversight of your own business, know what&rsquo;s happening in your home and step in when things start to go wrong.</p>
+        <p class="webb-lead__p">You own the home. You carry the responsibility. You should be able to see what&rsquo;s happening and decide what to do about it.</p>
+        <p class="webb-lead__p">When a manager says, &ldquo;It&rsquo;s sorted,&rdquo; Webb AI helps you ask what that actually means. Who acted on the safeguarding concern? Was a LADO referral considered? Why has the same incident happened again? Can staff show what they learned in training? The AI helps you work through the records and prepare the questions. You decide what needs to happen, who is responsible and when you&rsquo;ll check it.</p>
+        <p class="webb-lead__p">That control goes beyond compliance. You can see what your business can afford, what&rsquo;s holding up a new home, who&rsquo;s ready to start work and whether staff have the plans and skills they need. If you want a second opinion, you can speak to an experienced care consultant.</p>
+        <p class="webb-lead__p">That&rsquo;s why the training belongs in the package. When you find a gap, you can give staff the right training, ask the manager to check what they can do on shift and come back to see whether it made a difference.</p>
+        <p class="webb-lead__p webb-lead__p--emph">We took what experienced providers learn over years and built it into AI you can use from day one. You get the information to challenge an assurance, the tools to act on your decision and the evidence to see it through.</p>
+      </div>
+    <div class="ai-tiles__group">
+      <h3 class="ai-tiles__group-title"><a href="/care/business-suite/" style="color:inherit;text-decoration:none">Webb Care Business Suite</a></h3>
+      <div class="wd-watch-film-wrap"><button type="button" class="wd-watch-film-btn" data-video="/video/webb-care-business-suite.mp4" aria-label="Watch the Webb Care Business Suite film"><span class="wd-watch-film-btn__play" aria-hidden="true">&#9654;</span><span>Watch the film (2 min)</span></button></div>
+      
+      <div class="wide-card-list">
+      <article class="wide-card" data-film="" data-card-id="safe-home-compliance-tracker">
+        <div class="wide-card__text">
+          <span class="wide-card__badge">WEBB AI 01</span>
+          <h3 class="wide-card__title">Your AI Safe Home &amp; Compliance Tracker</h3>
+          <p class="wide-card__desc">Turn &ldquo;I thought that was done&rdquo; into clear responsibility and evidence. Keep essential checks, maintenance, audits and improvement actions visible to the people accountable for the home.</p>
+          <div class="wide-card__ctas">
+            <a class="wide-card__cta" href="/care/tools/safe-home-compliance-tracker/?from=starter-pack">Explore the Compliance Tracker <span aria-hidden="true">&rarr;</span></a>
+            <button class="wide-card__film-btn wd-watch-film-btn" type="button" data-video="" hidden><span class="wd-watch-film-btn__play" aria-hidden="true">&#9654;</span><span>Watch the film</span></button>
+          </div>
+        </div>
+        <div class="wide-card__photo">
+          <img class="wide-card__photo-img" src="/img/care-tools/safe-home-compliance-tracker.webp" alt="" loading="lazy" decoding="async">
+          <button class="wide-card__photo-play wd-watch-film-btn" type="button" data-video="" aria-label="Watch the film" hidden><span aria-hidden="true">&#9654;</span></button>
+        </div>
+      </article>
+      <article class="wide-card" data-film="" data-card-id="care-consultancy">
+        <div class="wide-card__text">
+          <span class="wide-card__badge">WEBB AI 02</span>
+          <h3 class="wide-card__title">Your AI Care Consultancy App</h3>
+          <p class="wide-card__desc">Speak to an experienced care consultant about any issue affecting your children&rsquo;s home.</p>
+          <div class="wide-card__ctas">
+            <a class="wide-card__cta" href="/care/tools/care-consultancy/?from=starter-pack">Speak to a care consultant <span aria-hidden="true">&rarr;</span></a>
+            <button class="wide-card__film-btn wd-watch-film-btn" type="button" data-video="" hidden><span class="wd-watch-film-btn__play" aria-hidden="true">&#9654;</span><span>Watch the film</span></button>
+          </div>
+        </div>
+        <div class="wide-card__photo">
+          <img class="wide-card__photo-img" src="/img/care-tools/care-consultancy.webp" alt="" loading="lazy" decoding="async">
+          <button class="wide-card__photo-play wd-watch-film-btn" type="button" data-video="" aria-label="Watch the film" hidden><span aria-hidden="true">&#9654;</span></button>
+        </div>
+      </article>
+      <article class="wide-card" data-film="" data-card-id="finance-hub">
+        <div class="wide-card__text">
+          <span class="wide-card__badge">WEBB AI 03</span>
+          <h3 class="wide-card__title">Your AI Care Home Finance Hub</h3>
+          <p class="wide-card__desc">Combines the Cashflow Planner, Finance Dashboard and Profit &amp; Loss Forecaster. See how the home is performing today, check whether there&rsquo;s enough cash to cover upcoming bills and forecast what happens if occupancy or staffing costs change.</p>
+          <div class="wide-card__ctas">
+            <a class="wide-card__cta" href="/care/tools/finance-hub/?from=starter-pack">Explore the Finance Hub <span aria-hidden="true">&rarr;</span></a>
+            <button class="wide-card__film-btn wd-watch-film-btn" type="button" data-video="" hidden><span class="wd-watch-film-btn__play" aria-hidden="true">&#9654;</span><span>Watch the film</span></button>
+          </div>
+        </div>
+        <div class="wide-card__photo">
+          <img class="wide-card__photo-img" src="/img/care-tools/finance-dashboard.webp" alt="" loading="lazy" decoding="async">
+          <button class="wide-card__photo-play wd-watch-film-btn" type="button" data-video="" aria-label="Watch the film" hidden><span aria-hidden="true">&#9654;</span></button>
+        </div>
+      </article>
+      <article class="wide-card" data-film="" data-card-id="setup-registration-planner">
+        <div class="wide-card__text">
+          <span class="wide-card__badge">WEBB AI 04</span>
+          <h3 class="wide-card__title">Your AI Children’s Home Setup &amp; Registration Planner</h3>
+          <p class="wide-card__desc">Helps providers work through opening a home, from property readiness and recruiting a manager to preparing documents and getting ready for Ofsted registration. AI helps turn the work into a staged plan and shows what&rsquo;s outstanding, who owns it and what evidence is ready.</p>
+          <div class="wide-card__ctas">
+            <a class="wide-card__cta" href="/care/tools/setup-registration-planner/?from=starter-pack">Explore the Setup Planner <span aria-hidden="true">&rarr;</span></a>
+            <button class="wide-card__film-btn wd-watch-film-btn" type="button" data-video="" hidden><span class="wd-watch-film-btn__play" aria-hidden="true">&#9654;</span><span>Watch the film</span></button>
+          </div>
+        </div>
+        <div class="wide-card__photo">
+          <img class="wide-card__photo-img" src="/img/care-tools/setup-registration-planner.webp" alt="" loading="lazy" decoding="async">
+          <button class="wide-card__photo-play wd-watch-film-btn" type="button" data-video="" aria-label="Watch the film" hidden><span aria-hidden="true">&#9654;</span></button>
+        </div>
+      </article>
+      </div>
+    </div>
+    <div class="ai-tiles__group">
+      <h3 class="ai-tiles__group-title">Webb Specialist Care Apps</h3>
+      <div class="wide-card-list">
+      <article class="wide-card" data-film="" data-card-id="safer-recruitment">
+        <div class="wide-card__text">
+          <span class="wide-card__badge">WEBB AI 05</span>
+          <h3 class="wide-card__title">Safer Recruitment AI</h3>
+          <p class="wide-card__desc">Oversee recruitment checks, induction, qualifications, supervision and training from one place. Highlight missing evidence, approaching deadlines and unresolved concerns for leadership review.</p>
+          <div class="wide-card__ctas">
+            <a class="wide-card__cta" href="/care/tools/safer-recruitment/?from=starter-pack">Explore Safer Recruitment <span aria-hidden="true">&rarr;</span></a>
+            <button class="wide-card__film-btn wd-watch-film-btn" type="button" data-video="" hidden><span class="wd-watch-film-btn__play" aria-hidden="true">&#9654;</span><span>Watch the film</span></button>
+          </div>
+        </div>
+        <div class="wide-card__photo">
+          <img class="wide-card__photo-img" src="/img/care-tools/safer-recruitment.webp" alt="" loading="lazy" decoding="async">
+          <button class="wide-card__photo-play wd-watch-film-btn" type="button" data-video="" aria-label="Watch the film" hidden><span aria-hidden="true">&#9654;</span></button>
+        </div>
+      </article>
+      <article class="wide-card" data-film="" data-card-id="simplicity">
+        <div class="wide-card__text">
+          <span class="wide-card__badge">WEBB AI 06</span>
+          <h3 class="wide-card__title">Simplicity AI</h3>
+          <p class="wide-card__desc">Your documents, your team, one place. Policies, care plans, risk assessments and records, all in one simple system instead of folders and spreadsheets.</p>
+          <div class="wide-card__ctas">
+            <a class="wide-card__cta" href="/care/tools/simplicity-care-management/?from=starter-pack">Explore Simplicity <span aria-hidden="true">&rarr;</span></a>
+            <button class="wide-card__film-btn wd-watch-film-btn" type="button" data-video="" hidden><span class="wd-watch-film-btn__play" aria-hidden="true">&#9654;</span><span>Watch the film</span></button>
+          </div>
+        </div>
+        <div class="wide-card__photo">
+          <img class="wide-card__photo-img" src="/img/care-tools/simplicity-care-management.webp" alt="" loading="lazy" decoding="async">
+          <button class="wide-card__photo-play wd-watch-film-btn" type="button" data-video="" aria-label="Watch the film" hidden><span aria-hidden="true">&#9654;</span></button>
+        </div>
+      </article>
+      </div>
+    </div>
+    <div class="ai-tiles__group">
+      <h3 class="ai-tiles__group-title">Specialist accredited training</h3>
+      <div class="wd-watch-film-wrap"><button type="button" class="wd-watch-film-btn" data-video="/video/webb-specialist-training.mp4" aria-label="Watch the Specialist Accredited Training film"><span class="wd-watch-film-btn__play" aria-hidden="true">&#9654;</span><span>Watch the film (2 min)</span></button></div>
+      
+      <div class="wide-card-list">
+      <article class="wide-card" data-film="" data-card-id="l3-physical-intervention">
+        <div class="wide-card__text">
+          <span class="wide-card__badge">WEBB AI 07</span>
+          <h3 class="wide-card__title">Level 3 Physical Intervention</h3>
+          <p class="wide-card__desc">Accredited by Advantage Accreditation. Level 3 Practitioner Physical Intervention, for up to 10 of your staff. De-escalation first, positive relationships and least restrictive practice.</p>
+          <div class="wide-card__ctas">
+            <a class="wide-card__cta" href="/care/tools/level-3-physical-intervention/?from=starter-pack">See the course <span aria-hidden="true">&rarr;</span></a>
+            <button class="wide-card__film-btn wd-watch-film-btn" type="button" data-video="" hidden><span class="wd-watch-film-btn__play" aria-hidden="true">&#9654;</span><span>Watch the film</span></button>
+          </div>
+        </div>
+        <div class="wide-card__photo">
+          <img class="wide-card__photo-img" src="/img/care-tools/level-3-physical-intervention.webp" alt="" loading="lazy" decoding="async">
+          <button class="wide-card__photo-play wd-watch-film-btn" type="button" data-video="" aria-label="Watch the film" hidden><span aria-hidden="true">&#9654;</span></button>
+        </div>
+      </article>
+      <article class="wide-card" data-film="" data-card-id="training-ld">
+        <div class="wide-card__text">
+          <span class="wide-card__badge">WEBB AI 08</span>
+          <h3 class="wide-card__title">Learning Disabilities</h3>
+          <p class="wide-card__desc">Level 3 training in one complex need of your choice. Real scenarios, films and activities built around the young people and adults your team actually support.</p>
+          <div class="wide-card__ctas">
+            <a class="wide-card__cta" href="/care/tools/complex-needs-hub/?from=starter-pack">See the course <span aria-hidden="true">&rarr;</span></a>
+            <button class="wide-card__film-btn wd-watch-film-btn" type="button" data-video="" hidden><span class="wd-watch-film-btn__play" aria-hidden="true">&#9654;</span><span>Watch the film</span></button>
+          </div>
+        </div>
+        <div class="wide-card__photo">
+          <img class="wide-card__photo-img" src="/img/care-tools/complex-needs-hub.webp" alt="" loading="lazy" decoding="async">
+          <button class="wide-card__photo-play wd-watch-film-btn" type="button" data-video="" aria-label="Watch the film" hidden><span aria-hidden="true">&#9654;</span></button>
+        </div>
+      </article>
+      <article class="wide-card" data-film="" data-card-id="training-autism">
+        <div class="wide-card__text">
+          <span class="wide-card__badge">WEBB AI 09</span>
+          <h3 class="wide-card__title">Autism</h3>
+          <p class="wide-card__desc">Level 3 training in one complex need of your choice. Real scenarios, films and activities built around the young people and adults your team actually support.</p>
+          <div class="wide-card__ctas">
+            <a class="wide-card__cta" href="/care/tools/complex-needs-hub/?from=starter-pack">See the course <span aria-hidden="true">&rarr;</span></a>
+            <button class="wide-card__film-btn wd-watch-film-btn" type="button" data-video="" hidden><span class="wd-watch-film-btn__play" aria-hidden="true">&#9654;</span><span>Watch the film</span></button>
+          </div>
+        </div>
+        <div class="wide-card__photo">
+          <img class="wide-card__photo-img" src="/img/care-tools/complex-needs-hub.webp" alt="" loading="lazy" decoding="async">
+          <button class="wide-card__photo-play wd-watch-film-btn" type="button" data-video="" aria-label="Watch the film" hidden><span aria-hidden="true">&#9654;</span></button>
+        </div>
+      </article>
+      <article class="wide-card" data-film="" data-card-id="training-mh">
+        <div class="wide-card__text">
+          <span class="wide-card__badge">WEBB AI 10</span>
+          <h3 class="wide-card__title">Mental Health</h3>
+          <p class="wide-card__desc">Level 3 training in one complex need of your choice. Real scenarios, films and activities built around the young people and adults your team actually support.</p>
+          <div class="wide-card__ctas">
+            <a class="wide-card__cta" href="/care/tools/complex-needs-hub/?from=starter-pack">See the course <span aria-hidden="true">&rarr;</span></a>
+            <button class="wide-card__film-btn wd-watch-film-btn" type="button" data-video="" hidden><span class="wd-watch-film-btn__play" aria-hidden="true">&#9654;</span><span>Watch the film</span></button>
+          </div>
+        </div>
+        <div class="wide-card__photo">
+          <img class="wide-card__photo-img" src="/img/care-tools/complex-needs-hub.webp" alt="" loading="lazy" decoding="async">
+          <button class="wide-card__photo-play wd-watch-film-btn" type="button" data-video="" aria-label="Watch the film" hidden><span aria-hidden="true">&#9654;</span></button>
+        </div>
+      </article>
+      <article class="wide-card" data-film="" data-card-id="training-trauma">
+        <div class="wide-card__text">
+          <span class="wide-card__badge">WEBB AI 11</span>
+          <h3 class="wide-card__title">Trauma &amp; Attachment</h3>
+          <p class="wide-card__desc">Level 3 training in one complex need of your choice. Real scenarios, films and activities built around the young people and adults your team actually support.</p>
+          <div class="wide-card__ctas">
+            <a class="wide-card__cta" href="/care/tools/complex-needs-hub/?from=starter-pack">See the course <span aria-hidden="true">&rarr;</span></a>
+            <button class="wide-card__film-btn wd-watch-film-btn" type="button" data-video="" hidden><span class="wd-watch-film-btn__play" aria-hidden="true">&#9654;</span><span>Watch the film</span></button>
+          </div>
+        </div>
+        <div class="wide-card__photo">
+          <img class="wide-card__photo-img" src="/img/care-tools/complex-needs-hub.webp" alt="" loading="lazy" decoding="async">
+          <button class="wide-card__photo-play wd-watch-film-btn" type="button" data-video="" aria-label="Watch the film" hidden><span aria-hidden="true">&#9654;</span></button>
+        </div>
+      </article>
+      <article class="wide-card" data-film="" data-card-id="training-pmld">
+        <div class="wide-card__text">
+          <span class="wide-card__badge">WEBB AI 12</span>
+          <h3 class="wide-card__title">PMLD</h3>
+          <p class="wide-card__desc">Level 3 training in one complex need of your choice. Real scenarios, films and activities built around the young people and adults your team actually support.</p>
+          <div class="wide-card__ctas">
+            <a class="wide-card__cta" href="/care/tools/complex-needs-hub/?from=starter-pack">See the course <span aria-hidden="true">&rarr;</span></a>
+            <button class="wide-card__film-btn wd-watch-film-btn" type="button" data-video="" hidden><span class="wd-watch-film-btn__play" aria-hidden="true">&#9654;</span><span>Watch the film</span></button>
+          </div>
+        </div>
+        <div class="wide-card__photo">
+          <img class="wide-card__photo-img" src="/img/care-tools/complex-needs-hub.webp" alt="" loading="lazy" decoding="async">
+          <button class="wide-card__photo-play wd-watch-film-btn" type="button" data-video="" aria-label="Watch the film" hidden><span aria-hidden="true">&#9654;</span></button>
+        </div>
+      </article>
+      <article class="wide-card" data-film="" data-card-id="training-complex-health">
+        <div class="wide-card__text">
+          <span class="wide-card__badge">WEBB AI 13</span>
+          <h3 class="wide-card__title">Complex Health</h3>
+          <p class="wide-card__desc">Level 3 training in one complex need of your choice. Real scenarios, films and activities built around the young people and adults your team actually support.</p>
+          <div class="wide-card__ctas">
+            <a class="wide-card__cta" href="/care/tools/complex-needs-hub/?from=starter-pack">See the course <span aria-hidden="true">&rarr;</span></a>
+            <button class="wide-card__film-btn wd-watch-film-btn" type="button" data-video="" hidden><span class="wd-watch-film-btn__play" aria-hidden="true">&#9654;</span><span>Watch the film</span></button>
+          </div>
+        </div>
+        <div class="wide-card__photo">
+          <img class="wide-card__photo-img" src="/img/care-tools/complex-needs-hub.webp" alt="" loading="lazy" decoding="async">
+          <button class="wide-card__photo-play wd-watch-film-btn" type="button" data-video="" aria-label="Watch the film" hidden><span aria-hidden="true">&#9654;</span></button>
+        </div>
+      </article>
+      <article class="wide-card" data-film="" data-card-id="manager-ri-interview-prep">
+        <div class="wide-card__text">
+          <span class="wide-card__badge">WEBB AI 14</span>
+          <h3 class="wide-card__title">Registered Manager &amp; RI Interview Prep</h3>
+          <p class="wide-card__desc">Get your Registered Manager and RI ready for their fit person interview. Prepared by a former Ofsted and CQC Registered Manager, covering the questions inspectors actually ask.</p>
+          <div class="wide-card__ctas">
+            <a class="wide-card__cta" href="/care/tools/manager-ri-interview-prep/?from=starter-pack">See the course <span aria-hidden="true">&rarr;</span></a>
+            <button class="wide-card__film-btn wd-watch-film-btn" type="button" data-video="" hidden><span class="wd-watch-film-btn__play" aria-hidden="true">&#9654;</span><span>Watch the film</span></button>
+          </div>
+        </div>
+        <div class="wide-card__photo">
+          <img class="wide-card__photo-img" src="/img/care-tools/manager-ri-interview-prep.webp" alt="" loading="lazy" decoding="async">
+          <button class="wide-card__photo-play wd-watch-film-btn" type="button" data-video="" aria-label="Watch the film" hidden><span aria-hidden="true">&#9654;</span></button>
+        </div>
+      </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="csp-section">
+  <div class="container">
+    <div class="csp-cta" id="send-my-pack">
+      <h2>Sound familiar? Let&rsquo;s sort it.</h2>
+      <div class="csp-cta__actions">
+        <a class="btn-csp" href="#" id="csp-send-my-pack">Get started
+          <svg class="arr" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a class="btn-csp btn-csp--ghost" href="#" data-open-csp-enquiry>Book a demo</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="csp-footer">
+  <div class="container">
+    <p>&copy; Webb AI &middot; <a href="/care/">Care home</a> &middot; <a href="/welcome">Welcome page</a> &middot; <a href="mailto:info@webbcareconsultancy.com">info@webbcareconsultancy.com</a></p>
+  </div>
+</footer>
+
+<!-- ============== ENQUIRY DIALOG (self-contained) ============== -->
+<div class="dialog" id="enquiry-dialog" role="dialog" aria-modal="true" aria-labelledby="enq-title" aria-hidden="true">
+  <div class="dialog__panel">
+    <button class="dialog__close" type="button" aria-label="Close" id="enq-close">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <h2 id="enq-title">Send us an enquiry</h2>
+    <p class="sub">A real person from the team reads every one of these and replies within a working day.</p>
+    <form id="enquiry-form" action="/.netlify/functions/enquiry" method="POST" novalidate>
+      <input type="text" name="company-website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;">
+      <div class="form-field">
+        <label for="enq-interest">Interested in</label>
+        <select id="enq-interest" name="type" required>
+          <option value="AI Care Starter Pack" selected>AI Care Starter Pack</option>
+          <option value="General enquiry">General enquiry</option>
+          <option value="Care service website">Care service website</option>
+          <option value="Safer Recruitment">Safer Recruitment</option>
+          <option value="Simplicity">Simplicity</option>
+          <option value="Restraint Log">Restraint Log</option>
+          <option value="AI Receptionist">AI Receptionist</option>
+          <option value="Talk to us">Talk to us (call back)</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label for="enq-name">Your name</label>
+        <input type="text" id="enq-name" name="name" required autocomplete="name">
+      </div>
+      <div class="form-field">
+        <label for="enq-email">Email</label>
+        <input type="email" id="enq-email" name="email" required autocomplete="email">
+      </div>
+      <div class="form-field">
+        <label for="enq-phone">Phone (optional)</label>
+        <input type="tel" id="enq-phone" name="phone" autocomplete="tel">
+      </div>
+      <div class="form-field">
+        <label for="enq-message">Short message (optional)</label>
+        <textarea id="enq-message" name="message" placeholder="Tell us about your home — number of children/residents, age range, and the 2 or 3 things you most need to sort first."></textarea>
+      </div>
+      <button class="btn btn--primary btn--lg" type="submit" style="width:100%; justify-content:center;">
+        Send my enquiry
+      </button>
+      <p class="form-err" id="enq-err"></p>
+      <p class="form-ok" id="enq-ok">Thanks &mdash; your enquiry is on its way. We&rsquo;ll reply within a working day.</p>
+      <p class="dialog__foot">Or email <a class="link" href="mailto:info@webbcareconsultancy.com">info@webbcareconsultancy.com</a> &middot; call <a class="link" href="tel:+447876453800">07876 453800</a>.</p>
+    </form>
+  </div>
+</div>
+
+<script src="/js/webb-v2.js" defer></script>
+<script>
+(function(){
+  'use strict';
+  var dialog = document.getElementById('enquiry-dialog');
+  var interestSel = document.getElementById('enq-interest');
+  function openEnquiry(){
+    if (interestSel) interestSel.value = 'AI Care Starter Pack';
+    if (dialog){
+      dialog.classList.add('is-open');
+      dialog.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      setTimeout(function(){
+        var n = document.getElementById('enq-name'); if (n) n.focus();
+      }, 50);
+    }
+  }
+  var sendBtn = document.getElementById('csp-send-my-pack');
+  if (sendBtn) sendBtn.addEventListener('click', function(ev){ ev.preventDefault(); openEnquiry(); });
+  document.addEventListener('click', function(ev){
+    var t = ev.target && ev.target.closest ? ev.target.closest('[data-open-csp-enquiry]') : null;
+    if (t){ ev.preventDefault(); openEnquiry(); }
+  });
+  if (location.hash === '#enquiry') { setTimeout(openEnquiry, 60); }
+})();
+</script>
+</body>
+</html>

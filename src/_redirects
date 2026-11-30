@@ -1,0 +1,53 @@
+# Canonical host — any request to the Netlify subdomain → primary domain.
+https://localbusinessai.netlify.app/*  https://shop.webbcareconsultancy.com/:splat  301!
+
+# Care world moved from /sectors/care-providers/ to /care/
+/sectors/care-providers/*  /care/:splat  301!
+/sectors/care-providers    /care/       301!
+/sectors/care-providers/   /care/       301!
+
+# Retired tool pages — replaced by Specialist Care Apps (2026-11-30)
+/care/tools/care-home-website/*                  /care-starter-pack/#tools  301!
+/care/tools/care-home-website                    /care-starter-pack/#tools  301!
+/care/tools/referrals-enquiries-tracker/*        /care-starter-pack/#tools  301!
+/care/tools/referrals-enquiries-tracker          /care-starter-pack/#tools  301!
+/care/tools/induction-app/*                      /care-starter-pack/#tools  301!
+/care/tools/induction-app                        /care-starter-pack/#tools  301!
+/care/tools/training-matrix/*                    /care-starter-pack/#tools  301!
+/care/tools/training-matrix                      /care-starter-pack/#tools  301!
+/care/tools/restraint-incident-log/*             /care-starter-pack/#tools  301!
+/care/tools/restraint-incident-log               /care-starter-pack/#tools  301!
+/care/tools/managers-planner/*                   /care-starter-pack/#tools  301!
+/care/tools/managers-planner                     /care-starter-pack/#tools  301!
+/care/tools/owner-dashboard/*                    /care-starter-pack/#tools  301!
+/care/tools/owner-dashboard                      /care-starter-pack/#tools  301!
+/care/tools/service-film/*                       /care-starter-pack/#tools  301!
+/care/tools/service-film                         /care-starter-pack/#tools  301!
+/care/tools/recruitment-film/*                   /care-starter-pack/#tools  301!
+/care/tools/recruitment-film                     /care-starter-pack/#tools  301!
+/care/tools/social-clips-newsletter/*            /care-starter-pack/#tools  301!
+/care/tools/social-clips-newsletter              /care-starter-pack/#tools  301!
+/care/tools/setup-training/*                     /care-starter-pack/#tools  301!
+/care/tools/setup-training                       /care-starter-pack/#tools  301!
+/care/tools/policy-library/*                     /care-starter-pack/#tools  301!
+/care/tools/policy-library                       /care-starter-pack/#tools  301!
+/care/tools/inspection-ready-evidence-folder/*   /care-starter-pack/#tools  301!
+/care/tools/inspection-ready-evidence-folder     /care-starter-pack/#tools  301!
+
+# Care-tool refactor (2026-11-30): workforce-assurance + 7 old tools removed
+/care/tools/workforce-assurance/*                /care/tools/safer-recruitment/  301!
+/care/tools/workforce-assurance                  /care/tools/safer-recruitment/  301!
+/care/tools/cashflow-planner/*                   /care/tools/finance-hub/  301!
+/care/tools/cashflow-planner                     /care/tools/finance-hub/  301!
+/care/tools/finance-dashboard/*                  /care/tools/finance-hub/  301!
+/care/tools/finance-dashboard                    /care/tools/finance-hub/  301!
+/care/tools/profit-loss-forecaster/*             /care/tools/finance-hub/  301!
+/care/tools/profit-loss-forecaster               /care/tools/finance-hub/  301!
+/care/tools/placement-fee-calculator/*           /care/tools/finance-hub/  301!
+/care/tools/placement-fee-calculator             /care/tools/finance-hub/  301!
+/care/tools/provider-insight/*                   /care-starter-pack/#tools  301!
+/care/tools/provider-insight                     /care-starter-pack/#tools  301!
+/care/tools/safeguarding-incident-insight/*      /care-starter-pack/#tools  301!
+/care/tools/safeguarding-incident-insight        /care-starter-pack/#tools  301!
+/care/tools/service-viability/*                  /care-starter-pack/#tools  301!
+/care/tools/service-viability                    /care-starter-pack/#tools  301!

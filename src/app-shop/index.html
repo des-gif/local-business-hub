@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>App Shop — Webb AI</title>
+<meta name="description" content="Small apps for small businesses, small budgets, big lives. 15 handy apps — most under £20. Reserve a copy of any that interest you.">
+<meta property="og:title" content="App Shop — Webb AI">
+<meta property="og:description" content="15 handy apps for real life and work — reserve any that interest you.">
+<meta name="theme-color" content="#080D1F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/webb-v2.css">
+<script src="/js/film-lightbox.js" defer></script>
+<style>
+:root{--navy:#080D1F;--navy2:#0E1530;--line:#1E2A52;--ink:#fff;--mut:#9AA6C8;--blue:#2457FF;--lime:#39FF14;--gold:#FFC83D}
+.as{background:var(--navy);color:var(--ink);min-height:100vh;font-family:Inter,system-ui,sans-serif}
+.as .container{max-width:1200px;margin:0 auto;padding:0 clamp(16px,3vw,32px)}
+.as-hero{padding:48px 0 32px;text-align:center}
+.as-hero h1{font-family:Manrope,sans-serif;font-weight:800;font-size:clamp(34px,5vw,56px);line-height:1.05;margin:0 0 12px;letter-spacing:-.01em}
+.as-hero h1 em{color:var(--lime);font-style:normal}
+.as-hero p{font-size:clamp(17px,1.5vw,20px);color:#D5DCF2;max-width:720px;margin:0 auto 24px}
+.as-film{max-width:900px;margin:0 auto;position:relative;border-radius:18px;overflow:hidden;background:#000;aspect-ratio:16/9;box-shadow:0 20px 60px rgba(0,0,0,.4);border:1px solid var(--line)}
+.as-film img{width:100%;height:100%;object-fit:cover;display:block}
+.as-film button{position:absolute;inset:0;width:100%;height:100%;background:rgba(10,18,38,.25);border:0;cursor:pointer;color:#fff;display:grid;place-items:center;transition:background .2s}
+.as-film button:hover{background:rgba(10,18,38,.1)}
+.as-film .play{width:84px;height:84px;background:var(--lime);color:var(--navy);border-radius:50%;display:grid;place-items:center;box-shadow:0 10px 30px rgba(57,255,20,.4)}
+.as-film .play svg{width:34px;height:34px;margin-left:5px}
+.as-film .cap{position:absolute;bottom:14px;left:16px;background:rgba(10,18,38,.85);padding:7px 14px;border-radius:9px;font-weight:700;font-size:13.5px;letter-spacing:.04em}
+.as-group{padding:40px 0 20px}
+.as-group h2{font-family:Manrope,sans-serif;font-weight:800;font-size:clamp(24px,3vw,34px);margin:0 0 6px;display:flex;align-items:center;gap:16px}
+.as-group h2 .line{flex:1;height:2px;background:linear-gradient(90deg,var(--lime),transparent)}
+.as-group .lead{color:var(--mut);font-size:14.5px;margin:0 0 20px;max-width:700px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+.card{background:var(--navy2);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-3px);border-color:#2a3a6c}
+.cover{aspect-ratio:3/2;background:#0a1026;position:relative;overflow:hidden}
+.cover img{width:100%;height:100%;object-fit:cover;display:block}
+.cover.placeholder{background:linear-gradient(135deg,var(--navy2),var(--navy));display:grid;place-items:center;text-align:center;padding:24px;border-bottom:1px solid var(--line)}
+.cover.placeholder .ph-icon{font-size:40px;margin-bottom:8px;opacity:.5}
+.cover.placeholder .ph-name{font-family:Manrope,sans-serif;font-weight:700;font-size:16px;color:#C9D2EE;line-height:1.2;max-width:200px;margin:0 auto}
+.cover.placeholder small{display:block;color:var(--mut);font-size:11px;margin-top:6px;letter-spacing:.08em}
+.pricetag{position:absolute;top:10px;right:10px;background:var(--lime);color:var(--navy);font-weight:800;padding:4px 10px;border-radius:7px;font-size:14px;box-shadow:0 4px 12px rgba(57,255,20,.3)}
+.status{position:absolute;top:10px;left:10px;background:rgba(10,18,38,.85);color:var(--gold);font-weight:700;padding:4px 10px;border-radius:7px;font-size:11.5px;letter-spacing:.05em}
+.status.ready{color:var(--lime);background:rgba(10,18,38,.85)}
+.card-body{padding:16px 18px 18px;flex:1;display:flex;flex-direction:column;gap:10px}
+.card-body h3{font-family:Manrope,sans-serif;font-weight:800;font-size:18px;margin:0;line-height:1.2}
+.card-body p{font-size:13.5px;line-height:1.5;color:#C9D2EE;margin:0;flex:1}
+.card-actions{display:flex;gap:8px;margin-top:4px}
+.btn-reserve{flex:1;background:var(--blue);color:#fff;font-weight:700;padding:10px 14px;border-radius:9px;border:0;cursor:pointer;font-size:14px;transition:background .15s}
+.btn-reserve:hover{background:#1A3FD6}
+.btn-reserve.ready{background:var(--lime);color:var(--navy)}
+.btn-reserve.ready:hover{background:#2bd80f}
+.btn-demo{background:transparent;color:var(--lime);border:1px solid var(--lime);font-weight:700;padding:10px 14px;border-radius:9px;cursor:pointer;font-size:14px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn-demo:hover{background:rgba(57,255,20,.1)}
+.intro{background:var(--navy2);border:1px solid var(--line);border-radius:16px;padding:22px 26px;margin:18px auto 28px;max-width:860px}
+.intro h2{font-family:Manrope,sans-serif;font-weight:800;font-size:20px;margin:0 0 6px}
+.intro p{color:#D5DCF2;margin:0;font-size:15px;line-height:1.55}
+.intro ol{margin:10px 0 0;padding-left:22px;color:#C9D2EE;font-size:14px;line-height:1.7}
+.intro ol b{color:var(--ink)}
+.backlink{display:inline-flex;align-items:center;gap:6px;color:var(--mut);font-size:14px;margin:18px 0 0;text-decoration:none}
+.backlink:hover{color:var(--lime)}
+.modal{position:fixed;inset:0;background:rgba(3,6,16,.78);display:grid;place-items:center;z-index:100;padding:16px;animation:fade .2s}
+@keyframes fade{from{opacity:0}}
+.modal-box{background:var(--navy2);border:1px solid var(--line);border-radius:16px;padding:26px 28px;width:min(500px,100%);max-height:90vh;overflow:auto}
+.modal-box h2{font-family:Manrope,sans-serif;font-weight:800;margin:0 0 4px;font-size:22px}
+.modal-box .sub{color:var(--mut);margin:0 0 18px;font-size:14px}
+.modal-box label{display:grid;gap:6px;margin-bottom:12px;font-size:13.5px;font-weight:600;color:#C9D2EE}
+.modal-box input,.modal-box textarea{background:var(--navy);border:1px solid var(--line);border-radius:10px;padding:11px 13px;color:var(--ink);font-size:15px;font-family:inherit;outline:none}
+.modal-box input:focus,.modal-box textarea:focus{border-color:var(--lime)}
+.modal-box textarea{min-height:68px;resize:vertical}
+.modal-box .acts{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.modal-box .acts .btn-submit{flex:1;background:var(--lime);color:var(--navy);font-weight:800;padding:12px 18px;border-radius:10px;border:0;cursor:pointer;font-size:15px;min-width:140px}
+.modal-box .acts .btn-submit:hover{background:#2bd80f}
+.modal-box .acts .btn-submit:disabled{opacity:.5;cursor:not-allowed}
+.modal-box .acts .btn-cancel{padding:12px 18px;border-radius:10px;background:transparent;border:1px solid var(--line);color:#C9D2EE;font-weight:600;cursor:pointer;font-size:15px}
+.modal-box .acts .btn-cancel:hover{border-color:var(--mut)}
+.modal-box .hp{position:absolute;left:-9999px;opacity:0}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--lime);color:var(--navy);font-weight:800;padding:14px 22px;border-radius:12px;z-index:200;box-shadow:0 12px 30px rgba(57,255,20,.35);animation:pop .3s}
+.toast.err{background:#FF5A6A;color:#fff}
+@keyframes pop{from{transform:translate(-50%,20px);opacity:0}}
+@media(max-width:560px){.as-hero{padding:32px 0 24px}.card-actions{flex-direction:column}.btn-demo,.btn-reserve{width:100%}}
+</style>
+</head>
+<body>
+
+<!-- ============== NAV ============== -->
+<header class="nav" id="nav">
+  <div class="container nav__inner">
+    <a class="brand" href="/" aria-label="Webb AI home">
+      <span class="brand__mark" aria-hidden="true"></span>
+      <span>WEBB AI</span>
+    </a>
+    <nav class="nav__links" aria-label="Primary">
+      <a href="/welcome" class="nav__welcome">Welcome</a>
+      <a href="/">Home</a>
+      <a href="/ai-starter-pack/" style="color:#c5fa3f;font-weight:800;">AI Starter Pack</a>
+      <a href="/#business-websites">Business websites</a>
+      <a href="/app-shop/">App Shop</a>
+      <a href="/#our-work">Our work</a>
+      <a href="/#about">About</a>
+      <a href="/#book-a-demo">Book a demo</a>
+    </nav>
+    <a class="btn btn--primary nav__cta" href="#" data-open-enquiry data-interest="General enquiry">Let's talk</a>
+    <button class="nav__burger" type="button" aria-label="Menu" aria-expanded="false" id="nav-burger">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="as">
+  <section class="container as-hero">
+    <h1>Small apps for small lives. <em>Small prices.</em></h1>
+    <p>15 handy apps for trades, kitchens, families, pubs and quiet evenings — most under £20. Reserve any that catch your eye and we'll let you know the moment it's ready.</p>
+    <figure class="as-film">
+      <img src="/video/app-shop-overview.jpg" alt="The Webb AI App Shop — tap to play the overview film" loading="eager">
+      <button type="button" class="hero-film__hit" data-video="/video/app-shop-overview.mp4" aria-label="Play the App Shop overview film">
+        <span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+      </button>
+      <span class="cap">2-minute overview</span>
+    </figure>
+  </section>
+
+  <div class="container">
+    <div class="intro">
+      <h2>How it works</h2>
+      <p>These are small, focused apps. Each one does one thing and does it well. Most work offline, keep your data private on your own device, and cost less than a takeaway.</p>
+      <ol>
+        <li><b>Browse.</b> Tap into any group below.</li>
+        <li><b>Reserve.</b> Tap "Reserve a copy" on any app you'd like. You're not paying yet — you're letting us know you want it.</li>
+        <li><b>We let you know.</b> Some apps are ready to download today. Reserve any others and we'll email you the moment yours is ready.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="container" id="shop-grid">
+    <!-- Groups inserted by app.js -->
+    <p id="loading" style="color:var(--mut);text-align:center;padding:60px 0">Loading the shop…</p>
+  </div>
+
+  <div class="container">
+    <a class="backlink" href="/">← Back to Webb AI</a>
+  </div>
+
+<!-- Slim Starter Pack strip -->
+<a class="sp-slim" href="/ai-starter-pack/" aria-label="Explore the AI Business Starter Pack">
+  <span class="sp-slim__logo" aria-hidden="true">
+    <picture>
+      <source srcset="/img/starter-pack/logo-starter-pack.webp" type="image/webp">
+      <img src="/img/starter-pack/logo-starter-pack.png" alt="" width="900" height="460" loading="lazy" decoding="async">
+    </picture>
+  </span>
+  <span class="sp-slim__title">AI Business Starter Pack &mdash; your whole business, connected.</span>
+  <span class="sp-slim__price">&pound;2,495 + &pound;49/month, plus VAT</span>
+  <span class="sp-slim__cta">Explore &rarr;</span>
+</a>
+
+</main>
+
+<!-- Reservation modal is injected by app.js -->
+<div id="shop-layer"></div>
+
+<script>
+(function(){
+  'use strict';
+  const GRID = document.getElementById('shop-grid');
+  const LAYER = document.getElementById('shop-layer');
+  const esc = s => String(s??'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  const EMOJI = {
+    'hairstylists-chair': '💇',
+    'cake-and-profit': '🎂',
+    'ramen-tonight': '🍜',
+    'my-meal-budget': '🍽️',
+    'my-christian-year': '✝️'
+  };
+
+  // Click tracking — log a click event when a Reserve or Preview button is tapped.
+  // Fire-and-forget; errors are swallowed. Works even if the user never submits.
+  function track(action, slug, extra) {
+    try {
+      const body = JSON.stringify({ action, slug, ...(extra||{}), ts: Date.now() });
+      // Use sendBeacon when available — survives page navigation.
+      if (navigator.sendBeacon) {
+        const blob = new Blob([body], { type: 'application/json' });
+        navigator.sendBeacon('/.netlify/functions/app-shop-track', blob);
+        return;
+      }
+      fetch('/.netlify/functions/app-shop-track', { method:'POST', headers:{'content-type':'application/json'}, body, keepalive:true }).catch(()=>{});
+    } catch (e) { /* noop */ }
+  }
+
+  function toast(msg, isErr){
+    const t = document.createElement('div');
+    t.className = 'toast' + (isErr ? ' err' : '');
+    t.textContent = msg;
+    document.body.append(t);
+    setTimeout(() => t.remove(), 3200);
+  }
+
+  // Films currently available at /video/app-<slug>.mp4.
+  const WITH_FILM = new Set([
+    'garden-year','wedding-speech-builder','remember-our-stories',
+    'club-night-quiz-kit','the-labour-story'
+  ]);
+
+  function playBtn(app) {
+    if (!WITH_FILM.has(app.slug)) return '';
+    return `<button type="button" class="card-play-btn" data-film="${esc(app.slug)}" aria-label="Watch the ${esc(app.name)} film"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>`;
+  }
+
+  function coverFor(app) {
+    // Known artwork — JPEG converted from PNG (see src/img/app-shop/).
+    const WITH_ART = new Set([
+      'quote-on-the-tools','my-small-business-content-planner',
+      'rasta-roots-calendar','rock-n-roll-legends','the-tory-story',
+      'the-labour-story','club-night-quiz-kit','remember-our-stories',
+      'wedding-speech-builder','garden-year'
+    ]);
+    if (WITH_ART.has(app.slug)) {
+      return `<div class="cover"><img src="/img/app-shop/${app.slug}.jpg" alt="${esc(app.name)} cover" loading="lazy">${playBtn(app)}<span class="pricetag">£${app.price.toFixed(2)}</span>${app.ready?'<span class="status ready">READY</span>':'<span class="status">RESERVE</span>'}</div>`;
+    }
+    const ic = EMOJI[app.slug] || '📱';
+    return `<div class="cover placeholder"><div><div class="ph-icon">${ic}</div><div class="ph-name">${esc(app.name)}</div><small>PREVIEW SOON</small></div>${playBtn(app)}<span class="pricetag">£${app.price.toFixed(2)}</span>${app.ready?'<span class="status ready">READY</span>':'<span class="status">RESERVE</span>'}</div>`;
+  }
+
+  function cardFor(app) {
+    const demo = app.ready && app.demo_url ? `<a class="btn-demo" href="${esc(app.demo_url)}" data-demo="${esc(app.slug)}">Open demo</a>` : '';
+    const cta = app.ready ? 'Get a copy' : 'Reserve a copy';
+    return `<article class="card" data-slug="${esc(app.slug)}">
+      ${coverFor(app)}
+      <div class="card-body">
+        <h3>${esc(app.name)}</h3>
+        <p>${esc(app.what_customers_get)}</p>
+        <div class="card-actions">
+          <button type="button" class="btn-reserve ${app.ready?'ready':''}" data-reserve="${esc(app.slug)}">${cta}</button>
+          ${demo}
+        </div>
+      </div>
+    </article>`;
+  }
+
+  function groupLead(key) {
+    return {
+      'business-trade': 'Tools that save you an hour a day and lift the look of your business. Quotes, booking notes, content.',
+      'food-cooking': 'From cottage-industry cake makers to busy weeknight kitchens — practical food tools that pay for themselves.',
+      'faith-culture': 'Living calendars for your faith and heritage — important dates, reflection space, respectful explanations.',
+      'music-entertainment': 'Things to enjoy. Quizzes for the pub, music for the memory, history for the curious.',
+      'home-family': 'Keepsakes, speeches, gardens. The small jobs that matter for the people you love.'
+    }[key] || '';
+  }
+
+  function render(data) {
+    const groups = data.groups.map(g => {
+      const apps = data.apps.filter(a => a.group === g.key);
+      const cards = apps.map(cardFor).join('');
+      return `<section class="as-group" aria-labelledby="g-${g.key}">
+        <h2 id="g-${g.key}">${esc(g.label)} <span class="line"></span></h2>
+        <p class="lead">${esc(groupLead(g.key))}</p>
+        <div class="grid">${cards}</div>
+      </section>`;
+    }).join('');
+    GRID.innerHTML = groups;
+  }
+
+  function openReserveModal(slug, data) {
+    const app = data.apps.find(a => a.slug === slug);
+    if (!app) return;
+    track('reserve_click', slug);
+    const isReady = app.ready;
+    LAYER.innerHTML = `<div class="modal" id="rsvm">
+      <form class="modal-box" id="rsvf" autocomplete="off">
+        <h2>${esc(isReady ? 'Get "' + app.name + '"' : 'Reserve "' + app.name + '"')}</h2>
+        <p class="sub">${isReady ? 'Enter your details and we\'ll send you the download link right away.' : 'Enter your details and we\'ll email you the moment "' + app.name + '" is ready. You\'re not paying yet.'}</p>
+        <input type="text" name="company-website" class="hp" tabindex="-1" aria-hidden="true">
+        <label>Your name<input type="text" name="name" required maxlength="80"></label>
+        <label>Email<input type="email" name="email" required maxlength="120"></label>
+        <label>Business (optional)<input type="text" name="business" maxlength="120"></label>
+        <label>Anything you'd like us to know (optional)<textarea name="message" maxlength="600"></textarea></label>
+        <input type="hidden" name="slug" value="${esc(slug)}">
+        <input type="hidden" name="app_name" value="${esc(app.name)}">
+        <input type="hidden" name="price" value="${app.price}">
+        <div class="acts">
+          <button type="submit" class="btn-submit">${isReady ? 'Send me the link' : 'Reserve my copy'}</button>
+          <button type="button" class="btn-cancel" data-close>Cancel</button>
+        </div>
+      </form>
+    </div>`;
+    const modal = document.getElementById('rsvm');
+    const form = document.getElementById('rsvf');
+    setTimeout(() => form.querySelector('input[name="name"]').focus(), 30);
+    modal.addEventListener('click', e => {
+      if (e.target.id === 'rsvm' || e.target.closest('[data-close]')) {
+        LAYER.innerHTML = '';
+      }
+    });
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      const btn = form.querySelector('.btn-submit');
+      btn.disabled = true;
+      btn.textContent = 'Sending…';
+      const fd = new FormData(form);
+      const body = {};
+      for (const [k, v] of fd.entries()) body[k] = v;
+      try {
+        const r = await fetch('/.netlify/functions/app-shop-reserve', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify(body)
+        });
+        if (!r.ok) throw new Error('bad_response_' + r.status);
+        LAYER.innerHTML = '';
+        toast(isReady ? 'Sent — check your inbox in a minute.' : 'Reserved — we\'ll be in touch the moment it\'s ready.');
+        track('reserve_submit', slug, { ready: isReady });
+      } catch (err) {
+        btn.disabled = false;
+        btn.textContent = isReady ? 'Send me the link' : 'Reserve my copy';
+        toast('Something went wrong — try again, or email info@webbcareconsultancy.com', true);
+      }
+    });
+  }
+
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') LAYER.innerHTML = ''; });
+
+  // Load apps.json and render.
+  fetch('/data/apps.json', { cache: 'no-cache' })
+    .then(r => r.json())
+    .then(data => {
+      render(data);
+      document.getElementById('loading')?.remove();
+      GRID.addEventListener('click', e => {
+        const r = e.target.closest('[data-reserve]');
+        const d = e.target.closest('[data-demo]');
+        const f = e.target.closest('[data-film]');
+        if (f) {
+          e.preventDefault();
+          const slug = f.dataset.film;
+          const app = data.apps.find(a => a.slug === slug);
+          const title = app ? app.name : slug;
+          track('film_play', slug);
+          if (window.WebbFilmLightbox) {
+            window.WebbFilmLightbox.open('/video/app-' + slug + '.mp4', { title });
+          }
+          return;
+        }
+        if (r) {
+          openReserveModal(r.dataset.reserve, data);
+        } else if (d) {
+          track('demo_click', d.dataset.demo);
+        }
+      });
+    })
+    .catch(err => {
+      console.error('[app-shop] failed to load apps.json', err);
+      GRID.innerHTML = '<p style="color:var(--mut);text-align:center;padding:60px 0">Couldn\'t load the shop. Please refresh.</p>';
+    });
+})();
+</script>
+
+</body>
+</html>
