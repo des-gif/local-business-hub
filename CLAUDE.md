@@ -4,13 +4,12 @@
 
 **Mandatory (Des, 2026-11-28).** `src/video/` is gitignored (large mp4s). Git-triggered Netlify builds DO NOT include the videos — pushing to `main` therefore wipes every film from live. Git auto-builds for the shop site (`e08fc1be-db84-40ce-ab89-9904614b06b5`, `localbusinessai`) are now **stopped** (`build_settings.stop_builds=true`). Do not re-enable them.
 
+**Mandatory (Des, 2026-12-01).** Every deploy command MUST start with `cd ~/local-business-hub && ` — no exceptions. Running the CLI from outside the repo causes `netlify.toml` not to be discovered, so functions and edge functions do NOT bundle and all 9 shop functions go offline. A deploy on 2026-12-01 took enquiry/chat/inbox-alert etc. down live because the CLI was invoked from `~` with an absolute `--dir`. The deploy output MUST list every function (enquiry, chat, inbox-alert, app-shop-reserve, app-shop-track, affiliate-apply, affiliate-intro, generate, video) and the edge function (affiliates-gate) — if it doesn't, abort and investigate.
+
 Every production deploy of the shop goes through:
 
 ```bash
-npx -y netlify-cli deploy --prod \
-  --dir=/Users/desmondwebb/local-business-hub/src \
-  --site=e08fc1be-db84-40ce-ab89-9904614b06b5 \
-  --message="…"
+cd ~/local-business-hub && npx -y netlify-cli deploy --prod --message="…"
 ```
 
 After each deploy, confirm every mp4 referenced in `src/` returns 200:
